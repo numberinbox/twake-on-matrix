@@ -71,13 +71,13 @@ class AddStoryController extends ConsumerState<AddStoryPage> {
   }
 
   void importMedia() async {
-    final picked = await FilePicker.platform.pickFiles(
-      type: FileType.image,
-      withData: true,
-    );
-    final file = picked?.files.firstOrNull;
+    final file = await FilePicker.pickFile(type: FileType.image);
     if (file == null) return;
-    final matrixFile = MatrixImageFile(bytes: file.bytes!, name: file.name);
+    final matrixFile = MatrixImageFile(
+      bytes: await file.readAsBytes(),
+      name: file.name,
+    );
+    if (!mounted) return;
     setState(() {
       image = matrixFile;
     });

@@ -287,14 +287,13 @@ class HomeserverPickerController extends ConsumerState<HomeserverPicker>
   }
 
   Future<void> restoreBackup() async {
-    final picked = await FilePicker.platform.pickFiles(withData: true);
-    final file = picked?.files.firstOrNull;
+    final file = await FilePicker.pickFile();
     if (file == null) return;
     await TwakeDialog.showFutureLoadingDialogFullScreen(
       future: () async {
         try {
           final client = await _sessions.loginClient();
-          await client.importDump(String.fromCharCodes(file.bytes!));
+          await client.importDump(String.fromCharCodes(await file.readAsBytes()));
           Matrix.of(context).initMatrix();
         } catch (e, s) {
           Logs().wtf('HomeserverPicker::restoreBackup() [Exception]', e, s);

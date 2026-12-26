@@ -596,14 +596,11 @@ class DraftChatScreenState extends ConsumerState<DraftChat>
   }
 
   void sendFileOnWebAction(BuildContext context, {Room? room}) async {
-    final result = await FilePicker.platform.pickFiles(
-      withData: true,
-      allowMultiple: true,
-    );
-    if (result == null || result.files.isEmpty) return;
+    final result = await FilePicker.pickFiles();
+    if (result.isEmpty) return;
 
     final matrixFilesList = await _convertFilesToMatrixFiles(
-      result.xFiles,
+      result.map((file) => file.xFile),
       (file) async => (await file.toMatrixFileOnWeb()).detectFileType,
     );
     if (!mounted) return;

@@ -158,11 +158,8 @@ mixin SendFilesMixin {
     // caller passes false to avoid popping the chat route.
     if (popContext) Navigator.pop(context);
     final picked = fileInfos == null;
-    final result = await FilePicker.platform.pickFiles(
-      allowMultiple: true,
-      readSequential: true,
-    );
-    fileInfos ??= result?.xFiles.map((file) {
+    final result = await FilePicker.pickFiles();
+    fileInfos ??= result.map((file) => file.xFile).map((file) {
       return FileInfo(file.name, filePath: file.path);
     }).toList();
 
@@ -182,14 +179,10 @@ mixin SendFilesMixin {
   }
 
   Future<List<MatrixFile>> pickFilesFromSystem() async {
-    final result = await FilePicker.platform.pickFiles(
-      withData: true,
-      allowMultiple: true,
-      readSequential: true,
-    );
-    if (result == null || result.xFiles.isEmpty) return [];
+    final result = await FilePicker.pickFiles();
+    if (result.isEmpty) return [];
     return await Future.wait(
-      result.xFiles.map((file) => file.toMatrixFileOnWeb()),
+      result.map((file) => file.xFile.toMatrixFileOnWeb()),
     );
   }
 
@@ -302,7 +295,7 @@ mixin SendFilesMixin {
   // `mime` answers `jpe` for JPEG, and the MIME type itself when it has no extension.
   String _extensionOf(String mimeType) {
     if (mimeType == 'image/jpeg' || mimeType == 'image/jpg') return 'jpg';
-    final extension = extensionFromMime(mimeType);
+    final extension = extensionFromMime(mimeType) ?? mimeType;
     return extension.contains('/') ? mimeType.split('/').last : extension;
   }
 }

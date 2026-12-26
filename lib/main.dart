@@ -47,7 +47,8 @@ void main([List<String> args = const []]) async {
   );
 }
 
-Future<void> initializeApp() async {
+/// [mount] lets a host app place the chat in its own tree instead of `runApp`.
+Future<void> initializeApp({void Function(Widget app)? mount}) async {
   // Our background push shared isolate accesses flutter-internal things very early in the startup proccess
   // To make sure that the parts of flutter needed are started up already, we need to ensure that the
   // widget bindings are initialized already.
@@ -99,7 +100,11 @@ Future<void> initializeApp() async {
   // currently only supported on Android.
   if (PlatformInfos.isAndroid &&
       AppLifecycleState.detached == WidgetsBinding.instance.lifecycleState) {
-    await serveBackgroundFetch(clients, firstClient, () => startGui(container));
+    await serveBackgroundFetch(
+      clients,
+      firstClient,
+      () => startGui(container, mount: mount),
+    );
     return;
   }
 
@@ -107,7 +112,7 @@ Future<void> initializeApp() async {
   Logs().i(
     '${AppConfig.applicationName} started in foreground mode. Rendering GUI...',
   );
-  await startGui(container);
+  await startGui(container, mount: mount);
 }
 
 /// Opts the Android `image_picker` implementation into the modern, system
@@ -124,7 +129,10 @@ void _enableAndroidPhotoPicker() {
 }
 
 /// Fetch the pincode for the applock and start the flutter engine.
-Future<void> startGui(ProviderContainer container) async {
+Future<void> startGui(
+  ProviderContainer container, {
+  void Function(Widget app)? mount,
+}) async {
   // Fetch the pin for the applock if existing for mobile applications.
   String? pin;
   if (PlatformInfos.isMobile) {
@@ -139,7 +147,7 @@ Future<void> startGui(ProviderContainer container) async {
   // We do this only for mobile applications as we saw routing
   // problems on other platforms if we wrap it always.
   await sentryInit(
-    runApp: runApp,
+    runApp: mount ?? runApp,
     app: UncontrolledProviderScope(
       container: container,
       child: TwakeApp(

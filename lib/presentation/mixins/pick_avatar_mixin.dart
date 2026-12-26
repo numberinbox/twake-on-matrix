@@ -1,5 +1,7 @@
 import 'package:byte_converter/byte_converter.dart';
 import 'package:dartz/dartz.dart';
+import 'dart:typed_data';
+
 import 'package:file_picker/file_picker.dart';
 import 'package:twake_chat/app_state/failure.dart';
 import 'package:twake_chat/app_state/success.dart';
@@ -18,10 +20,12 @@ mixin PickAvatarMixin {
         Right(GetAvatarInitialUIState()),
       );
 
-  Future<void> handlePickAvatarOnWeb(FilePickerResult filePickerResult) async {
-    final file = filePickerResult.files.single;
-    final bytes = file.bytes;
-    if (bytes == null) {
+  Future<void> handlePickAvatarOnWeb(PlatformFile file) async {
+    final Uint8List bytes;
+    try {
+      bytes = await file.readAsBytes();
+    } catch (e, s) {
+      Logs().e('PickAvatarMixin::handlePickAvatarOnWeb():', e, s);
       pickAvatarUIState.value = const Left<Failure, Success>(
         GetAvatarUIStateFailure(),
       );
@@ -46,12 +50,11 @@ mixin PickAvatarMixin {
 
   void pickAvatarImageOnWeb() async {
     pickAvatarUIState.value = Right<Failure, Success>(PickingAvatarUIState());
-    final result = await FilePicker.platform.pickFiles(
+    final result = await FilePicker.pickFile(
       type: FileType.custom,
       allowedExtensions: AppConfig.allowedExtensionsSupportedAvatar,
-      withData: true,
     );
-    if (result == null || result.files.single.bytes == null) {
+    if (result == null) {
       pickAvatarUIState.value = Right<Failure, Success>(
         GetAvatarInitialUIState(),
       );

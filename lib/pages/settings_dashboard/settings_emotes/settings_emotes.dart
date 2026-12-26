@@ -219,13 +219,12 @@ class EmotesSettingsController extends ConsumerState<EmotesSettings> {
     ValueNotifier<ImagePackImageContent?> controller,
   ) async {
     final client = ref.read(matrixClientProvider);
-    final result = await FilePicker.platform.pickFiles(
-      type: FileType.image,
-      withData: true,
+    final pickedFile = await FilePicker.pickFile(type: FileType.image);
+    if (pickedFile == null) return;
+    var file = MatrixImageFile(
+      bytes: await pickedFile.readAsBytes(),
+      name: pickedFile.name,
     );
-    final pickedFile = result?.files.firstOrNull;
-    if (pickedFile == null || pickedFile.bytes == null) return;
-    var file = MatrixImageFile(bytes: pickedFile.bytes!, name: pickedFile.name);
     try {
       file = (await file.generateThumbnail(
         nativeImplementations: ClientManager.nativeImplementations,

@@ -89,7 +89,7 @@ extension MatrixFileExtension on MatrixFile {
     try {
       final downloads = await getDownloadsDirectory();
       if (downloads == null) return null;
-      final fileExt = extensionFromMime(mimeType);
+      final fileExt = extensionFromMime(mimeType) ?? mimeType;
       final hasExt =
           fileExt.isEmpty || name.toLowerCase().endsWith('.$fileExt');
       final fileName = hasExt ? name : '$name.$fileExt';
