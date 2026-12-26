@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:cross_file/cross_file.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:twake_chat/di/global/get_it_initializer.dart';
 import 'package:twake_chat/domain/model/file_info/file_info.dart';
@@ -38,26 +39,47 @@ class _FakeImagePickerPlatform extends ImagePickerPlatform {
   }
 }
 
-class _FakeFilePicker extends FilePicker {
+final class FakePlatformFile extends PlatformFile {
+  FakePlatformFile({required this.name, required this.filePath, this.bytes});
+
+  @override
+  final String name;
+  final String filePath;
+  final Uint8List? bytes;
+
+  @override
+  Uri get uri => Uri.file(filePath);
+  @override
+  XFile get xFile => XFile(filePath);
+  @override
+  int? lengthSync() => bytes?.length;
+  @override
+  Future<int?> length() async => lengthSync();
+  @override
+  Future<Uint8List> readAsBytes() async => bytes!;
+  @override
+  Stream<Uint8List> readAsByteStream() => Stream.value(bytes!);
+}
+
+class _FakeFilePicker extends FilePickerPlatform {
   _FakeFilePicker(this.files);
 
   final List<PlatformFile> files;
 
   @override
-  Future<FilePickerResult?> pickFiles({
+  Future<List<PlatformFile>> pickFiles({
     String? dialogTitle,
     String? initialDirectory,
     FileType type = FileType.any,
     List<String>? allowedExtensions,
     Function(FilePickerStatus)? onFileLoading,
-    bool allowCompression = false,
     int compressionQuality = 0,
-    bool allowMultiple = false,
-    bool withData = false,
-    bool withReadStream = false,
-    bool lockParentWindow = false,
-    bool readSequential = false,
-  }) async => FilePickerResult(files);
+    AndroidOptions androidOptions = const AndroidOptions(),
+    DarwinOptions darwinOptions = const DarwinOptions(),
+    WindowsOptions windowsOptions = const WindowsOptions(),
+    LinuxOptions linuxOptions = const LinuxOptions(),
+    WebOptions webOptions = const WebOptions(),
+  }) async => files;
 }
 
 class _FakePathProvider extends PathProviderPlatform {
@@ -563,11 +585,10 @@ void main() {
     testWidgets('sends the picked files as copies made for the send', (
       tester,
     ) async {
-      FilePicker.platform = _FakeFilePicker([
-        PlatformFile(
+      FilePickerPlatform.instance = _FakeFilePicker([
+        FakePlatformFile(
           name: 'doc.pdf',
-          path: 'cache/file_picker/1/doc.pdf',
-          size: 3,
+          filePath: 'cache/file_picker/1/doc.pdf',
         ),
       ]);
 

@@ -1,12 +1,35 @@
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:cross_file/cross_file.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:twake_chat/app_state/success.dart';
 import 'package:twake_chat/domain/model/extensions/xfile/xfile_extension.dart';
 import 'package:twake_chat/presentation/mixins/pick_avatar_mixin.dart';
 import 'package:twake_chat/presentation/model/pick_avatar_state.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+final class FakePlatformFile extends PlatformFile {
+  FakePlatformFile({required this.name, required this.filePath, this.bytes});
+
+  @override
+  final String name;
+  final String filePath;
+  final Uint8List? bytes;
+
+  @override
+  Uri get uri => Uri.file(filePath);
+  @override
+  XFile get xFile => XFile(filePath);
+  @override
+  int? lengthSync() => bytes?.length;
+  @override
+  Future<int?> length() async => lengthSync();
+  @override
+  Future<Uint8List> readAsBytes() async => bytes!;
+  @override
+  Stream<Uint8List> readAsByteStream() => Stream.value(bytes!);
+}
 
 class MockPickAvatarMixin with PickAvatarMixin {}
 
@@ -27,19 +50,16 @@ void main() {
           List.generate(5 * 1024 * 1024, (index) => index % 256),
         );
         await file.writeAsBytes(fileBytes);
-        final filePickerResult = FilePickerResult([
-          PlatformFile(
-            name: 'test1.png',
-            path: file.path,
-            size: 5 * (1024 * 1024),
-            bytes: fileBytes,
-          ),
-        ]);
+        final pickedFile = FakePlatformFile(
+          name: 'test1.png',
+          filePath: file.path,
+          bytes: fileBytes,
+        );
 
-        final matrixFile = await filePickerResult.xFiles.single
+        final matrixFile = await pickedFile.xFile
             .toMatrixFileOnWeb();
 
-        await mockPickAvatarMixin.handlePickAvatarOnWeb(filePickerResult);
+        await mockPickAvatarMixin.handlePickAvatarOnWeb(pickedFile);
         final result = mockPickAvatarMixin.pickAvatarUIState.value
             .getSuccessOrNull<GetAvatarOnWebUIStateSuccess>();
 
@@ -59,16 +79,13 @@ void main() {
         List.generate(11 * 1024 * 1024, (index) => index % 256),
       );
       await file.writeAsBytes(fileBytes);
-      final filePickerResult = FilePickerResult([
-        PlatformFile(
+      final pickedFile = FakePlatformFile(
           name: 'test1.png',
-          path: file.path,
-          size: 11 * (1024 * 1024),
+          filePath: file.path,
           bytes: fileBytes,
-        ),
-      ]);
+        );
 
-      await mockPickAvatarMixin.handlePickAvatarOnWeb(filePickerResult);
+      await mockPickAvatarMixin.handlePickAvatarOnWeb(pickedFile);
 
       expect(
         mockPickAvatarMixin.pickAvatarUIState.value.getFailureOrNull(),
