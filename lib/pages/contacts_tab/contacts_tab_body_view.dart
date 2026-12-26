@@ -1,4 +1,5 @@
 import 'package:twake_chat/domain/model/extensions/homeserver_summary_extensions.dart';
+import 'package:twake_chat/embedding/local_number_contacts.dart';
 import 'package:twake_chat/pages/contacts_tab/contacts_tab.dart';
 import 'package:twake_chat/pages/contacts_tab/contacts_tab_view_style.dart';
 import 'package:twake_chat/pages/contacts_tab/widgets/sliver_contacts_with_matrix_id.dart';
@@ -45,6 +46,15 @@ class ContactsTabBodyView extends ConsumerWidget {
           SliverContactsWithoutMatrixId(controller: controller),
           if (PlatformInfos.isMobile)
             SliverPhonebookContactsWithoutMatrixId(controller: controller),
+          LocalNumberContactsSliver(
+            userId: userId,
+            textEditingController: controller.textEditingController,
+            onTap: (context, contact) => controller.onContactTap(
+              context: context,
+              path: 'rooms',
+              contact: contact,
+            ),
+          ),
           SliverEmptyContacts(controller: controller),
           SliverToBoxAdapter(
             child: SizedBox(

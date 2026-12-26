@@ -47,8 +47,10 @@ void main([List<String> args = const []]) async {
   );
 }
 
-/// [mount] lets a host app place the chat in its own tree instead of `runApp`.
-Future<void> initializeApp({void Function(Widget app)? mount}) async {
+/// Lets a host app place the chat in its own tree instead of `runApp`.
+typedef MountApp = void Function(Widget app, ProviderContainer container);
+
+Future<void> initializeApp({MountApp? mount}) async {
   // Our background push shared isolate accesses flutter-internal things very early in the startup proccess
   // To make sure that the parts of flutter needed are started up already, we need to ensure that the
   // widget bindings are initialized already.
@@ -131,7 +133,7 @@ void _enableAndroidPhotoPicker() {
 /// Fetch the pincode for the applock and start the flutter engine.
 Future<void> startGui(
   ProviderContainer container, {
-  void Function(Widget app)? mount,
+  MountApp? mount,
 }) async {
   // Fetch the pin for the applock if existing for mobile applications.
   String? pin;
@@ -147,7 +149,7 @@ Future<void> startGui(
   // We do this only for mobile applications as we saw routing
   // problems on other platforms if we wrap it always.
   await sentryInit(
-    runApp: mount ?? runApp,
+    runApp: mount == null ? runApp : (app) => mount(app, container),
     app: UncontrolledProviderScope(
       container: container,
       child: TwakeApp(

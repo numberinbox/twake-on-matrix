@@ -9,6 +9,9 @@ import 'package:twake_chat/presentation/model/contact/presentation_contact_succe
 import 'package:twake_chat/utils/platform_infos.dart';
 import 'package:twake_chat/utils/responsive/responsive_utils.dart';
 import 'package:flutter/material.dart';
+import 'package:twake_chat/embedding/local_number_contacts.dart';
+import 'package:twake_chat/providers/active_user_id_provider.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:twake_chat/generated/l10n/app_localizations.dart';
 import 'package:twake_chat/pages/new_private_chat/widget/expansion_contact_list_tile.dart';
 import 'package:linagora_design_flutter/linagora_design_flutter.dart';
@@ -76,6 +79,15 @@ class ExpansionList extends StatelessWidget {
                   : const [],
             ),
             onTap: (contact) => onContactTap(context, contact),
+            listedElsewhere: (ownId, typed) =>
+                visibleLocalNumbers(ownId, typed).isNotEmpty,
+          ),
+        ),
+        Consumer(
+          builder: (context, ref, _) => LocalNumberContactsSliver(
+            userId: ref.watch(activeUserIdProvider),
+            textEditingController: textEditingController,
+            onTap: onContactTap,
           ),
         ),
         if (PlatformInfos.isMobile) _sliverPhonebookList(),

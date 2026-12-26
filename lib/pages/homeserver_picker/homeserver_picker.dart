@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:twake_chat/pages/login/login_client_owner.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:collection/collection.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:twake_chat/data/account/login_sessions.dart';
 import 'package:twake_chat/providers/login_sessions_provider.dart';
@@ -293,7 +292,9 @@ class HomeserverPickerController extends ConsumerState<HomeserverPicker>
       future: () async {
         try {
           final client = await _sessions.loginClient();
-          await client.importDump(String.fromCharCodes(await file.readAsBytes()));
+          await client.importDump(
+            String.fromCharCodes(await file.readAsBytes()),
+          );
           Matrix.of(context).initMatrix();
         } catch (e, s) {
           Logs().wtf('HomeserverPicker::restoreBackup() [Exception]', e, s);

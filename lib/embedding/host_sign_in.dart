@@ -1,0 +1,66 @@
+import 'dart:async';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:matrix/matrix.dart';
+import 'package:twake_chat/config/app_constants.dart';
+import 'package:twake_chat/config/go_routes/app_routes.dart';
+import 'package:twake_chat/providers/active_matrix_client_provider.dart';
+import 'package:twake_chat/providers/login_sessions_provider.dart';
+import 'package:twake_chat/utils/client_manager.dart';
+import 'package:twake_chat/widgets/layouts/agruments/logged_in_body_args.dart';
+import 'package:twake_chat/widgets/twake_app.dart';
+
+/// Lets a host app sign the chat in and out, with no login screen.
+///
+/// The chat app has to be in the tree: its `MatrixState` hosts the sessions.
+class HostSignIn {
+  HostSignIn(this._container);
+
+  final ProviderContainer _container;
+
+  /// The signed-in account, or null.
+  String? get userId {
+    final client = _container.read(activeMatrixClientProvider);
+    return client != null && client.isLogged() ? client.userID : null;
+  }
+
+  /// Signs in with [token], a JWT that [homeserver] trusts.
+  Future<void> signIn({required Uri homeserver, required String token}) async {
+    final sessions = _container.read(loginSessionsProvider);
+    await sessions.attached;
+    final client = await sessions.loginClient();
+    await sessions.checkHomeserver(client, homeserver);
+    await sessions.trackLogin(
+      client,
+      () => client.login(AppConstants.jwtLoginType, token: token),
+      loginType: LoginType.mLoginToken,
+    );
+    await _registered();
+    // The login screens leave by themselves; here there is none.
+    TwakeApp.router.go(
+      const RoomsRoute().location,
+      extra: LoggedInBodyArgs(newActiveClient: client),
+    );
+  }
+
+  /// Waits until the account is the active one, so that [userId] and
+  /// [signOut] see it as soon as [signIn] ends.
+  Future<void> _registered() async {
+    final done = Completer<void>();
+    final subscription = _container.listen(activeMatrixClientProvider, (_, _) {
+      if (userId != null && !done.isCompleted) done.complete();
+    }, fireImmediately: true);
+    try {
+      await done.future.timeout(const Duration(seconds: 30));
+    } finally {
+      subscription.close();
+    }
+  }
+
+  Future<void> signOut() async {
+    final clients = _container.read(accountClientsProvider);
+    for (final client in ClientManager.loggedIn(clients)) {
+      await client.logout();
+    }
+  }
+}

@@ -10,6 +10,8 @@ import 'package:twake_chat/data/contact/sources/matrix_room_member_source.dart';
 import 'package:twake_chat/data/contact/sources/phonebook_source.dart';
 import 'package:twake_chat/data/contact/sources/tom_address_book_source.dart';
 import 'package:twake_chat/data/contact/sources/tom_user_info_source.dart';
+import 'package:twake_chat/data/datasource/contact/contacts_provider.dart';
+import 'package:twake_chat/embedding/phone_number_resolver.dart';
 import 'package:twake_chat/data/network/interceptor/authorization_interceptor.dart';
 import 'package:twake_chat/data/network/interceptor/dynamic_url_interceptor.dart';
 import 'package:twake_chat/data/repository/user_info_repository.provider.dart';
@@ -124,7 +126,7 @@ AddressBookBroadcaster addressBookBroadcaster(Ref ref) =>
 @Riverpod(keepAlive: true)
 PhonebookResolver phonebookResolver(Ref ref) {
   final broadcaster = ref.watch(addressBookBroadcasterProvider);
-  return PhonebookResolverImpl(
+  final twake = PhonebookResolverImpl(
     tryGetSynced: getIt.get<TryGetSyncedPhoneBookContactInteractor>(),
     federationLookUp: getIt.get<FederationLookUpPhonebookContactInteractor>(),
     twakeLookUp: getIt.get<TwakeLookupPhonebookContactInteractor>(),
@@ -153,6 +155,13 @@ PhonebookResolver phonebookResolver(Ref ref) {
     uploadsAddressBook: !PlatformInfos.isDesktop,
     onPartialFailure: showContactLookupFailedSnackBar,
     onAddressBookUploaded: broadcaster.notifyOtherDevices,
+  );
+  return PhonebookResolverByAccount(
+    phone: PhoneNumberResolver(
+      getIt.get<ContactsProvider>(),
+      getIt.get<HiveContactRepository>(),
+    ),
+    other: twake,
   );
 }
 

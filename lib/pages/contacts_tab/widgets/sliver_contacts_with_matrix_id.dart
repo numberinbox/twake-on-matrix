@@ -1,4 +1,5 @@
 import 'package:twake_chat/domain/app_state/contact/get_contacts_state.dart';
+import 'package:twake_chat/embedding/phone_identity.dart';
 import 'package:twake_chat/pages/contacts_tab/contacts_tab.dart';
 import 'package:twake_chat/pages/contacts_tab/contacts_tab_view_style.dart';
 import 'package:twake_chat/pages/contacts_tab/providers/matrix_profile_providers.dart';
@@ -82,36 +83,40 @@ class _ExternalContactTile extends ConsumerWidget {
     }
 
     final profile = ref.watch(freshMatrixUserProfileProvider(matrixId));
+    // A phone number can be messaged before its owner has ever signed up.
+    final isPhone = isPhoneMatrixId(matrixId);
     return profile.when(
       loading: () => const SliverToBoxAdapter(child: LoadingContactWidget()),
-      error: (_, _) => _notFound(),
-      data: (data) {
-        if (data == null) return _notFound();
+      error: (_, _) => isPhone ? _found(context, matrixId, null) : _notFound(),
+      data: (data) => data == null && !isPhone
+          ? _notFound()
+          : _found(context, matrixId, data?.displayName),
+    );
+  }
 
-        final validatedContact = PresentationContact(
-          matrixId: matrixId,
-          displayName: data.displayName ?? contact.displayName,
-          type: contact.type,
-        );
+  Widget _found(BuildContext context, String matrixId, String? profileName) {
+    final validatedContact = PresentationContact(
+      matrixId: matrixId,
+      displayName: profileName ?? contact.displayName,
+      type: contact.type,
+    );
 
-        return SliverToBoxAdapter(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: ContactsTabViewStyle.padding,
-            ),
-            child: ExpansionContactListTile(
-              contact: validatedContact,
-              highlightKeyword: controller.textEditingController.text,
-              enableInvitation: controller.isInvitationEnabled,
-              onContactTap: () => controller.onContactTap(
-                context: context,
-                path: 'rooms',
-                contact: validatedContact,
-              ),
-            ),
+    return SliverToBoxAdapter(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: ContactsTabViewStyle.padding,
+        ),
+        child: ExpansionContactListTile(
+          contact: validatedContact,
+          highlightKeyword: controller.textEditingController.text,
+          enableInvitation: controller.isInvitationEnabled,
+          onContactTap: () => controller.onContactTap(
+            context: context,
+            path: 'rooms',
+            contact: validatedContact,
           ),
-        );
-      },
+        ),
+      ),
     );
   }
 

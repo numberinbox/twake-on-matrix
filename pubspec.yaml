@@ -148,6 +148,11 @@ dependencies:
   path: ^1.8.0
   path_provider: ^2.1.5
   permission_handler: ^12.0.1
+  numberinbox_phone:
+    git:
+      url: https://github.com/numberinbox/numberinbox_phone.git
+      ref: 64fd57f98bc6b0126dec061f853d64fb7f14e7fc
+
   phone_numbers_parser: ^9.0.21
   photo_manager: ^3.0.0-dev.5
   photo_manager_image_provider: ^2.1.0

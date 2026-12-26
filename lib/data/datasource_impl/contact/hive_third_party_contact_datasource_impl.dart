@@ -53,9 +53,9 @@ class HiveThirdPartyContactDatasourceImpl
   }
 
   @override
-  Future<void> deleteThirdPartyContactBox() {
-    final hiveCollectionFederationDatabase = getIt
-        .get<HiveCollectionToMDatabase>();
+  Future<void> deleteThirdPartyContactBox() async {
+    final hiveCollectionFederationDatabase = await getIt
+        .getAsync<HiveCollectionToMDatabase>();
     return hiveCollectionFederationDatabase.thirdPartyContactsBox.clear();
   }
 }

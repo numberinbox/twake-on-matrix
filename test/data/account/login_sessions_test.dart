@@ -802,4 +802,34 @@ void main() {
       expect(sessions.homeserverSummaryOf(_CheckingClient('other')), isNull);
     });
   });
+
+  group('attached', () {
+    Future<bool> done(Future<void> future) async {
+      var completed = false;
+      unawaited(future.then((_) => completed = true));
+      await pumpEventQueue();
+      return completed;
+    }
+
+    test('is pending until a login host is attached', () async {
+      final sessions = LoginSessions();
+      final attached = sessions.attached;
+      expect(await done(attached), isFalse);
+      sessions.attach(host);
+      expect(await done(attached), isTrue);
+    });
+
+    test('a second host does not complete it twice', () async {
+      final sessions = LoginSessions()..attach(host);
+      expect(() => sessions.attach(FakeLoginHost()), returnsNormally);
+      expect(await done(sessions.attached), isTrue);
+    });
+
+    test('stays complete after the host is released', () async {
+      final sessions = LoginSessions()
+        ..attach(host)
+        ..release(host);
+      expect(await done(sessions.attached), isTrue);
+    });
+  });
 }

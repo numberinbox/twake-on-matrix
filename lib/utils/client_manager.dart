@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:twake_chat/data/assistant_consent/models/assistant_consent_content.dart';
 import 'package:twake_chat/config/app_config.dart';
+import 'package:twake_chat/config/app_constants.dart';
 import 'package:twake_chat/domain/keychain_sharing/keychain_sharing_manager.dart';
 import 'package:twake_chat/utils/custom_http_client.dart';
 import 'package:twake_chat/utils/custom_image_resizer.dart';
@@ -309,6 +310,7 @@ abstract class ClientManager {
       supportedLoginTypes: {
         AuthenticationTypes.password,
         AuthenticationTypes.sso,
+        AppConstants.jwtLoginType,
       },
       nativeImplementations: nativeImplementations,
       customImageResizer: PlatformInfos.isMobile ? customImageResizer : null,

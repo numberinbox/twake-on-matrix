@@ -11,6 +11,9 @@ import 'package:twake_chat/pages/new_private_chat/widget/loading_contact_widget.
 import 'package:twake_chat/pages/new_private_chat/widget/no_contacts_found.dart';
 import 'package:twake_chat/presentation/mixins/contacts_view_controller_mixin.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:twake_chat/embedding/phone_number_resolver.dart';
+import 'package:twake_chat/providers/active_user_id_provider.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:matrix/matrix.dart';
 import 'package:mockito/mockito.dart';
@@ -80,6 +83,43 @@ void main() {
     );
 
     expect(find.byType(LoadingContactWidget), findsNothing);
+    expect(find.byType(NoContactsFound), findsOneWidget);
+  });
+
+  testWidgets('says nothing when a number without a country is listed', (
+    tester,
+  ) async {
+    const me = '@+12125550133:numberinbox.test';
+    localNumberContacts.value = (
+      userId: me,
+      contacts: const [LocalNumberContact(name: 'Sara', number: '0812345678')],
+    );
+    addTearDown(() => localNumberContacts.value = null);
+    controller.presentationRecentContactNotifier.value = [];
+
+    Future<void> search(String typed) async {
+      controller.textEditingController.text = typed;
+      await tester.pumpWidget(
+        ProviderScope(
+          key: UniqueKey(),
+          overrides: [activeUserIdProvider.overrideWithValue(me)],
+          child: MaterialApp(
+            locale: const Locale('en'),
+            localizationsDelegates: L10n.localizationsDelegates,
+            supportedLocales: L10n.supportedLocales,
+            home: Scaffold(
+              body: CustomScrollView(
+                slivers: [SliverEmptyContacts(controller: controller)],
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    await search('sara');
+    expect(find.byType(NoContactsFound), findsNothing);
+    await search('missing');
     expect(find.byType(NoContactsFound), findsOneWidget);
   });
 

@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/mockito.dart';
 import 'package:twake_chat/data/contact/datasources/matrix_profile_datasource.dart';
 import 'package:twake_chat/di/global/get_it_initializer.dart';
+import 'package:twake_chat/domain/usecase/invitation/hive_get_invitation_status_interactor.dart';
 import 'package:twake_chat/domain/usecase/search/search_recent_chat_interactor.dart';
 import 'package:twake_chat/generated/l10n/app_localizations.dart';
 import 'package:twake_chat/pages/contacts_tab/contacts_tab.dart';
@@ -18,6 +19,16 @@ import 'package:twake_chat/pages/new_private_chat/widget/no_contacts_found.dart'
 import 'package:twake_chat/presentation/mixins/contacts_view_controller_mixin.dart';
 import 'package:twake_chat/presentation/model/contact/presentation_contact.dart';
 import 'package:twake_chat/presentation/model/contact/presentation_contact_success.dart';
+import 'package:twake_chat/domain/usecase/contacts/delete_third_party_contact_box_interactor.dart';
+import 'package:twake_chat/domain/usecase/contacts/post_address_book_interactor.dart';
+import 'package:twake_chat/domain/usecase/invitation/get_invitation_status_interactor.dart';
+import 'package:twake_chat/domain/usecase/invitation/hive_delete_invitation_status_interactor.dart';
+import '../contacts_tab_view_bottom_bar_test.mocks.dart';
+import 'package:matrix/matrix.dart';
+import 'package:provider/provider.dart' as provider;
+import 'package:twake_chat/widgets/matrix.dart';
+import '../../../fake_client.dart';
+import '../../chat_list/chat_list_header_test_harness.dart';
 
 class _TestContactsTabController extends Mock
     with ContactsViewControllerMixin
@@ -72,13 +83,18 @@ void main() {
       overrides: [
         matrixProfileDatasourceProvider.overrideWithValue(datasource),
       ],
-      child: MaterialApp(
-        locale: const Locale('en'),
-        localizationsDelegates: L10n.localizationsDelegates,
-        supportedLocales: L10n.supportedLocales,
-        home: Scaffold(
-          body: CustomScrollView(
-            slivers: [SliverContactsWithMatrixId(controller: controller)],
+      child: provider.Provider<MatrixState>.value(
+        value: FakeMatrixState(
+          Client('tile', database: EventIdListDatabase(const [])),
+        ),
+        child: MaterialApp(
+          locale: const Locale('en'),
+          localizationsDelegates: L10n.localizationsDelegates,
+          supportedLocales: L10n.supportedLocales,
+          home: Scaffold(
+            body: CustomScrollView(
+              slivers: [SliverContactsWithMatrixId(controller: controller)],
+            ),
           ),
         ),
       ),
@@ -103,5 +119,45 @@ void main() {
 
     expect(find.byType(NoContactsFound), findsOneWidget);
     expect(find.byType(ExpansionContactListTile), findsNothing);
+  });
+
+  testWidgets('a phone number with no account can still be messaged', (
+    tester,
+  ) async {
+    const number = '@+12125550124:numberinbox.test';
+    controller.presentationContactNotifier.value = const Right(
+      PresentationExternalContactSuccess(
+        contact: PresentationContact(
+          matrixId: number,
+          displayName: '+12125550124',
+        ),
+      ),
+    );
+    // The contact row asks whether an invitation was already sent.
+    getIt
+      ..registerSingleton<HiveGetInvitationStatusInteractor>(
+        MockHiveGetInvitationStatusInteractor(),
+      )
+      ..registerSingleton<GetInvitationStatusInteractor>(
+        MockGetInvitationStatusInteractor(),
+      )
+      ..registerSingleton<PostAddressBookInteractor>(
+        MockPostAddressBookInteractor(),
+      )
+      ..registerSingleton<HiveDeleteInvitationStatusInteractor>(
+        MockHiveDeleteInvitationStatusInteractor(),
+      )
+      ..registerSingleton<DeleteThirdPartyContactBoxInteractor>(
+        MockDeleteThirdPartyContactBoxInteractor(),
+      );
+    await pumpTile(tester, _FakeProfileDatasource(() async => null));
+    await tester.pump();
+
+    expect(find.byType(NoContactsFound), findsNothing);
+    final tile = tester.widget<ExpansionContactListTile>(
+      find.byType(ExpansionContactListTile),
+    );
+    expect(tile.contact.matrixId, number);
+    expect(tile.contact.displayName, '+12125550124');
   });
 }

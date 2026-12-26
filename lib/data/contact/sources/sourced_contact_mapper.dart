@@ -3,6 +3,7 @@ import 'package:twake_chat/domain/contact/entities/contact_source_value.dart';
 import 'package:twake_chat/domain/contact/sources/contact_source.dart';
 import 'package:twake_chat/domain/model/contact/contact.dart';
 import 'package:twake_chat/domain/model/contact/third_party_status.dart';
+import 'package:twake_chat/embedding/phone_identity.dart';
 
 /// Maps a legacy domain [Contact] to a [SourcedContact].
 ///
@@ -23,7 +24,9 @@ SourcedContact? contactToSourcedContact({
       displayName: contact.displayName,
       emails: _nonEmpty(contact.emails?.map((email) => email.address)),
       phones: _nonEmpty(contact.phoneNumbers?.map((phone) => phone.number)),
-      active: _isActive(contact),
+      // A phone number can always be messaged, and the stored contact does not
+      // keep a status.
+      active: _isActive(contact) || isPhoneMatrixId(matrixId),
       updatedAt: updatedAt,
     ),
   );

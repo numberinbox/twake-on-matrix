@@ -1,3 +1,4 @@
+import '../../utils/fake_file_picker.dart';
 import 'dart:io';
 
 import 'package:cross_file/cross_file.dart';
@@ -608,5 +609,106 @@ void main() {
               as List<FileInfo>;
       expect(captured.single.filePath, 'cache/file_picker/1/doc.pdf');
     });
+  });
+
+  group('picking files to send', () {
+    late FilePickerPlatform original;
+    setUp(() => original = FilePickerPlatform.instance);
+    tearDown(() => FilePickerPlatform.instance = original);
+
+    void picks(List<PlatformFile> files) =>
+        FilePickerPlatform.instance = FakeFilePicker(files);
+
+    testWidgets('cancelled sends nothing', (tester) async {
+      picks([]);
+      var sent = false;
+      await withContext(tester, (context) async {
+        mixin.sendFileAction(
+          context,
+          room: room,
+          popContext: false,
+          onSendFileCallback: () => sent = true,
+        );
+        await tester.pump();
+      });
+      verifyZeroInteractions(uploadManager);
+      expect(sent, isFalse);
+    });
+
+    testWidgets('several files are sent in the order picked', (tester) async {
+      picks([ChosenFile('b.pdf'), ChosenFile('a.txt'), ChosenFile('c.zip')]);
+      await withContext(tester, (context) async {
+        mixin.sendFileAction(context, room: room, popContext: false);
+        await tester.pump();
+      });
+      final files =
+          verify(
+                uploadManager.uploadFileMobile(
+                  room: room,
+                  fileInfos: captureAnyNamed('fileInfos'),
+                  copiedForSend: true,
+                ),
+              ).captured.single
+              as List<FileInfo>;
+      expect(files.map((f) => f.fileName), ['b.pdf', 'a.txt', 'c.zip']);
+      expect(files.map((f) => f.filePath), [
+        'picked/b.pdf',
+        'picked/a.txt',
+        'picked/c.zip',
+      ]);
+    });
+
+    test('reads none when cancelled', () async {
+      picks([]);
+      expect(await mixin.pickFilesFromSystem(), isEmpty);
+    });
+
+    test('reads every file in order with its contents', () async {
+      picks([
+        ChosenFile('b.pdf', bytes: [2]),
+        ChosenFile('a.txt', bytes: [1]),
+      ]);
+      final files = await mixin.pickFilesFromSystem();
+      expect(files.map((f) => f.name), ['b.pdf', 'a.txt']);
+      expect(files.map((f) => f.bytes), [
+        [2],
+        [1],
+      ]);
+    });
+  });
+
+  testWidgets('a pasted image of an unknown type is named after its subtype', (
+    tester,
+  ) async {
+    final temp = Directory.systemTemp.createTempSync('pasted_unknown');
+    final originalPaths = PathProviderPlatform.instance;
+    PathProviderPlatform.instance = _FakePathProvider(temp.path);
+    addTearDown(() {
+      PathProviderPlatform.instance = originalPaths;
+      temp.deleteSync(recursive: true);
+    });
+    late List<FileInfo> shown;
+    dialogOutcome = (files, _) {
+      shown = files;
+      return null;
+    };
+
+    await withContext(tester, (context) async {
+      await tester.runAsync(
+        () => mixin.sendPastedImagesNative(
+          context,
+          room: room,
+          images: [
+            MatrixImageFile(
+              bytes: Uint8List.fromList([1]),
+              name: 'copied',
+              mimeType: 'image/x-made-up',
+            ),
+          ],
+        ),
+      );
+    });
+
+    expect(shown.single.fileName, endsWith('.x-made-up'));
   });
 }

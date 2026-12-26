@@ -158,4 +158,38 @@ void main() {
       expect(result, isNull);
     });
   });
+
+  group('the ending added from the file type', () {
+    for (final (name, type, expected) in [
+      ('report', 'application/pdf', 'report.pdf'),
+      ('report.pdf', 'application/pdf', 'report.pdf'),
+      ('PHOTO.PNG', 'image/png', 'PHOTO.PNG'),
+    ]) {
+      testWidgets('$name of $type', (tester) async {
+        final result = await download(
+          tester,
+          MatrixFile(bytes: bytes, name: name, mimeType: type),
+        );
+        expect(result, p.join(downloads.path, expected));
+      });
+    }
+
+    testWidgets('a type with no ending still saves inside Downloads', (
+      tester,
+    ) async {
+      final result = await download(
+        tester,
+        MatrixFile(
+          bytes: bytes,
+          name: 'data',
+          mimeType: 'application/x-made-up',
+        ),
+      );
+
+      expect(result, isNotNull);
+      expect(p.dirname(result!), downloads.path);
+      expect(p.basename(result), startsWith('data'));
+      expect(File(result).readAsBytesSync(), bytes);
+    });
+  });
 }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:linagora_design_flutter/linagora_design_flutter.dart';
 import 'package:twake_chat/domain/people_search/entities/person.dart';
+import 'package:twake_chat/embedding/phone_identity.dart';
 import 'package:twake_chat/generated/l10n/app_localizations.dart';
 import 'package:twake_chat/pages/new_private_chat/widget/no_contacts_found.dart';
 import 'package:twake_chat/presentation/model/contact/presentation_contact.dart';
@@ -21,6 +22,7 @@ class PeopleSearchSliver extends ConsumerStatefulWidget {
     this.isSelected,
     this.isDisabled,
     this.isBanned,
+    this.listedElsewhere,
   });
 
   final TextEditingController textEditingController;
@@ -32,6 +34,10 @@ class PeopleSearchSliver extends ConsumerStatefulWidget {
   final bool Function(String matrixId)? isDisabled;
 
   final bool Function(String matrixId)? isBanned;
+
+  /// Whether the screen shows matches of its own for what was typed, so this
+  /// list must not say nobody was found.
+  final bool Function(String? ownId, String typed)? listedElsewhere;
 
   @override
   ConsumerState<PeopleSearchSliver> createState() => _PeopleSearchSliverState();
@@ -109,7 +115,8 @@ class _PeopleSearchSliverState extends ConsumerState<PeopleSearchSliver> {
   Widget build(BuildContext context) {
     final l10n = L10n.of(context)!;
     final ownId = ref.watch(activeUserIdProvider);
-    final keyword = widget.textEditingController.text.trim();
+    final text = widget.textEditingController.text.trim();
+    final keyword = searchKeywordFor(text, myUserId: ownId);
     if (keyword.isEmpty) {
       final recents = (ref.watch(recentPeopleProvider).value ?? const [])
           .where((p) => p.matrixId != ownId)
@@ -127,11 +134,14 @@ class _PeopleSearchSliverState extends ConsumerState<PeopleSearchSliver> {
           b.displayName ?? b.matrixId,
         ),
       );
-    final isMatrixId = keyword.isMatrixUserId;
-    final typed = isMatrixId && keyword != ownId && !known.containsKey(keyword)
-        ? [Person(matrixId: keyword)]
+    final typedId =
+        typedPhoneContact(keyword, myUserId: ownId) ??
+        (keyword.isMatrixUserId ? keyword : null);
+    final typed =
+        typedId != null && typedId != ownId && !known.containsKey(typedId)
+        ? [Person(matrixId: typedId)]
         : const <Person>[];
-    final directory = keyword.length < 2 || isMatrixId
+    final directory = keyword.length < 2 || typedId != null
         ? null
         : ref.watch(directoryPeopleProvider(keyword));
     final server = (directory?.value ?? const <Person>[])
@@ -140,7 +150,10 @@ class _PeopleSearchSliverState extends ConsumerState<PeopleSearchSliver> {
     final pending = directory != null && directory is! AsyncData;
 
     if (typed.isEmpty && matches.isEmpty && server.isEmpty && !pending) {
-      return SliverToBoxAdapter(child: NoContactsFound(keyword: keyword));
+      if (widget.listedElsewhere?.call(ownId, text) ?? false) {
+        return const SliverToBoxAdapter();
+      }
+      return SliverToBoxAdapter(child: NoContactsFound(keyword: text));
     }
     return SliverMainAxisGroup(
       slivers: [

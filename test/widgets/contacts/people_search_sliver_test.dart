@@ -25,6 +25,63 @@ void main() {
 
   group('PeopleSearchSliver directory search', _directorySearchTests);
   group('PeopleSearchSliver own user', _ownUserTests);
+  group('PeopleSearchSliver typed phone number', _typedNumberTests);
+}
+
+void _typedNumberTests() {
+  const me = '@+12125550133:numberinbox.test';
+  const them = '@+12125550124:numberinbox.test';
+
+  testWidgets('offersThatPersonWithoutSearchingTheServer', (tester) async {
+    await _pumpSliver(
+      tester,
+      keyword: '+1 (212) 555-0124',
+      ownId: me,
+      directory: (_) async => fail('the server must not be asked'),
+    );
+    await tester.pump();
+
+    expect(_listedIds(tester), [them]);
+  });
+
+  testWidgets('ofAKnownPerson_listsThemOnce', (tester) async {
+    await _pumpSliver(
+      tester,
+      keyword: '+1 212 555 0124',
+      ownId: me,
+      known: const [Person(matrixId: them, displayName: 'Sara')],
+    );
+    await tester.pump();
+
+    expect(_listedIds(tester), [them]);
+  });
+
+  testWidgets('myOwnNumber_isNotOffered', (tester) async {
+    await _pumpSliver(tester, keyword: '+12125550133', ownId: me);
+    await tester.pump();
+
+    expect(_listedIds(tester), isEmpty);
+  });
+
+  testWidgets('forAnotherKindOfAccount_offersNobody', (tester) async {
+    await _pumpSliver(tester, keyword: '+12125550124');
+    await tester.pump();
+
+    expect(_listedIds(tester), isEmpty);
+  });
+
+  testWidgets('withMatchesShownElsewhere_doesNotSayNobodyWasFound', (
+    tester,
+  ) async {
+    await _pumpSliver(
+      tester,
+      keyword: 'zzz',
+      listedElsewhere: (_, typed) => typed == 'zzz',
+    );
+    await tester.pump();
+
+    expect(find.byType(NoContactsFound), findsNothing);
+  });
 }
 
 void _directorySearchTests() {
@@ -121,6 +178,8 @@ Future<void> _pumpSliver(
   List<Person> recents = const [],
   List<Person> known = const [],
   Future<List<Person>> Function(String term)? directory,
+  String ownId = _me,
+  bool Function(String? ownId, String typed)? listedElsewhere,
 }) async {
   final controller = TextEditingController(text: keyword);
   addTearDown(controller.dispose);
@@ -128,7 +187,7 @@ Future<void> _pumpSliver(
     ProviderScope(
       retry: (_, _) => null,
       overrides: [
-        activeUserIdProvider.overrideWithValue(_me),
+        activeUserIdProvider.overrideWithValue(ownId),
         recentPeopleProvider.overrideWith((ref) async => recents),
         knownPeopleProvider.overrideWith((ref) async => known),
         directoryPeopleProvider.overrideWith(
@@ -151,6 +210,7 @@ Future<void> _pumpSliver(
               slivers: [
                 PeopleSearchSliver(
                   textEditingController: controller,
+                  listedElsewhere: listedElsewhere,
                   onTap: (_) {},
                 ),
               ],

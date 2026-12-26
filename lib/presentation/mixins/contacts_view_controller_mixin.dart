@@ -18,6 +18,7 @@ import 'package:twake_chat/domain/model/contact/contact.dart'
 import 'package:twake_chat/domain/model/contact/contact_status.dart';
 import 'package:twake_chat/domain/model/contact/contact_type.dart';
 import 'package:twake_chat/domain/usecase/search/search_recent_chat_interactor.dart';
+import 'package:twake_chat/embedding/phone_identity.dart';
 import 'package:twake_chat/pages/contacts_tab/contacts_controller.dart';
 import 'package:twake_chat/presentation/enum/contacts/warning_contacts_banner_enum.dart';
 import 'package:twake_chat/presentation/extensions/client_extension.dart';
@@ -439,6 +440,8 @@ mixin class ContactsViewControllerMixin {
 
   /// Copies the store snapshot. False while the store has not emitted yet:
   /// an empty list then would be a fake "no contacts" result.
+  String? _myUserId;
+
   bool _syncUnifiedContacts(BuildContext context) {
     final container = _tryContainer(context);
     _goneDirectChats =
@@ -457,7 +460,11 @@ mixin class ContactsViewControllerMixin {
     required MatrixLocalizations matrixLocalizations,
   }) {
     final storeReady = _syncUnifiedContacts(context);
-    final keyword = _debouncer.value.trim();
+    _myUserId = client.userID;
+    final keyword = searchKeywordFor(
+      _debouncer.value.trim(),
+      myUserId: _myUserId,
+    );
     if (storeReady) {
       _refreshContacts(keyword);
       _refreshPhoneBookContacts(keyword);
@@ -492,20 +499,20 @@ mixin class ContactsViewControllerMixin {
   }
 
   Either<Failure, Success>? _checkExternalContact(String keyword) {
-    if (keyword.isValidMatrixId &&
-        keyword.startsWith("@") &&
-        !_isGone(keyword)) {
-      return Right(
-        PresentationExternalContactSuccess(
-          contact: PresentationContact(
-            matrixId: keyword,
-            displayName: keyword.substring(1),
-            type: ContactType.external,
-          ),
+    final phone = typedPhoneContact(keyword, myUserId: _myUserId);
+    final matrixId =
+        phone ??
+        (keyword.isValidMatrixId && keyword.startsWith("@") ? keyword : null);
+    if (matrixId == null || _isGone(matrixId)) return null;
+    return Right(
+      PresentationExternalContactSuccess(
+        contact: PresentationContact(
+          matrixId: matrixId,
+          displayName: phone != null ? keyword : matrixId.substring(1),
+          type: ContactType.external,
         ),
-      );
-    }
-    return null;
+      ),
+    );
   }
 
   Future<void> _refreshPhoneBookContacts(String keyword) async {

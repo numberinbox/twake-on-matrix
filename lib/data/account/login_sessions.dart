@@ -21,6 +21,11 @@ class LoginSessions {
   LoginSessions([this._attached]);
 
   LoginHost? _attached;
+  final _hasHost = Completer<void>();
+
+  /// Completes when a [LoginHost] is attached for the first time.
+  Future<void> get attached => _hasHost.future;
+
   final Map<String, LoginSession> _byId = {};
   LoginSession? _pending;
   HomeserverSummary? _homeserverSummary;
@@ -40,6 +45,7 @@ class LoginSessions {
   /// listeners are cancelled.
   void attach(LoginHost host) {
     _attached = host;
+    if (!_hasHost.isCompleted) _hasHost.complete();
     _dropSessions();
   }
 

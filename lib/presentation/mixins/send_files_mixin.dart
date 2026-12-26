@@ -163,7 +163,7 @@ mixin SendFilesMixin {
       return FileInfo(file.name, filePath: file.path);
     }).toList();
 
-    if (fileInfos == null || fileInfos.isEmpty) return;
+    if (fileInfos.isEmpty) return;
     // Await the queueing pass before clearing composer/reply state so the
     // callback runs after the placeholder events exist, mirroring
     // [pickAndSendMediaNative] and avoiding a callback-vs-dispose race.

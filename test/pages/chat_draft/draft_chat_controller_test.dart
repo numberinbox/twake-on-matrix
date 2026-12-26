@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -18,6 +19,7 @@ import 'package:twake_chat/domain/direct_chat/repositories/direct_chat_repositor
 import 'package:twake_chat/domain/model/file_info/file_info.dart';
 import 'package:twake_chat/domain/model/file_info/image_file_info.dart';
 import 'package:twake_chat/domain/usecase/room/unblock_user_interactor.dart';
+import 'package:twake_chat/pages/chat/send_file_dialog/send_file_dialog.dart';
 import 'package:twake_chat/pages/chat/send_media_native_dialog/send_media_native_dialog.dart';
 import 'package:twake_chat/pages/chat_draft/draft_chat.dart';
 import 'package:twake_chat/pages/chat_draft/draft_chat_controller.dart';
@@ -31,6 +33,8 @@ import 'package:twake_chat/utils/responsive/responsive_utils.dart';
 import 'package:twake_chat/utils/matrix_sdk_extensions/thread/thread_send_target.dart';
 // ignore: depend_on_referenced_packages
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
+
+import '../../utils/fake_file_picker.dart';
 
 class _StubContacts extends ContactsController {
   @override
@@ -210,6 +214,20 @@ class _TestDraft extends DraftChat {
 }
 
 class _TestScreenState extends DraftChatScreenState {
+  /// The files offered in the send dialog, which is not opened here.
+  List<MatrixFile>? offered;
+
+  @override
+  Future<SendMediaDialogResult?> sendImagesWithCaption({
+    Room? room,
+    required BuildContext context,
+    required List<MatrixFile> matrixFiles,
+    String? pendingText,
+  }) async {
+    offered = matrixFiles;
+    return null;
+  }
+
   @override
   Widget build(BuildContext context) {
     ref.watch(draftChatControllerProvider(contactMxId));
@@ -742,6 +760,63 @@ void main() {
       await tester.pump();
 
       expect(find.byType(SnackBar), findsOneWidget);
+    });
+  });
+
+  group('picking files to send', () {
+    late FilePickerPlatform original;
+    setUp(() => original = FilePickerPlatform.instance);
+    tearDown(() => FilePickerPlatform.instance = original);
+
+    Future<_Harness> pick(WidgetTester tester, List<PlatformFile> files) async {
+      FilePickerPlatform.instance = FakeFilePicker(files);
+      final harness = await _start(tester);
+      final context = tester.element(find.byType(_TestDraft));
+      harness.controller.sendFileOnWebAction(context);
+      await tester.pump();
+      return harness;
+    }
+
+    testWidgets('cancelled shows nothing', (tester) async {
+      await pick(tester, []);
+      await tester.pumpAndSettle();
+      expect(
+        (tester.state(find.byType(_TestDraft)) as _TestScreenState).offered,
+        isNull,
+      );
+      expect(find.byType(SnackBar), findsNothing);
+    });
+
+    testWidgets('several files are offered in order with their contents', (
+      tester,
+    ) async {
+      await pick(tester, [
+        ChosenFile('b.pdf', bytes: [2]),
+        ChosenFile('a.txt', bytes: [1]),
+      ]);
+      await tester.pump(const Duration(seconds: 1));
+      final offered =
+          (tester.state(find.byType(_TestDraft)) as _TestScreenState).offered!;
+      expect(offered.map((f) => f.name), ['b.pdf', 'a.txt']);
+      expect(offered.map((f) => f.bytes), [
+        [2],
+        [1],
+      ]);
+    });
+
+    testWidgets('leaving during the read causes no error', (tester) async {
+      final read = Completer<void>();
+      FilePickerPlatform.instance = FakeFilePicker([
+        ChosenFile('slow.pdf', gate: read),
+      ]);
+      final harness = await _start(tester);
+      final context = tester.element(find.byType(_TestDraft));
+      harness.controller.sendFileOnWebAction(context);
+      await tester.pump();
+      await harness.unmount();
+      read.complete();
+      await tester.pump();
+      expect(tester.takeException(), isNull);
     });
   });
 }
