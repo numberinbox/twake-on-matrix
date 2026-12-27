@@ -1,5 +1,6 @@
 import 'dart:collection';
 
+import 'package:twake_chat/embedding/host_sign_in.dart';
 import 'package:twake_chat/data/datasource/contact/address_book_datasource.dart';
 import 'package:twake_chat/data/datasource/contact/hive_third_party_contact_datasource.dart';
 import 'package:twake_chat/data/datasource/contact/contacts_provider.dart';
@@ -231,7 +232,9 @@ class GetItInitializer {
 
   void bindingDatasourceImpl() {
     getIt.registerLazySingleton<RecoveryWordsDataSource>(
-      () => RecoveryWordsDataSourceImpl(getIt.get<RecoveryWordsAPI>()),
+      () =>
+          hostRecoveryWords ??
+          RecoveryWordsDataSourceImpl(getIt.get<RecoveryWordsAPI>()),
     );
     getIt.registerFactory<TomContactsDatasource>(
       () => TomContactsDatasourceImpl(),

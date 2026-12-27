@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:matrix/matrix.dart';
 import 'package:twake_chat/config/app_constants.dart';
 import 'package:twake_chat/config/go_routes/app_routes.dart';
+import 'package:twake_chat/data/datasource/recovery_words_data_source.dart';
 import 'package:twake_chat/providers/active_matrix_client_provider.dart';
 import 'package:twake_chat/providers/login_sessions_provider.dart';
 import 'package:twake_chat/utils/client_manager.dart';
@@ -13,6 +14,9 @@ import 'package:twake_chat/widgets/twake_app.dart';
 /// Signs out of the whole host app. When set, "Log out" in chat calls it instead
 /// of signing out of chat alone.
 Future<void> Function()? hostSignOut;
+
+/// Where a host app keeps the recovery key; without it chat uses a ToM server.
+RecoveryWordsDataSource? hostRecoveryWords;
 
 /// Lets a host app sign the chat in and out, with no login screen.
 ///
