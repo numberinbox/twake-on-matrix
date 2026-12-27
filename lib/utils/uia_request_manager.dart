@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:animations/animations.dart';
+import 'package:twake_chat/config/app_constants.dart';
+import 'package:twake_chat/embedding/host_sign_in.dart';
 import 'package:twake_chat/utils/dialog/twake_dialog.dart';
 import 'package:twake_chat/utils/url_launcher.dart';
 import 'package:twake_chat/widgets/matrix.dart';
@@ -73,6 +75,8 @@ extension UiaRequestManager on MatrixState {
               session: uiaRequest.session,
             ),
           );
+        case AppConstants.jwtLoginType when hostChatPass != null:
+          return await answerWithHostPass(uiaRequest, client.userID!);
         case _:
           final url = Uri.parse(
             '${client.homeserver}/_matrix/client/r0/auth/$stage/fallback/web?session=${uiaRequest.session}',

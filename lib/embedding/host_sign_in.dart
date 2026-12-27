@@ -18,6 +18,33 @@ Future<void> Function()? hostSignOut;
 /// Where a host app keeps the recovery key; without it chat uses a ToM server.
 RecoveryWordsDataSource? hostRecoveryWords;
 
+/// A fresh pass for the chat server, from a host app. It proves who is asking
+/// when the server wants that again, as before an encryption reset.
+Future<String> Function()? hostChatPass;
+
+final _answered = Expando<bool>();
+
+/// Answers [uia] with a fresh [hostChatPass] for [userId]. Only once: a server
+/// that asks again has refused it.
+Future<void> answerWithHostPass(UiaRequest<dynamic> uia, String userId) async {
+  if (_answered[uia] ?? false) return uia.cancel();
+  _answered[uia] = true;
+  try {
+    await uia.completeStage(
+      AuthenticationData(
+        type: AppConstants.jwtLoginType,
+        session: uia.session,
+        additionalFields: {
+          'token': await hostChatPass!(),
+          'identifier': AuthenticationUserIdentifier(user: userId).toJson(),
+        },
+      ),
+    );
+  } catch (error) {
+    uia.cancel(error is Exception ? error : Exception(error));
+  }
+}
+
 /// The iOS keychain group of the host app, which the host is entitled to use.
 String? hostKeychainGroup;
 
