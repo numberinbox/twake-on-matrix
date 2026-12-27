@@ -18,6 +18,9 @@ Future<void> Function()? hostSignOut;
 /// Where a host app keeps the recovery key; without it chat uses a ToM server.
 RecoveryWordsDataSource? hostRecoveryWords;
 
+/// The iOS keychain group of the host app, which the host is entitled to use.
+String? hostKeychainGroup;
+
 /// Lets a host app sign the chat in and out, with no login screen.
 ///
 /// The chat app has to be in the tree: its `MatrixState` hosts the sessions.

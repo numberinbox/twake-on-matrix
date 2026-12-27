@@ -2,15 +2,19 @@ import 'dart:convert';
 
 import 'package:twake_chat/config/app_config.dart';
 import 'package:twake_chat/domain/keychain_sharing/keychain_sharing_restore_token.dart';
+import 'package:twake_chat/embedding/host_sign_in.dart';
 import 'package:twake_chat/utils/platform_infos.dart';
 import 'package:twake_chat/utils/string_extension.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:matrix/matrix.dart';
 
 class KeychainSharingManager {
-  static FlutterSecureStorage get _secureStorage => const FlutterSecureStorage(
+  static String get group =>
+      hostKeychainGroup ?? AppConfig.iOSKeychainSharingId;
+
+  static FlutterSecureStorage get _secureStorage => FlutterSecureStorage(
     iOptions: IOSOptions(
-      groupId: AppConfig.iOSKeychainSharingId,
+      groupId: group,
       accountName: AppConfig.iOSKeychainSharingAccount,
       synchronizable: false,
       accessibility: KeychainAccessibility.first_unlock_this_device,
