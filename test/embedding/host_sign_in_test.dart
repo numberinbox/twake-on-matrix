@@ -245,7 +245,7 @@ void main() {
     expect(location(), '/');
     expect(chat.userId, isNull);
     expect(
-      Logs().outputEvents.where((e) => '${e.title}'.contains(_token)),
+      Logs().outputEvents.where((e) => e.title.contains(_token)),
       isEmpty,
     );
   });
@@ -254,6 +254,16 @@ void main() {
     expect(chat.userId, isNull);
     container.read(_active.notifier).set(client);
     expect(chat.userId, isNull);
+  });
+
+  test('tells when the account is gone, and only then', () async {
+    var gone = 0;
+    chat.onSignedOut(() => gone++);
+    await signIn();
+    expect(gone, 0);
+    container.read(_active.notifier).set(null);
+    await pumpEventQueue();
+    expect(gone, 1);
   });
 
   test('signs out every account that is signed in', () async {

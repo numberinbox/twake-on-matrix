@@ -438,10 +438,10 @@ mixin class ContactsViewControllerMixin {
     }
   }
 
-  /// Copies the store snapshot. False while the store has not emitted yet:
-  /// an empty list then would be a fake "no contacts" result.
   String? _myUserId;
 
+  /// Copies the store snapshot. False while the store has not emitted yet:
+  /// an empty list then would be a fake "no contacts" result.
   bool _syncUnifiedContacts(BuildContext context) {
     final container = _tryContainer(context);
     _goneDirectChats =

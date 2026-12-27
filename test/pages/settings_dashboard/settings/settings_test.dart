@@ -24,6 +24,7 @@ import 'package:twake_chat/domain/exception/tom_configuration_not_found.dart';
 import 'package:twake_chat/domain/model/tom_configurations.dart';
 import 'package:twake_chat/domain/model/tom_server_information.dart';
 import 'package:twake_chat/domain/repository/tom_configurations_repository.dart';
+import 'package:twake_chat/embedding/host_sign_in.dart';
 import 'package:twake_chat/generated/l10n/app_localizations.dart';
 import 'package:twake_chat/pages/settings_dashboard/settings/settings.dart';
 import 'package:twake_chat/providers/active_matrix_client_provider.dart';
@@ -506,6 +507,22 @@ void main() {
       expect(find.text('welcome'), findsOneWidget);
       expect(flow.opened, ['$authUrl?logout=1']);
       expect(flow.failures, isEmpty);
+      expect(flow.uncaught, isEmpty);
+    });
+
+    testWidgets('inside a host app the host signs out, not chat alone', (
+      tester,
+    ) async {
+      var hostSignedOut = 0;
+      hostSignOut = () async => hostSignedOut++;
+      addTearDown(() => hostSignOut = null);
+      final flow = _LogoutFlow(tester);
+
+      await flow.logOut(loginType: LoginType.mLoginToken, authUrl: authUrl);
+
+      expect(hostSignedOut, 1);
+      expect(find.text('welcome'), findsNothing);
+      expect(flow.opened, isEmpty);
       expect(flow.uncaught, isEmpty);
     });
 

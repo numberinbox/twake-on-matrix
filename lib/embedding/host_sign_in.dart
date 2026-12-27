@@ -10,6 +10,10 @@ import 'package:twake_chat/utils/client_manager.dart';
 import 'package:twake_chat/widgets/layouts/agruments/logged_in_body_args.dart';
 import 'package:twake_chat/widgets/twake_app.dart';
 
+/// Signs out of the whole host app. When set, "Log out" in chat calls it instead
+/// of signing out of chat alone.
+Future<void> Function()? hostSignOut;
+
 /// Lets a host app sign the chat in and out, with no login screen.
 ///
 /// The chat app has to be in the tree: its `MatrixState` hosts the sessions.
@@ -55,6 +59,13 @@ class HostSignIn {
     } finally {
       subscription.close();
     }
+  }
+
+  /// Calls [listener] when the account is gone, whoever signed it out.
+  void onSignedOut(void Function() listener) {
+    _container.listen(activeMatrixClientProvider, (_, client) {
+      if (client == null) listener();
+    });
   }
 
   Future<void> signOut() async {

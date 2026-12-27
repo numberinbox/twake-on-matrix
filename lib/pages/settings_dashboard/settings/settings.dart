@@ -5,6 +5,7 @@ import 'package:twake_chat/config/app_config.dart';
 import 'package:twake_chat/domain/model/extensions/common_settings/common_settings_extensions.dart';
 import 'package:twake_chat/domain/model/extensions/homeserver_summary_extensions.dart';
 import 'package:twake_chat/domain/profile/entities/account_profile.dart';
+import 'package:twake_chat/embedding/host_sign_in.dart';
 import 'package:twake_chat/event/twake_inapp_event_types.dart';
 import 'package:twake_chat/pages/bootstrap/bootstrap_dialog.dart';
 import 'package:twake_chat/pages/call/call_controller.dart';
@@ -99,6 +100,14 @@ class SettingsController extends ConsumerState<Settings> with ConnectPageMixin {
     }
 
     await _tryToUploadKeyBackup();
+
+    final signOutOfHost = hostSignOut;
+    if (signOutOfHost != null) {
+      await TwakeDialog.showFutureLoadingDialogFullScreen(
+        future: signOutOfHost,
+      );
+      return;
+    }
 
     if (PlatformInfos.isMobile) {
       await _logoutActionsOnMobile();
