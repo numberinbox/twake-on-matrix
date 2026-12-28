@@ -2281,7 +2281,7 @@
     }
   },
   "downloading": "Đang tải",
-  "settingUpYourTwake": "Đang thiết lập Twake của bạn\nNó có thể mất một thời gian",
+  "settingUpYourTwake": "Đang thiết lập NumberInbox Chat của bạn\nNó có thể mất một thời gian",
   "recoveringYourEncryptedChats": "Khôi phục các cuộc trò chuyện được mã hóa của bạn",
   "configureDataEncryption": "Cấu hình mã hóa dữ liệu",
   "configurationNotFound": "Không tìm thấy dữ liệu cấu hình",

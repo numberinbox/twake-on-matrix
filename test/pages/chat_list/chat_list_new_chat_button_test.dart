@@ -75,6 +75,35 @@ void main() {
   }
 
   group('new chat pen', () {
+    for (final width in [400.0, 1300.0]) {
+      testWidgets('uses the brand gradient and white pen at width $width', (
+        tester,
+      ) async {
+        await pumpPen(tester, width: width);
+        final icon = tester.widget<IconButton>(
+          find.widgetWithIcon(IconButton, Icons.mode_edit_outline_outlined),
+        );
+        expect(icon.color, Colors.white);
+        final ink = find.byWidgetPredicate((widget) {
+          if (widget is! Ink) return false;
+          final decoration = widget.decoration;
+          final gradient = decoration is ShapeDecoration
+              ? decoration.gradient
+              : null;
+          return gradient is LinearGradient;
+        });
+        expect(ink, findsOneWidget);
+        final gradient =
+            (tester.widget<Ink>(ink).decoration as ShapeDecoration).gradient!
+                as LinearGradient;
+        expect(gradient.colors, const [
+          Color(0xFFC12692),
+          Color(0xFFB82CA9),
+          Color(0xFF9D3BC1),
+        ]);
+      });
+    }
+
     testWidgets('on a single column sits in a floating capsule', (
       tester,
     ) async {

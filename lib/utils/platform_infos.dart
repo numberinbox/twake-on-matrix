@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:twake_chat/config/numberinbox_chat_brand.dart';
 import 'package:twake_chat/utils/url_launcher.dart';
 import 'package:twake_chat/widgets/twake_app.dart';
 import 'package:flutter/foundation.dart';
@@ -86,12 +87,11 @@ abstract class PlatformInfos {
         ),
       ],
       applicationIcon: SvgPicture.asset(
-        'assets/logo.svg',
+        NumberInboxChatBrand.markAsset,
         width: 56,
         height: 56,
-        fit: BoxFit.fill,
       ),
-      applicationName: AppConfig.applicationName,
+      applicationName: NumberInboxChatBrand.displayName,
     );
   }
 }

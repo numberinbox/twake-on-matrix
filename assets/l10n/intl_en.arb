@@ -2440,7 +2440,7 @@
   "explainPermissionToAccessPhotos": "To share photos, go to Settings > Permissions and enable access to your photo library. You can revoke this permission at any time. Twake Chat only stores media you share in chats. Your photo library stays on your device.",
   "explainPermissionToAccessVideos": "To share videos, go to Settings > Permissions and enable access to your video library. You can revoke this permission at any time. Twake Chat only stores media you share in chats. Your video library stays on your device.",
   "downloading": "Downloading",
-  "settingUpYourTwake": "Setting up Twake Chat…\nThis may take a moment",
+  "settingUpYourTwake": "Setting up NumberInbox Chat…\nThis may take a moment",
   "backingUpYourMessage": "Setting up message backup…",
   "recoveringYourEncryptedChats": "Recovering your encrypted chats",
   "configureDataEncryption": "Configure data encryption",

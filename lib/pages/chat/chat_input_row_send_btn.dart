@@ -1,3 +1,4 @@
+import 'package:twake_chat/config/numberinbox_chat_brand.dart';
 import 'package:twake_chat/pages/chat/chat_input_row_style.dart';
 import 'package:twake_chat/pages/chat/send_menu_action.dart';
 import 'package:twake_chat/presentation/mixins/audio_mixin.dart';
@@ -128,7 +129,11 @@ class ChatInputRowSendBtn extends StatelessWidget with TwakeContextMenuMixin {
               tooltipTriggerMode: menuActions == null
                   ? null
                   : TooltipTriggerMode.manual,
-              imagePath: Assets.images.icSend.path,
+              imagePath: NumberInboxChatBrand.sendGlyphAsset,
+              buttonDecoration: const BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: NumberInboxChatBrand.actionGradient,
+              ),
               paddingAll: 0,
             ),
           );

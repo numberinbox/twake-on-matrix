@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:twake_chat/config/numberinbox_chat_brand.dart';
 import 'package:twake_chat/domain/model/file_info/file_info.dart';
 import 'package:twake_chat/domain/model/file_info/video_file_info.dart';
 import 'package:twake_chat/generated/l10n/app_localizations.dart';
@@ -270,10 +271,23 @@ class _SendMediaNativeDialogState extends State<SendMediaNativeDialog> {
                     FloatingActionButton(
                       onPressed: hasSendable ? _send : null,
                       backgroundColor: hasSendable
-                          ? Theme.of(context).colorScheme.primary
+                          ? Colors.transparent
                           : Theme.of(context).disabledColor,
+                      clipBehavior: Clip.antiAlias,
                       tooltip: L10n.of(context)!.send,
-                      child: const Icon(Icons.send, color: Colors.white),
+                      child: hasSendable
+                          ? Ink(
+                              decoration: const BoxDecoration(
+                                gradient: NumberInboxChatBrand.actionGradient,
+                              ),
+                              child: const SizedBox.expand(
+                                child: Icon(
+                                  Icons.send,
+                                  color: NumberInboxChatBrand.actionForeground,
+                                ),
+                              ),
+                            )
+                          : const Icon(Icons.send, color: Colors.white),
                     ),
                   ],
                 ),

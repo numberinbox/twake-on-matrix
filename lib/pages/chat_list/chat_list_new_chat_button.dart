@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:keyboard_shortcuts/keyboard_shortcuts.dart';
+import 'package:twake_chat/config/numberinbox_chat_brand.dart';
 import 'package:twake_chat/generated/l10n/app_localizations.dart';
 import 'package:twake_chat/pages/chat_list/chat_list.dart';
 import 'package:twake_chat/pages/chat_list/chat_list_view_style.dart';
@@ -23,12 +24,19 @@ class ChatListNewChatButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = L10n.of(context)!;
-    Widget pen(VoidCallback onPressed) => IconButton(
-      key: const Key('new_chat_pen'),
-      tooltip: l10n.newChat,
-      iconSize: ChatListViewStyle.editIconSize,
-      icon: const Icon(Icons.mode_edit_outline_outlined),
-      onPressed: onPressed,
+    Widget pen(VoidCallback onPressed) => Ink(
+      decoration: const ShapeDecoration(
+        shape: CircleBorder(),
+        gradient: NumberInboxChatBrand.actionGradient,
+      ),
+      child: IconButton(
+        key: const Key('new_chat_pen'),
+        tooltip: l10n.newChat,
+        iconSize: ChatListViewStyle.editIconSize,
+        icon: const Icon(Icons.mode_edit_outline_outlined),
+        color: NumberInboxChatBrand.actionForeground,
+        onPressed: onPressed,
+      ),
     );
     TextStyle? textStyle() =>
         PopupMenuWidgetStyle.defaultItemTextStyle(context);
@@ -42,6 +50,8 @@ class ChatListNewChatButton extends StatelessWidget {
               icon: Icons.mode_edit_outline_outlined,
               tooltip: l10n.newChat,
               onPressed: controller.goToNewPrivateChat,
+              backgroundGradient: NumberInboxChatBrand.actionGradient,
+              foregroundColor: NumberInboxChatBrand.actionForeground,
             )
           : MenuAnchor(
               menuChildren: [

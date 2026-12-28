@@ -2360,7 +2360,7 @@
   "explainPermissionToAccessPhotos": "Twake Chat tidak menyinkronkan data antara perangkat Anda dan server kami. Kami hanya menyimpan media yang telah Anda kirim ke ruang obrolan. Semua file media yang dikirim ke obrolan dienkripsi dan disimpan dengan aman. Buka Pengaturan > Izin lalu aktifkan izin Penyimpanan: Foto. Anda juga dapat menolak akses ke pustaka media Anda kapan saja.",
   "explainPermissionToAccessVideos": "Twake Chat tidak menyinkronkan data antara perangkat Anda dan server kami. Kami hanya menyimpan media yang telah Anda kirim ke ruang obrolan. Semua file media yang dikirim ke obrolan dienkripsi dan disimpan dengan aman. Buka Pengaturan > Izin lalu aktifkan izin Penyimpanan: Video. Anda juga dapat menolak akses ke pustaka media Anda kapan saja.",
   "downloading": "Mengunduh",
-  "settingUpYourTwake": "Menyiapkan Twake Anda\nIni mungkin memerlukan beberapa saat",
+  "settingUpYourTwake": "Menyiapkan NumberInbox Chat Anda\nIni mungkin memerlukan beberapa saat",
   "backingUpYourMessage": "Menyiapkan lingkungan server untuk mencadangkan pesan Anda",
   "recoveringYourEncryptedChats": "Memulihkan obrolan terenkripsi Anda",
   "configureDataEncryption": "Konfigurasikan enkripsi data",

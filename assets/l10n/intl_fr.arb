@@ -2229,7 +2229,7 @@
     }
   },
   "downloading": "Téléchargement en cours",
-  "settingUpYourTwake": "Configuration de Twake Chat…\nCela peut prendre un moment",
+  "settingUpYourTwake": "Configuration de NumberInbox Chat…\nCela peut prendre un moment",
   "backingUpYourMessage": "Configuration de la sauvegarde des messages…",
   "recoveringYourEncryptedChats": "Récupération de vos conversations chiffrées",
   "configureDataEncryption": "Configurer le chiffrement des données",

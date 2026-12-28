@@ -7,6 +7,7 @@ import 'package:linagora_design_flutter/style/linagora_text_theme.dart';
 import 'package:matrix/matrix.dart';
 import 'package:scroll_to_index/scroll_to_index.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:twake_chat/config/numberinbox_chat_brand.dart';
 import 'package:twake_chat/config/setting_keys.dart';
 import 'package:twake_chat/data/scheduled_message/datasources_impl/scheduled_message_source.provider.dart';
 import 'package:twake_chat/di/global/get_it_initializer.dart';
@@ -26,6 +27,7 @@ import 'package:twake_chat/providers/active_matrix_client_provider.dart';
 import 'package:twake_chat/utils/platform_infos.dart';
 import 'package:twake_chat/utils/responsive/responsive_utils.dart';
 import 'package:twake_chat/utils/search/search_engine.dart';
+import 'package:twake_chat/widgets/twake_components/twake_icon_button.dart';
 
 import '../../domain/scheduled_message/usecases/fake_scheduled_message_source.dart';
 import '../../fake_client.dart';
@@ -316,6 +318,24 @@ void _scheduledMessagesButtonTests() =>
                       .padding
                   as EdgeInsets)
               .right;
+
+      testWidgets('a thread reply uses the same Send gradient', (tester) async {
+        chat.isThread = true;
+        chat.sendController.text = 'See you there';
+        chat.inputText.value = chat.sendController.text;
+
+        await pumpRow(tester);
+
+        final send = find.descendant(
+          of: _sendButton,
+          matching: find.byType(TwakeIconButton),
+        );
+        final button = tester.widget<TwakeIconButton>(send);
+        expect(
+          button.buttonDecoration?.gradient,
+          NumberInboxChatBrand.actionGradient,
+        );
+      });
 
       testWidgets('is hidden in a thread', (tester) async {
         chat.isThread = true;

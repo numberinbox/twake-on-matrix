@@ -1,8 +1,8 @@
 import 'package:twake_chat/pages/bootstrap/tom_bootstrap_dialog_style.dart';
-import 'package:twake_chat/generated/assets.gen.dart';
+import 'package:twake_chat/config/numberinbox_chat_brand.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter/material.dart';
 import 'package:twake_chat/generated/l10n/app_localizations.dart';
-import 'package:lottie/lottie.dart';
 
 class TomBootstrapDialogWebView extends StatelessWidget {
   final String description;
@@ -30,8 +30,8 @@ class TomBootstrapDialogWebView extends StatelessWidget {
                 ),
                 Padding(
                   padding: TomBootstrapDialogStyle.lottiePadding,
-                  child: LottieBuilder.asset(
-                    Assets.twakeLoading.path,
+                  child: SvgPicture.asset(
+                    NumberInboxChatBrand.markAsset,
                     width: TomBootstrapDialogStyle.lottieSize,
                     height: TomBootstrapDialogStyle.lottieSize,
                   ),

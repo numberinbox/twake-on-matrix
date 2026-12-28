@@ -11,10 +11,14 @@ class TwakeAppBarAction extends StatelessWidget {
     required this.icon,
     required this.tooltip,
     required this.onPressed,
+    this.backgroundGradient,
+    this.foregroundColor,
   });
 
   final IconData icon;
   final String tooltip;
+  final Gradient? backgroundGradient;
+  final Color? foregroundColor;
 
   /// Null greys the icon out.
   final VoidCallback? onPressed;
@@ -25,10 +29,11 @@ class TwakeAppBarAction extends StatelessWidget {
     return SizedBox.square(
       dimension: TwakeAppBarStyle.capsuleSize,
       child: FloatingCapsule(
+        gradient: onPressed == null ? null : backgroundGradient,
         child: IconButton(
           tooltip: tooltip,
           iconSize: TwakeAppBarStyle.capsuleIconSize,
-          color: onSurface,
+          color: foregroundColor ?? onSurface,
           disabledColor: onSurface.withValues(
             alpha: LinagoraStateLayer.disabledContentOpacity,
           ),

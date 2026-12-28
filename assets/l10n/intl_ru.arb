@@ -2253,7 +2253,7 @@
     }
   },
   "downloading": "Загрузка",
-  "settingUpYourTwake": "Настройка аккаунта\nЭто может занять некоторое время",
+  "settingUpYourTwake": "Настройка аккаунта NumberInbox Chat\nЭто может занять некоторое время",
   "backingUpYourMessage": "Настройка резервного копирования сообщений…",
   "recoveringYourEncryptedChats": "Восстановление зашифрованных чатов",
   "configureDataEncryption": "Настройка шифрования данных",
