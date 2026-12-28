@@ -9,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:twake_chat/data/app_update/forced_store_update.provider.dart';
 import 'package:twake_chat/domain/call/usecases/ensure_call_ring_push_rule_usecase.dart';
 import 'package:twake_chat/domain/call/usecases/ensure_call_ring_push_rule_usecase.provider.dart';
+import 'package:twake_chat/embedding/host_call.dart';
 import 'package:twake_chat/generated/l10n/app_localizations.dart';
 import 'package:twake_chat/pages/call/call_controller.dart';
 import 'package:twake_chat/pages/call/call_screen.dart';
@@ -170,12 +171,14 @@ class _IncomingCallHostState extends ConsumerState<IncomingCallHost> {
     _pushRules.close();
     _lifecycle.dispose();
     _stopRing();
+    hostCallRinging.value = false;
     super.dispose();
   }
 
   void _onState(IncomingCallState state) {
     _stopPushRing(state);
     final rings = state is IncomingCallRinging && !state.isInCall;
+    hostCallRinging.value = rings && !_isUpdateForced;
     if (!rings || _isUpdateForced) {
       _stopRing();
       return;

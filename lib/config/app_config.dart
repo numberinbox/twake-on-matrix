@@ -120,9 +120,8 @@ abstract class AppConfig {
       'https://${AppConstants.appLinkUniversalLinkDomain}/';
   static const String schemePrefix = 'matrix:';
   static const String pushNotificationsChannelId = 'twake_push';
-  static const String pushNotificationsChannelName = 'Twake Chat push channel';
-  static const String pushNotificationsChannelDescription =
-      'Push notifications for Twake Chat';
+  static const String pushNotificationsChannelName = 'Chat';
+  static const String pushNotificationsChannelDescription = 'Chat messages';
   static String pushNotificationsAppId = Platform.isIOS
       ? kReleaseMode
             ? "app.twake.ios.chat"

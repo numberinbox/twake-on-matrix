@@ -53,6 +53,23 @@ void main() {
     },
   );
 
+  test('isOverLock_isTrueWhileARingScreenHolds', () async {
+    // Arrange
+    _recordShowWhenLocked();
+
+    // Act
+    await AndroidCallScreen.holdOverLock();
+
+    // Assert
+    expect(AndroidCallScreen.isOverLock.value, isTrue);
+
+    // Act
+    await AndroidCallScreen.releaseOverLock();
+
+    // Assert
+    expect(AndroidCallScreen.isOverLock.value, isFalse);
+  });
+
   test('holdOverLock_offAndroid_doesNothing', () async {
     // Arrange
     final shown = _recordShowWhenLocked();

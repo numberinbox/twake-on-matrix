@@ -10,6 +10,7 @@ import 'package:just_audio/just_audio.dart';
 import 'package:twake_chat/data/repository/call/call_repository.provider.dart';
 import 'package:twake_chat/domain/model/call/call_models.dart';
 import 'package:twake_chat/domain/model/call/call_ring.dart';
+import 'package:twake_chat/embedding/host_call.dart';
 import 'package:twake_chat/generated/l10n/app_localizations.dart';
 import 'package:twake_chat/pages/call/call_controller.dart';
 import 'package:twake_chat/pages/call/call_screen.dart';
@@ -263,6 +264,25 @@ void _bannerTests() {
 }
 
 void _ringtoneTests() {
+  testWidgets('aRing_tellsAHostApp_untilItStops', (tester) async {
+    // Arrange
+    final host = await _pumpHost(tester);
+
+    // Act
+    host.repository.rings.add([_ring]);
+    await tester.pump();
+
+    // Assert
+    expect(hostCallRinging.value, isTrue);
+
+    // Act
+    host.repository.rings.add([]);
+    await tester.pumpAndSettle();
+
+    // Assert
+    expect(hostCallRinging.value, isFalse);
+  });
+
   testWidgets('aRing_ringsALoopedRingtone_untilItStops', (tester) async {
     // Arrange
     final host = await _pumpHost(tester);

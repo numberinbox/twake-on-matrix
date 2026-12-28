@@ -76,6 +76,26 @@ Future<void> _showUnlessRefused(Future<void> shown) async {
   }
 }
 
+/// Cancels the notifications of chat. A host app has its own, which stay.
+@visibleForTesting
+Future<void> cancelChatNotifications(
+  FlutterLocalNotificationsPlugin plugin,
+) async {
+  final android = plugin
+      .resolvePlatformSpecificImplementation<
+        AndroidFlutterLocalNotificationsPlugin
+      >();
+  if (android == null) return plugin.cancelAll();
+  for (final notification in await android.getActiveNotifications()) {
+    final id = notification.id;
+    if (id != null &&
+        (notification.channelId == AppConfig.pushNotificationsChannelId ||
+            notification.channelId == CallRingNotification.channelId)) {
+      await plugin.cancel(id);
+    }
+  }
+}
+
 /// Shown when the event of the push cannot be read: it may not be encrypted.
 Future<void> _showFallbackNotification(
   PushNotification notification, {
@@ -252,7 +272,7 @@ Future<void> _tryPushHelper(
     Logs().v('Notification is a clearing indicator.');
     if (notification.counts?.unread == 0) {
       if (notification.counts == null || notification.counts?.unread == 0) {
-        await flutterLocalNotificationsPlugin.cancelAll();
+        await cancelChatNotifications(flutterLocalNotificationsPlugin);
         final store = await SharedPreferences.getInstance();
         await store.setString(
           SettingKeys.notificationCurrentIds,

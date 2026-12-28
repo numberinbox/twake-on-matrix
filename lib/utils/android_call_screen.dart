@@ -10,11 +10,17 @@ abstract final class AndroidCallScreen {
 
   static var _ringScreens = 0;
 
+  /// Whether the activity is over the lock screen: a host app hides what else
+  /// it has on screen.
+  static final isOverLock = ValueNotifier<bool>(false);
+
   @visibleForTesting
   static var canShowOverLock = PlatformInfos.isAndroid;
 
   /// Never throws: without an activity, the ring still shows, under the lock.
   static Future<void> showWhenLocked({required bool isShown}) async {
+    // Told first, so that the host has hidden the rest when the screen shows.
+    isOverLock.value = isShown;
     try {
       await _channel.invokeMethod<void>('showWhenLocked', isShown);
     } catch (error, stackTrace) {
