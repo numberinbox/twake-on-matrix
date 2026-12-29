@@ -29,7 +29,7 @@ import 'package:twake_chat/domain/keychain_sharing/keychain_sharing_manager.dart
 import 'package:twake_chat/domain/model/extensions/push/push_notification_extension.dart';
 import 'package:twake_chat/domain/model/thread/thread_unread_state.dart';
 import 'package:twake_chat/domain/usecase/recovery/get_recovery_words_interactor.dart';
-import 'package:twake_chat/presentation/extensions/client_extension.dart';
+import 'package:twake_chat/embedding/host_sign_in.dart';
 import 'package:twake_chat/presentation/extensions/go_router_extensions.dart';
 import 'package:twake_chat/utils/client_manager.dart';
 import 'package:twake_chat/utils/matrix_sdk_extensions/client_stories_extension.dart';
@@ -345,19 +345,6 @@ class BackgroundPush {
           data: PusherData(
             url: Uri.parse(gatewayUrl),
             format: AppConfig.pushNotificationsPusherFormat,
-            additionalProperties: {
-              "default_payload": {
-                "aps": {
-                  "mutable-content": 1,
-                  "content-available": 1,
-                  "badge": 1,
-                  "sound": "default",
-                  "alert": {"loc-key": "newMessageInTwake", "loc-args": []},
-                },
-                "pusher_notification_client_identifier":
-                    targetClient.pusherNotificationClientIdentifier,
-              },
-            },
           ),
           kind: 'http',
         ),
@@ -566,24 +553,6 @@ class BackgroundPush {
             data: PusherData(
               url: Uri.parse(gatewayUrl!),
               format: AppConfig.pushNotificationsPusherFormat,
-              additionalProperties: PlatformInfos.isIOS
-                  ? {
-                      "default_payload": {
-                        "aps": {
-                          "mutable-content": 1,
-                          "content-available": 1,
-                          "badge": 1,
-                          "sound": "default",
-                          "alert": {
-                            "loc-key": "newMessageInTwake",
-                            "loc-args": [],
-                          },
-                        },
-                        "pusher_notification_client_identifier":
-                            client.pusherNotificationClientIdentifier,
-                      },
-                    }
-                  : {},
             ),
             kind: 'http',
           ),
@@ -693,9 +662,7 @@ class BackgroundPush {
               >()
               ?.requestNotificationsPermission();
         }
-        _pushToken = await (Platform.isIOS
-            ? apnChannel.invokeMethod("getToken")
-            : fcmSharedIsolate?.getToken());
+        _pushToken = await fcmSharedIsolate?.getToken();
         Logs().d('BackgroundPush::pushToken: $_pushToken');
         if (_pushToken == null) throw ('PushToken is null');
       } catch (e, s) {
@@ -731,6 +698,7 @@ class BackgroundPush {
   }
 
   Future<void> iOSUserSelectedNoti(dynamic noti) async {
+    hostChatOpened?.call();
     // roomId is payload if noti is local
     String? roomId = noti['room_id'];
     var eventId = noti['event_id'] as String?;
@@ -824,6 +792,7 @@ class BackgroundPush {
     NotificationResponse? response, {
     String? eventId,
   }) async {
+    hostChatOpened?.call();
     TwakeLocalNotificationPayload payload;
     try {
       final text = response?.payload;

@@ -1776,7 +1776,7 @@
   "commandHint_cuddle": "Enviar un mimo",
   "commandHint_markasgroup": "Marcar como un chat",
   "updateNow": "Iniciar la actualización en segundo plano",
-  "updateAvailable": "Actualización de Twake Chat disponible",
+  "updateAvailable": "Actualización de NumberInbox disponible",
   "bubbleSize": "Tamaño de la burbuja",
   "@bubbleSize": {
     "type": "text",
@@ -1826,7 +1826,7 @@
   },
   "unpinThisChat": "Desanclar esta conversación",
   "yesterday": "Ayer",
-  "welcomeToTwake": "Le damos la bienvenida a Twake, {user}",
+  "welcomeToTwake": "Le damos la bienvenida a NumberInbox, {user}",
   "@welcomeToTwake": {
     "placeholders": {
       "user": {}

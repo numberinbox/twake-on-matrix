@@ -24,7 +24,7 @@ abstract class AppConfig {
 
   static bool get hasReachedMaxRetries => retryCompleterCount == 3;
 
-  static String _applicationName = 'Twake Chat';
+  static String _applicationName = 'NumberInbox';
 
   static String get applicationName => _applicationName;
   static String? _applicationWelcomeMessage;
@@ -57,11 +57,11 @@ abstract class AppConfig {
 
   static String? platform;
 
-  static String _appPolicy = 'https://twake.app/policy';
+  static String _appPolicy = 'https://numberinbox.com/privacy';
 
-  static String appTermsOfUse = 'https://twake.app/terms';
+  static String appTermsOfUse = 'https://numberinbox.com/privacy';
 
-  static String qrCodeDownloadUrl = 'https://sign-up.twake.app/download/chat';
+  static String qrCodeDownloadUrl = 'https://numberinbox.com/';
 
   static String twakeChatAppleStore =
       'https://apps.apple.com/us/app/twake-chat/id6473384641';
@@ -99,7 +99,7 @@ abstract class AppConfig {
   static String get webBaseUrl => _webBaseUrl;
   static const String sourceCodeUrl =
       'https://github.com/linagora/twake-on-matrix';
-  static String supportUrl = 'https://twake.app/support';
+  static String supportUrl = 'https://numberinbox.com/privacy';
   static String cozyExternalBridgeVersion = '0.16.1';
   static bool renderHtml = true;
   static bool hideUnknownEvents = true;
@@ -137,7 +137,7 @@ abstract class AppConfig {
 
   static const String _supportEmailEnv = String.fromEnvironment(
     'SUPPORT_EMAIL',
-    defaultValue: 'support@twake.app',
+    defaultValue: 'privacy@numberinbox.com',
   );
 
   static String supportEmail = _supportEmailEnv;

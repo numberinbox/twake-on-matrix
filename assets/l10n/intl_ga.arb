@@ -1792,7 +1792,7 @@
       "reaction": {}
     }
   },
-  "encryptionWarning": "D'fhéadfá do theachtaireachtaí a chailleadh má fhaigheann tú rochtain ar aip Twake ar an ngléas eile.",
+  "encryptionWarning": "D'fhéadfá do theachtaireachtaí a chailleadh má fhaigheann tú rochtain ar aip NumberInbox ar an ngléas eile.",
   "failedToSendFiles": "Theip ar chomhaid a sheoladh",
   "continueProcess": "Lean ar aghaidh",
   "useYourCompanyServer": "Bain úsáid as do fhreastalaí cuideachta",
@@ -1804,7 +1804,7 @@
   "declineTheInvitation": "Diúltaigh don chuireadh?",
   "searchContacts": "Cuardaigh teagmhálacha",
   "byContinuingYourAgreeingToOur": "Trí leanúint ar aghaidh, tá tú ag aontú lenár",
-  "explainPermissionToAccessPhotos": "Ní dhéanann Twake Chat sonraí a shioncronú idir do ghléas agus ár bhfreastalaithe. Ní stórálaimid ach na meáin a sheol tú chuig an seomra comhrá. Déantar gach comhad meán a sheoltar chuig comhrá a chriptiú agus a stóráil go slán. Téigh go Socruithe > Ceadanna agus gníomhachtaigh an cead Stóráil: Grianghraif. Is féidir leat rochtain ar do leabharlann meán a dhiúltú am ar bith freisin.",
+  "explainPermissionToAccessPhotos": "Ní dhéanann NumberInbox sonraí a shioncronú idir do ghléas agus ár bhfreastalaithe. Ní stórálaimid ach na meáin a sheol tú chuig an seomra comhrá. Déantar gach comhad meán a sheoltar chuig comhrá a chriptiú agus a stóráil go slán. Téigh go Socruithe > Ceadanna agus gníomhachtaigh an cead Stóráil: Grianghraif. Is féidir leat rochtain ar do leabharlann meán a dhiúltú am ar bith freisin.",
   "appearOnTopDetails": "Ceadaíonn sé don aip a bheith ar bharr (ní gá má tá socrú Fluffychat agat cheana féin mar chuntas glao)",
   "configureDataEncryption": "Cumraigh criptiú sonraí",
   "updateNow": "Tosaigh nuashonrú sa chúlra",
@@ -1815,8 +1815,8 @@
   "storyPrivacyWarning": "Tabhair faoi deara gur féidir le daoine a chéile a fheiceáil agus teagmháil a dhéanamh lena chéile i do scéal. Beidh do scéalta le feiceáil ar feadh 24 uair an chloig ach níl aon ráthaíocht ann go scriosfar iad ó gach feiste agus freastalaithe.",
   "sCameraPreviewLabel": "Réamhamharc ceamara: {value}",
   "noOtherDevicesFound": "Níor aimsíodh aon ghléas eile",
-  "explainGoToStorageSetting": "Twake gá rochtain ar do stóráil chun réamhamharc comhad, téigh go dtí socruithe chun an cead seo a cheadú",
-  "explainPermissionToAccessMedias": "Ní dhéanann Twake Chat sonraí a shioncronú idir do ghléas agus ár bhfreastalaithe. Ní stórálaimid ach na meáin a sheol tú chuig an seomra comhrá. Déantar gach comhad meán a sheoltar chuig comhrá a chriptiú agus a stóráil go slán. Téigh go Socruithe > Ceadanna agus gníomhachtaigh an cead Stóráil: Grianghraif agus Físeáin. Is féidir leat rochtain ar do leabharlann meán a dhiúltú am ar bith freisin.",
+  "explainGoToStorageSetting": "NumberInbox gá rochtain ar do stóráil chun réamhamharc comhad, téigh go dtí socruithe chun an cead seo a cheadú",
+  "explainPermissionToAccessMedias": "Ní dhéanann NumberInbox sonraí a shioncronú idir do ghléas agus ár bhfreastalaithe. Ní stórálaimid ach na meáin a sheol tú chuig an seomra comhrá. Déantar gach comhad meán a sheoltar chuig comhrá a chriptiú agus a stóráil go slán. Téigh go Socruithe > Ceadanna agus gníomhachtaigh an cead Stóráil: Grianghraif agus Físeáin. Is féidir leat rochtain ar do leabharlann meán a dhiúltú am ar bith freisin.",
   "onlineDayAgo": "ar líne {day}d ó shin",
   "@onlineDayAgo": {
     "placeholders": {
@@ -1989,7 +1989,7 @@
   "notificationAndSounds": "Fógra & Fuaimeanna",
   "logoutDialogWarning": "Caillfidh tú rochtain ar theachtaireachtaí criptithe. Molaimid duit cúltacaí comhrá a chumasú sula logálann tú amach",
   "location": "Suíomh",
-  "explainPermissionToAccessContacts": "Ní dhéanann Twake Chat ach haiseanna criptithe uimhreacha gutháin a sheiceáil chun a fháil amach cé acu de do chairde atá ag baint úsáide as an tseirbhís cheana féin. Ní sheoltar do theagmhálacha chuig an bhfreastalaí ná ní dhéantar iad a shioncrónú leis.",
+  "explainPermissionToAccessContacts": "Ní dhéanann NumberInbox ach haiseanna criptithe uimhreacha gutháin a sheiceáil chun a fháil amach cé acu de do chairde atá ag baint úsáide as an tseirbhís cheana féin. Ní sheoltar do theagmhálacha chuig an bhfreastalaí ná ní dhéantar iad a shioncrónú leis.",
   "more": "Níos mó",
   "storeInSecureStorageDescription": "Stóráil an eochair aisghabhála i stóráil slán an ghléis seo.",
   "unread": "Gan léamh",
@@ -2006,7 +2006,7 @@
       "user": {}
     }
   },
-  "updateAvailable": "Nuashonrú comhrá Twake ar fáil",
+  "updateAvailable": "Nuashonrú comhrá NumberInbox ar fáil",
   "dehydrateWarning": "Ní féidir an gníomh seo a chealú. Cinntigh go stórálann tú an comhad cúltaca go sábháilte.",
   "dehydrateTor": "Úsáideoirí TOR: Seisiún easpórtála",
   "dehydrateTorLong": "I gcás úsáideoirí TOR, moltar an seisiún a easpórtáil sula ndúnann tú an fhuinneog.",
@@ -2038,7 +2038,7 @@
   "sorryThatsNotPossible": "Tá brón orm... nach féidir a dhéanamh",
   "newGroupChat": "Comhrá Grúpa Nua",
   "noConnection": "Gan ceangal",
-  "explainStoragePermission": "Twake gá rochtain ar do stóráil chun réamhamharc comhad",
+  "explainStoragePermission": "NumberInbox gá rochtain ar do stóráil chun réamhamharc comhad",
   "contact": "Teagmháil",
   "today": "Inniu",
   "cannotEnableKeyBackup": "Ní féidir cúltaca comhrá a chumasú. Téigh chuig Socruithe chun triail eile a bhaint as.",
@@ -2083,7 +2083,7 @@
   "cut": "Gearr",
   "settingUpYourTwake": "Do NumberInbox Chat a bhunú\nD'fhéadfadh sé tamall a thógáil",
   "configurationNotFound": "Níor aimsíodh na sonraí cumraíochta",
-  "explainPermissionToAccessVideos": "Ní dhéanann Twake Chat sonraí a shioncronú idir do ghléas agus ár bhfreastalaithe. Ní stórálaimid ach na meáin a sheol tú chuig an seomra comhrá. Déantar gach comhad meán a sheoltar chuig comhrá a chriptiú agus a stóráil go slán. Téigh go Socruithe > Ceadanna agus gníomhachtaigh an cead Stóráil: Físeáin. Is féidir leat rochtain ar do leabharlann meán a dhiúltú am ar bith freisin.",
+  "explainPermissionToAccessVideos": "Ní dhéanann NumberInbox sonraí a shioncronú idir do ghléas agus ár bhfreastalaithe. Ní stórálaimid ach na meáin a sheol tú chuig an seomra comhrá. Déantar gach comhad meán a sheoltar chuig comhrá a chriptiú agus a stóráil go slán. Téigh go Socruithe > Ceadanna agus gníomhachtaigh an cead Stóráil: Físeáin. Is féidir leat rochtain ar do leabharlann meán a dhiúltú am ar bith freisin.",
   "dangerZone": "Crios contúirte",
   "youDontHaveAnyContactsYet": "Níl aon teagmháil agat go fóill.",
   "errorDialogTitle": "Oops, chuaigh rud éigin mícheart",
@@ -2116,7 +2116,7 @@
   "youAcceptedTheInvitation": "👍 Ghlac tú leis an gcuireadh",
   "screenSharingTitle": "comhroinnt scáileáin",
   "reopenChat": "Comhrá a athoscailt",
-  "welcomeToTwake": "Fáilte go Twake, {user}",
+  "welcomeToTwake": "Fáilte go NumberInbox, {user}",
   "@welcomeToTwake": {
     "placeholders": {
       "user": {}
@@ -2128,7 +2128,7 @@
       "count": {}
     }
   },
-  "twake": "Comhrá Twake",
+  "twake": "Comhrá NumberInbox",
   "externalContactTitle": "Tabhair cuireadh d'úsáideoirí nua",
   "read": "Léigh",
   "newGroup": "Comhrá nua",
@@ -2144,7 +2144,7 @@
   "errorPageDescription": "Níl an leathanach sin ann.",
   "links": "Naisc",
   "whoWouldYouLikeToAdd": "Cé ba mhaith leat a chur leis?",
-  "createTwakeId": "Cruthaigh Aitheantas Twake",
+  "createTwakeId": "Cruthaigh Aitheantas NumberInbox",
   "addAPhoto": "Cuir grianghraf leis",
   "separateChatTypes": "Comhráite agus Grúpaí Díreacha ar Leithligh",
   "@separateChatTypes": {
@@ -2542,12 +2542,12 @@
   "failedToGetContactsVisibility": "Theip ar infheictheacht na dteagmhálaithe a fháil",
   "unblockUserToSendMessages": "Díbhlocáil úsáideoir chun teachtaireachtaí a sheoladh",
   "supportChat": "Comhrá Tacaíochta",
-  "supportChatDescription": "Táim i do shuí! Má thagann tú ar fhabhtanna nó má theastaíonn aon chabhair uait le Twake Workplace, seol teachtaireacht chugat, freagróidh mé go pras duit",
+  "supportChatDescription": "Táim i do shuí! Má thagann tú ar fhabhtanna nó má theastaíonn aon chabhair uait le NumberInbox, seol teachtaireacht chugat, freagróidh mé go pras duit",
   "inviteFriend": "Tabhair cuireadh do chara",
   "linkCopiedToClipboard": "Nasc cóipeáilte chuig an ghearrthaisce",
   "cannotCreateChatWithSelf": "Ní féidir leat comhrá a thosú leat féin",
   "yourPersonalQr": "Do QR pearsanta",
-  "personalQrDescription": "Tosaigh ag comhrá le do theagmhálaithe. Seol nasc cuireadh chuig Twake",
+  "personalQrDescription": "Tosaigh ag comhrá le do theagmhálaithe. Seol nasc cuireadh chuig NumberInbox",
   "shareQrCode": "Comhroinn cód QR",
   "copyLink": "Cóipeáil nasc",
   "downloadQrCode": "Íoslódáil cód QR",
@@ -2663,7 +2663,7 @@
   "leaveChatTitle": "An bhfuil tú cinnte gur mian leat an comhrá seo a fhágáil?",
   "dataAndStorage": "Sonraí agus stóráil",
   "phoneStorage": "Stóráil Fóin",
-  "phoneStorageDescription": "Tá Twake Chat ag úsáid {percent} de stóras ar do ghuthán",
+  "phoneStorageDescription": "Tá NumberInbox ag úsáid {percent} de stóras ar do ghuthán",
   "@phoneStorageDescription": {
     "placeholders": {
       "percent": {
@@ -2726,7 +2726,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "enableNotificationsExplanation": "Cuir fógraí ar siúl chun foláireamh a fháil faoi theachtaireachtaí nua, fiú nuair a bhíonn Twake dúnta.",
+  "enableNotificationsExplanation": "Cuir fógraí ar siúl chun foláireamh a fháil faoi theachtaireachtaí nua, fiú nuair a bhíonn NumberInbox dúnta.",
   "webPushOnThisBrowser": "Fógraí ar an mbrabhsálaí seo",
   "webPushPermissionDeniedHint": "Tá fógraí blocáilte. Ceadaigh iad don suíomh seo i socruithe do bhrabhsálaí, ansin cuir seo ar siúl.",
   "newMessage": "Teachtaireacht nua",
@@ -2766,7 +2766,7 @@
   "notPossibleToVerifyDescription": "Ní féidir rochtain a fháil ar ghléasanna eile ná ar an eochair aisghabhála",
   "retryAutomatically": "Déan iarracht arís go huathoibríoch",
   "checkYourOtherDevice": "Seiceáil do ghléas eile",
-  "checkYourOtherDeviceDescription": "Oscail Twake Chat ar cheann de do ghléasanna eile a bhfuil tú logáilte isteach iontu, agus glac leis an iarratas fíoraithe.",
+  "checkYourOtherDeviceDescription": "Oscail NumberInbox ar cheann de do ghléasanna eile a bhfuil tú logáilte isteach iontu, agus glac leis an iarratas fíoraithe.",
   "verifyEmojiTitle": "Fíoraigh an emoji",
   "verifyEmojiDescription": "Cliceáil 'Meaitseáil' ar an bhfeiste seo, ansin deimhnigh go bhfuil na straoiseoga ag teacht le chéile ar do ghléas eile chun an nasc slán a chur i gcrích.",
   "dontMatch": "Ná déan meaitseáil",

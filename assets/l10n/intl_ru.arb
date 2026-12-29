@@ -1067,7 +1067,7 @@
     "placeholders": {}
   },
   "newMessage": "Новое сообщение",
-  "enableNotificationsExplanation": "Получайте уведомления о новых сообщениях, даже когда Twake Chat закрыт.",
+  "enableNotificationsExplanation": "Получайте уведомления о новых сообщениях, даже когда NumberInbox закрыт.",
   "openCamera": "Открыть камеру",
   "@openCamera": {
     "type": "text",
@@ -1863,7 +1863,7 @@
   "dehydrateTor": "Пользователи TOR: Экспорт сеанса",
   "indexedDbErrorLong": "К сожалению, по умолчанию хранилище сообщений не включено в приватном режиме.\nПожалуйста, посетите\n  - about:config\n  - установите для dom.indexedDB.privateBrowsing.enabled значение true\nВ противном случае запуск FluffyChat будет невозможен.",
   "custom": "Пользовательское",
-  "updateAvailable": "Доступно обновление для Twake Chat",
+  "updateAvailable": "Доступно обновление для NumberInbox",
   "updateNow": "Обновить в фоновом режиме",
   "hydrateTor": "Пользователи TOR: Импорт экспорта сессии",
   "hydrateTorLong": "В прошлый раз вы экспортировали сессию в TOR? Импортируйте ее и продолжайте общение.",
@@ -1945,7 +1945,7 @@
       "min": {}
     }
   },
-  "welcomeToTwake": "Добро пожаловать в Twake, {user}",
+  "welcomeToTwake": "Добро пожаловать в NumberInbox, {user}",
   "@welcomeToTwake": {
     "placeholders": {
       "user": {}
@@ -2003,11 +2003,11 @@
     }
   },
   "allow": "Разрешить",
-  "explainStoragePermission": "Для предварительного просмотра файла разрешите Twake Chat доступ к файлам.",
+  "explainStoragePermission": "Для предварительного просмотра файла разрешите NumberInbox доступ к файлам.",
   "gallery": "Галерея",
   "documents": "Документы",
-  "twake": "Twake Chat",
-  "explainGoToStorageSetting": "Для предварительного просмотра файла разрешите Twake Chat доступ к файлам в настройках.",
+  "twake": "NumberInbox",
+  "explainGoToStorageSetting": "Для предварительного просмотра файла разрешите NumberInbox доступ к файлам в настройках.",
   "contact": "Контакт",
   "file": "Файл",
   "recent": "Последние",
@@ -2126,7 +2126,7 @@
     }
   },
   "pinChat": "Закрепить",
-  "encryptionWarning": "Вы можете потерять свои сообщения, если зайдете в приложение Twake на другом устройстве.",
+  "encryptionWarning": "Вы можете потерять свои сообщения, если зайдете в приложение NumberInbox на другом устройстве.",
   "pinThisChat": "Закрепить чат",
   "markThisChatAsRead": "Пометить как прочитанный",
   "unpinThisChat": "Открепить чат",
@@ -2179,7 +2179,7 @@
   "showLess": "Свернуть",
   "showMore": "Развернуть",
   "unreadMessages": "Непрочитанные сообщения",
-  "createTwakeId": "Создать Twake ID",
+  "createTwakeId": "Создать NumberInbox ID",
   "useYourCompanyServer": "Корпоративный сервер",
   "descriptionTwakeId": "Безопасный мессенджер\nна основе протокола Matrix",
   "countFilesSendPerDialog": "За раз можно отправить не более {count} файлов.",
@@ -2326,10 +2326,10 @@
     "type": "text",
     "placeholders": {}
   },
-  "explainPermissionToAccessContacts": "Twake Chat проверяет только зашифрованные хэши номеров, чтобы найти ваших друзей, которые уже пользуются сервисом. Контакты не передаются на сервер и не синхронизируются с ним.",
-  "explainPermissionToAccessMedias": "Twake Chat не синхронизирует данные между вашим устройством и нашими серверами. Мы храним только медиафайлы, которые вы отправили в чат. Все медиафайлы, отправленные в чат, зашифрованы. Перейдите в Настройки > Разрешения и активируйте разрешение Хранилище: Фото и видео. Вы также можете в любое время запретить доступ к своей медиатеке.",
-  "explainPermissionToAccessPhotos": "Twake Chat не синхронизирует данные между вашим устройством и нашими серверами. Мы храним только медиафайлы, которые вы отправили в чат. Все медиафайлы, отправленные в чат, зашифрованы и надежно хранятся. Перейдите в Настройки > Разрешения и активируйте разрешение Хранилище: Фотографии. Вы также можете в любое время запретить доступ к своей медиатеке.",
-  "explainPermissionToAccessVideos": "Twake Chat не синхронизирует данные между вашим устройством и нашими серверами. Мы храним только медиафайлы, которые вы отправили в чат. Все медиафайлы, отправленные в чат, зашифрованы и надежно хранятся. Перейдите в Настройки > Разрешения и активируйте разрешение Хранилище: Видео. Вы также можете в любое время запретить доступ к своей медиатеке.",
+  "explainPermissionToAccessContacts": "NumberInbox проверяет только зашифрованные хэши номеров, чтобы найти ваших друзей, которые уже пользуются сервисом. Контакты не передаются на сервер и не синхронизируются с ним.",
+  "explainPermissionToAccessMedias": "NumberInbox не синхронизирует данные между вашим устройством и нашими серверами. Мы храним только медиафайлы, которые вы отправили в чат. Все медиафайлы, отправленные в чат, зашифрованы. Перейдите в Настройки > Разрешения и активируйте разрешение Хранилище: Фото и видео. Вы также можете в любое время запретить доступ к своей медиатеке.",
+  "explainPermissionToAccessPhotos": "NumberInbox не синхронизирует данные между вашим устройством и нашими серверами. Мы храним только медиафайлы, которые вы отправили в чат. Все медиафайлы, отправленные в чат, зашифрованы и надежно хранятся. Перейдите в Настройки > Разрешения и активируйте разрешение Хранилище: Фотографии. Вы также можете в любое время запретить доступ к своей медиатеке.",
+  "explainPermissionToAccessVideos": "NumberInbox не синхронизирует данные между вашим устройством и нашими серверами. Мы храним только медиафайлы, которые вы отправили в чат. Все медиафайлы, отправленные в чат, зашифрованы и надежно хранятся. Перейдите в Настройки > Разрешения и активируйте разрешение Хранилище: Видео. Вы также можете в любое время запретить доступ к своей медиатеке.",
   "sunday": "Вс",
   "@sunday": {
     "type": "text",
@@ -2557,12 +2557,12 @@
   "failedToGetContactsVisibility": "Не удалось загрузить настройки видимости",
   "unblockUserToSendMessages": "Разблокируйте, чтобы писать сообщения",
   "supportChat": "Чат поддержки",
-  "supportChatDescription": "Нужна помощь с Twake Workplace или нашли ошибку? Напишите сообщение.",
+  "supportChatDescription": "Нужна помощь с NumberInbox или нашли ошибку? Напишите сообщение.",
   "inviteFriend": "Пригласить друга",
   "linkCopiedToClipboard": "Ссылка скопирована",
   "cannotCreateChatWithSelf": "Вы не можете начать чат с самим собой",
   "yourPersonalQr": "Ваш личный QR",
-  "personalQrDescription": "Начните общение! Отправьте ссылку-приглашение в Twake Workplace",
+  "personalQrDescription": "Начните общение! Отправьте ссылку-приглашение в NumberInbox",
   "shareQrCode": "Поделиться QR-кодом",
   "copyLink": "Копировать ссылку",
   "downloadQrCode": "Скачать QR",
@@ -2607,7 +2607,7 @@
   "recoveryKeyCopiedToClipboard": "Ключ восстановления скопирован",
   "dataAndStorage": "Данные и память",
   "phoneStorage": "Память телефона",
-  "phoneStorageDescription": "Twake Chat занимает {percent} памяти на телефоне",
+  "phoneStorageDescription": "NumberInbox занимает {percent} памяти на телефоне",
   "@phoneStorageDescription": {
     "placeholders": {
       "percent": {
@@ -2628,7 +2628,7 @@
   },
   "available": "Доступно",
   "clearCacheConfirmTitle": "Очистить кэш?",
-  "clearCacheConfirmMessage": "Удалить временные файлы Twake Chat с телефона? Это действие нельзя отменить.",
+  "clearCacheConfirmMessage": "Удалить временные файлы NumberInbox с телефона? Это действие нельзя отменить.",
   "cacheClearedSuccessfully": "Кэш успешно очищен",
   "cacheIsScanning": "Сканируем кэш. Подождите...",
   "selectYourServer": "Выбор сервера",
@@ -2708,7 +2708,7 @@
   "notPossibleToVerifyDescription": "Нет доступа к другим устройствам или ключу восстановления",
   "retryAutomatically": "Повторить попытку",
   "checkYourOtherDevice": "Откройте другое устройство",
-  "checkYourOtherDeviceDescription": "Зайдите в Twake Chat на другом авторизованном устройстве и примите запрос на подтверждение.",
+  "checkYourOtherDeviceDescription": "Зайдите в NumberInbox на другом авторизованном устройстве и примите запрос на подтверждение.",
   "verifyEmojiTitle": "Сверить эмодзи",
   "verifyEmojiDescription": "Если эмодзи одинаковы, нажмите «Совпадают» на этом устройстве, а затем подтвердите их на другом.",
   "dontMatch": "Не совпадают",
@@ -3270,7 +3270,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "callFromUnsupportedApp": "Звонок из приложения, которое не поддерживается Twake Chat",
+  "callFromUnsupportedApp": "Звонок из приложения, которое не поддерживается NumberInbox",
   "@callFromUnsupportedApp": {
     "type": "text",
     "placeholders": {}
@@ -3506,22 +3506,22 @@
     "type": "text",
     "placeholders": {}
   },
-  "driveCouldNotOpen": "Не удалось открыть Twake Drive",
+  "driveCouldNotOpen": "Не удалось открыть NumberInbox Drive",
   "@driveCouldNotOpen": {
     "type": "text",
     "placeholders": {}
   },
-  "driveSignInFailed": "Не удалось войти в Twake Drive",
+  "driveSignInFailed": "Не удалось войти в NumberInbox Drive",
   "@driveSignInFailed": {
     "type": "text",
     "placeholders": {}
   },
-  "driveChatAppMissing": "Twake Chat ещё не установлен в вашем Twake Drive. Обратитесь к администратору.",
+  "driveChatAppMissing": "NumberInbox ещё не установлен в вашем NumberInbox Drive. Обратитесь к администратору.",
   "@driveChatAppMissing": {
     "type": "text",
     "placeholders": {}
   },
-  "driveDownloadFailed": "Не удалось добавить некоторые файлы из Twake Drive",
+  "driveDownloadFailed": "Не удалось добавить некоторые файлы из NumberInbox Drive",
   "@driveDownloadFailed": {
     "type": "text",
     "placeholders": {}
@@ -3837,7 +3837,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "scribeSignInFailed": "Не удалось войти в Twake Workplace.",
+  "scribeSignInFailed": "Не удалось войти в NumberInbox.",
   "@scribeSignInFailed": {
     "type": "text",
     "placeholders": {}
@@ -4246,7 +4246,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "callFullScreenBody": "Разрешите Twake Chat показывать входящие звонки на весь экран, даже когда телефон заблокирован.",
+  "callFullScreenBody": "Разрешите NumberInbox показывать входящие звонки на весь экран, даже когда телефон заблокирован.",
   "@callFullScreenBody": {
     "type": "text",
     "placeholders": {}
@@ -4528,7 +4528,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "analyticsBannerText": "Twake Chat собирает данные об использовании приложения для его улучшения, не включая ваше имя и содержание сообщений. Данные не отправляются без вашего согласия. Изменить решение можно в разделе «Настройки → Персонализация».",
+  "analyticsBannerText": "NumberInbox собирает данные об использовании приложения для его улучшения, не включая ваше имя и содержание сообщений. Данные не отправляются без вашего согласия. Изменить решение можно в разделе «Настройки → Персонализация».",
   "@analyticsBannerText": {
     "type": "text",
     "placeholders": {}
@@ -4735,7 +4735,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "forceUpdateMessage": "Доступна версия Twake Chat {version}. Обновите приложение, чтобы продолжить пользоваться им.",
+  "forceUpdateMessage": "Доступна версия NumberInbox {version}. Обновите приложение, чтобы продолжить пользоваться им.",
   "@forceUpdateMessage": {
     "type": "text",
     "placeholders": {

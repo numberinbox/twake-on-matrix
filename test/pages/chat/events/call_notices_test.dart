@@ -128,7 +128,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(
-        find.text('Call from an app Twake Chat does not support'),
+        find.text('Call from an app NumberInbox does not support'),
         findsOneWidget,
       );
       expect(find.byType(ButtonStyleButton), findsNothing);

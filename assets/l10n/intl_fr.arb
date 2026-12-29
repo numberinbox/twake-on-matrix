@@ -1079,7 +1079,7 @@
     "placeholders": {}
   },
   "newMessage": "Nouveau message",
-  "enableNotificationsExplanation": "Soyez notifié des nouveaux messages même quand Twake Chat est fermé.",
+  "enableNotificationsExplanation": "Soyez notifié des nouveaux messages même quand NumberInbox est fermé.",
   "openCamera": "Ouvrir l'appareil photo",
   "@openCamera": {
     "type": "text",
@@ -1881,7 +1881,7 @@
   "hydrateTor": "Utilisateurs/trices de TOR : Importer une session exportée",
   "hydrateTorLong": "Si vous avez exporté votre dernière session Tor, importez-la pour continuer à discuter.",
   "storeSecurlyOnThisDevice": "Stocker de manière sécurisé sur cet appareil",
-  "updateAvailable": "Mise à jour de Twake Chat disponible",
+  "updateAvailable": "Mise à jour de NumberInbox disponible",
   "updateNow": "Lancer la mise à jour en arrière-plan",
   "noKeyForThisMessage": "Cela peut se produire si le message a été envoyé avant que vous ne vous soyez connecté à votre compte sur cet appareil.\n\nIl est également possible que l'expéditeur ait bloqué votre appareil ou qu'un problème de connexion Internet se soit produit.\n\nÊtes-vous capable de lire le message dans une autre session ? Vous pouvez alors transférer le message à partir de celle-ci ! Allez dans Réglages > Appareils et assurez-vous que vos appareils ont été vérifiés mutuellement. Lorsque vous ouvrirez le salon la fois suivante et que les deux sessions seront au premier plan, les clés seront transmises automatiquement.\n\nVous ne voulez pas perdre les clés en vous déconnectant ou en changeant d'appareil ? Assurez-vous que vous avez activé la sauvegarde des discussions dans les Réglages.",
   "enterRoom": "Entrer dans le salon",
@@ -1952,7 +1952,7 @@
   },
   "loadingContacts": "Chargement des contacts...",
   "soonThereHaveContacts": "Bientôt, il y aura des contacts",
-  "welcomeToTwake": "Bienvenue sur Twake Chat, {user}",
+  "welcomeToTwake": "Bienvenue sur NumberInbox, {user}",
   "@welcomeToTwake": {
     "placeholders": {
       "user": {}
@@ -2027,8 +2027,8 @@
   "externalContactMessage": "Certaines personnes ne figurent pas dans vos contacts. Les inviter quand même ?",
   "appLanguage": "Langue de l'application",
   "copyMessageText": "Copier le texte du message",
-  "explainStoragePermission": "Autorisez Twake Chat à accéder à vos fichiers pour prévisualiser ce fichier.",
-  "explainGoToStorageSetting": "Pour prévisualiser ce fichier, autorisez Twake Chat à accéder à vos fichiers dans les Réglages.",
+  "explainStoragePermission": "Autorisez NumberInbox à accéder à vos fichiers pour prévisualiser ce fichier.",
+  "explainGoToStorageSetting": "Pour prévisualiser ce fichier, autorisez NumberInbox à accéder à vos fichiers dans les Réglages.",
   "recentChat": "DISCUSSION RÉCENTE",
   "muteThisMessage": "Couper le son de ce salon",
   "editProfileDescriptions": "Mettez à jour votre profil avec un nouveau nom, une nouvelle photo et une courte présentation.",
@@ -2080,7 +2080,7 @@
   "read": "Lire",
   "displayName": "Nom d'affichage",
   "gallery": "Galerie",
-  "twake": "Twake Chat",
+  "twake": "NumberInbox",
   "select": "Sélectionner",
   "photoSelectedCounter": "{count, plural, =1{1 photo} other{{count} photos}} sélectionnée(s)",
   "@photoSelectedCounter": {
@@ -2119,7 +2119,7 @@
   "encryptionMessage": "Les messages seront chiffrés et leurs copies ne seront pas stockées sur nos serveurs. Une fois activée, cette fonctionnalité ne peut pas être désactivée.",
   "selectedUsers": "Utilisateurs sélectionnés",
   "unmuteThisChat": "Son",
-  "encryptionWarning": "Vous risquez de perdre des messages si vous ouvrez Twake Chat sur un autre appareil.",
+  "encryptionWarning": "Vous risquez de perdre des messages si vous ouvrez NumberInbox sur un autre appareil.",
   "newDirectMessage": "Nouveau message",
   "contactInfo": "Coordonnées",
   "countPinnedMessage": "{count, plural, =0{Message épinglé} other{Message épinglé #{count}}}",
@@ -2198,7 +2198,7 @@
   "pinnedMessagesTooltip": "Messages épinglés",
   "welcomeTo": "Bienvenue sur",
   "startMessaging": "Commencer à envoyer des messages",
-  "createTwakeId": "Créer un Twake ID",
+  "createTwakeId": "Créer un NumberInbox ID",
   "useYourCompanyServer": "Utiliser le serveur de votre entreprise",
   "countFilesSendPerDialog": "Vous pouvez envoyer jusqu'à {count} fichiers à la fois.",
   "declineAndRemove": "Refuser et supprimer",
@@ -2328,16 +2328,16 @@
   },
   "video": "Vidéo",
   "loadingStatus": "Chargement du statut...",
-  "explainPermissionToAccessPhotos": "Pour partager des photos, accédez à Paramètres > Autorisations et autorisez l'accès à votre photothèque. Vous pouvez révoquer cette autorisation à tout moment. Twake Chat stocke uniquement les médias que vous partagez dans les discussions. Votre photothèque reste sur votre appareil.",
-  "explainPermissionToAccessContacts": "Pour trouver les personnes que vous connaissez sur Twake Chat, nous comparons des versions protégées de leurs numéros de téléphone. Votre liste de contacts reste sur votre appareil.",
+  "explainPermissionToAccessPhotos": "Pour partager des photos, accédez à Paramètres > Autorisations et autorisez l'accès à votre photothèque. Vous pouvez révoquer cette autorisation à tout moment. NumberInbox stocke uniquement les médias que vous partagez dans les discussions. Votre photothèque reste sur votre appareil.",
+  "explainPermissionToAccessContacts": "Pour trouver les personnes que vous connaissez sur NumberInbox, nous comparons des versions protégées de leurs numéros de téléphone. Votre liste de contacts reste sur votre appareil.",
   "photo": "Photo",
   "saturday": "Sam",
   "@saturday": {
     "type": "text",
     "placeholders": {}
   },
-  "explainPermissionToAccessVideos": "Pour partager des vidéos, accédez à Paramètres > Autorisations et autorisez l'accès à votre bibliothèque de vidéos. Vous pouvez révoquer cette autorisation à tout moment. Twake Chat stocke uniquement les médias que vous partagez dans les discussions. Votre bibliothèque de vidéos reste sur votre appareil.",
-  "explainPermissionToAccessMedias": "Twake Chat ne synchronise pas votre bibliothèque multimédia avec nos serveurs. Nous stockons uniquement les médias que vous partagez dans les discussions. Pour partager des photos et des vidéos, accédez à Paramètres > Autorisations et autorisez l'accès à votre bibliothèque multimédia. Vous pouvez révoquer cette autorisation à tout moment.",
+  "explainPermissionToAccessVideos": "Pour partager des vidéos, accédez à Paramètres > Autorisations et autorisez l'accès à votre bibliothèque de vidéos. Vous pouvez révoquer cette autorisation à tout moment. NumberInbox stocke uniquement les médias que vous partagez dans les discussions. Votre bibliothèque de vidéos reste sur votre appareil.",
+  "explainPermissionToAccessMedias": "NumberInbox ne synchronise pas votre bibliothèque multimédia avec nos serveurs. Nous stockons uniquement les médias que vous partagez dans les discussions. Pour partager des photos et des vidéos, accédez à Paramètres > Autorisations et autorisez l'accès à votre bibliothèque multimédia. Vous pouvez révoquer cette autorisation à tout moment.",
   "message": "Message",
   "fileTooBig": "Le fichier sélectionné est trop volumineux. La taille maximale est de {maxSize} MB.",
   "@fileTooBig": {
@@ -2555,7 +2555,7 @@
   "failedToGetContactsVisibility": "Impossible de récupérer la visibilité des contacts",
   "unblockUserToSendMessages": "Débloquer l'utilisateur pour qu'il puisse envoyer des messages",
   "supportChat": "Chat d'assistance",
-  "supportChatDescription": "Besoin d'aide avec Twake Workplace ou vous avez trouvé un bug ? Envoyez-moi un message.",
+  "supportChatDescription": "Besoin d'aide avec NumberInbox ou vous avez trouvé un bug ? Envoyez-moi un message.",
   "inviteFriend": "Inviter un ami",
   "linkCopiedToClipboard": "Lien copié dans le presse-papiers",
   "cannotCreateChatWithSelf": "Vous ne pouvez pas créer une conversation avec vous‑même",
@@ -2605,7 +2605,7 @@
   "recoveryKeyCopiedToClipboard": "Clé de récupération copiée dans le presse-papiers",
   "dataAndStorage": "Données et stockage",
   "phoneStorage": "Stockage du téléphone",
-  "phoneStorageDescription": "Twake Chat utilise {percent} de stockage sur votre téléphone",
+  "phoneStorageDescription": "NumberInbox utilise {percent} de stockage sur votre téléphone",
   "@phoneStorageDescription": {
     "placeholders": {
       "percent": {
@@ -2710,7 +2710,7 @@
   "notPossibleToVerifyDescription": "Impossible d'accéder aux autres appareils ou à la clé de récupération",
   "retryAutomatically": "Réessayer automatiquement",
   "checkYourOtherDevice": "Vérifiez votre autre appareil",
-  "checkYourOtherDeviceDescription": "Ouvrez Twake Chat sur l'un de vos autres appareils connectés et acceptez la demande de vérification.",
+  "checkYourOtherDeviceDescription": "Ouvrez NumberInbox sur l'un de vos autres appareils connectés et acceptez la demande de vérification.",
   "verifyEmojiTitle": "Vérifiez les emojis",
   "verifyEmojiDescription": "Sélectionnez « Correspondent » ici, puis vérifiez que les mêmes émojis s'affichent sur votre autre appareil.",
   "dontMatch": "Ne correspondent pas",
@@ -3279,7 +3279,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "callFromUnsupportedApp": "Appel depuis une application non prise en charge par Twake Chat",
+  "callFromUnsupportedApp": "Appel depuis une application non prise en charge par NumberInbox",
   "@callFromUnsupportedApp": {
     "type": "text",
     "placeholders": {}
@@ -3506,22 +3506,22 @@
     "type": "text",
     "placeholders": {}
   },
-  "driveCouldNotOpen": "Impossible d'ouvrir Twake Drive",
+  "driveCouldNotOpen": "Impossible d'ouvrir NumberInbox Drive",
   "@driveCouldNotOpen": {
     "type": "text",
     "placeholders": {}
   },
-  "driveSignInFailed": "Impossible de se connecter à Twake Drive",
+  "driveSignInFailed": "Impossible de se connecter à NumberInbox Drive",
   "@driveSignInFailed": {
     "type": "text",
     "placeholders": {}
   },
-  "driveChatAppMissing": "Twake Chat n'est pas encore installé sur votre Twake Drive. Demandez à votre administrateur de l'installer.",
+  "driveChatAppMissing": "NumberInbox n'est pas encore installé sur votre NumberInbox Drive. Demandez à votre administrateur de l'installer.",
   "@driveChatAppMissing": {
     "type": "text",
     "placeholders": {}
   },
-  "driveDownloadFailed": "Certains fichiers n'ont pas pu être ajoutés depuis Twake Drive",
+  "driveDownloadFailed": "Certains fichiers n'ont pas pu être ajoutés depuis NumberInbox Drive",
   "@driveDownloadFailed": {
     "type": "text",
     "placeholders": {}
@@ -4246,7 +4246,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "callFullScreenBody": "Autorisez Twake Chat à afficher les appels entrants en plein écran, même quand votre téléphone est verrouillé.",
+  "callFullScreenBody": "Autorisez NumberInbox à afficher les appels entrants en plein écran, même quand votre téléphone est verrouillé.",
   "@callFullScreenBody": {
     "type": "text",
     "placeholders": {}
@@ -4528,7 +4528,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "analyticsBannerText": "Twake Chat mesure son utilisation, sans le contenu de vos messages ni votre nom, pour s'améliorer. Rien n'est envoyé avant votre accord. Vous pouvez changer d'avis dans Réglages > Personnalisation.",
+  "analyticsBannerText": "NumberInbox mesure son utilisation, sans le contenu de vos messages ni votre nom, pour s'améliorer. Rien n'est envoyé avant votre accord. Vous pouvez changer d'avis dans Réglages > Personnalisation.",
   "@analyticsBannerText": {
     "type": "text",
     "placeholders": {}
@@ -4735,7 +4735,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "forceUpdateMessage": "La version {version} de Twake Chat est disponible. Mettez à jour l'application pour continuer à l'utiliser.",
+  "forceUpdateMessage": "La version {version} de NumberInbox est disponible. Mettez à jour l'application pour continuer à l'utiliser.",
   "@forceUpdateMessage": {
     "type": "text",
     "placeholders": {

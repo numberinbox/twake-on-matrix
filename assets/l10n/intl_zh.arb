@@ -1895,7 +1895,7 @@
   "hydrateTorLong": "你上次是否导出 TOR 会话？ 快速导入它并继续聊天。",
   "user": "用户",
   "custom": "自定义",
-  "updateAvailable": "Twake Chat 更新可用",
+  "updateAvailable": "NumberInbox 更新可用",
   "updateNow": "在后台开始更新",
   "commandHint_markasgroup": "标记为群组",
   "commandHint_markasdm": "标记为私信聊天室",
@@ -2007,7 +2007,7 @@
   "active": "已激活",
   "serverNameWrongExplain": "公司管理员已将服务器地址发送给您。请查看邀请邮件。",
   "forwardTo": "转发至…",
-  "twake": "Twake Chat",
+  "twake": "NumberInbox",
   "chatsAndContacts": "聊天和联系人",
   "externalContactTitle": "邀请新用户",
   "expand": "展开",
@@ -2134,7 +2134,7 @@
   "upTo100000Members": "最多 100000 位成员",
   "persistentChatHistory": "持久聊天记录",
   "addMember": "添加成员",
-  "welcomeToTwake": "欢迎使用 Twake，{user}",
+  "welcomeToTwake": "欢迎使用 NumberInbox，{user}",
   "@welcomeToTwake": {
     "placeholders": {
       "user": {}
@@ -2198,8 +2198,8 @@
       "count": {}
     }
   },
-  "explainStoragePermission": "Twake 需要访问您的存储空间才能预览文件",
-  "explainGoToStorageSetting": "Twake 需要访问您的存储空间才能预览文件，请转到设置以允许此权限",
+  "explainStoragePermission": "NumberInbox 需要访问您的存储空间才能预览文件",
+  "explainGoToStorageSetting": "NumberInbox 需要访问您的存储空间才能预览文件，请转到设置以允许此权限",
   "externalContactMessage": "您要添加的部分用户不在您的通讯录中。是否要邀请他们？",
   "newMessageInTwake": "您有 1 条加密消息",
   "@newMessageInTwake": {
@@ -2229,7 +2229,7 @@
   "unmuteThisChat": "取消静音此聊天",
   "changeProfileAvatar": "更改个人资料头像",
   "unpinAllMessages": "取消固定所有消息",
-  "createTwakeId": "创建 Twake ID",
+  "createTwakeId": "创建 NumberInbox ID",
   "addAnotherAccount": "添加另一个账号",
   "fileFormatNotSupported": "不支持文件格式",
   "failedToUnpin": "无法取消固定消息",
@@ -2238,7 +2238,7 @@
   "thisMessageHasBeenEncrypted": "此消息已加密",
   "countFilesSendPerDialog": "发送时的最大文件数为 {count}。",
   "sendImages": "{count, plural, =1{发送 1 张图片} other{发送 {count} 张图片}}",
-  "encryptionWarning": "如果您在另一台设备上访问 Twake 应用，您可能会丢失消息。",
+  "encryptionWarning": "如果您在另一台设备上访问 NumberInbox 应用，您可能会丢失消息。",
   "enterCaption": "添加标题…",
   "aWhileAgo": "不久前",
   "@aWhileAgo": {

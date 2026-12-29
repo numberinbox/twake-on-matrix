@@ -463,7 +463,7 @@
     }
   },
   "repeatPassword": "Lặp lại mật khẩu",
-  "updateAvailable": "Twake Chat có bản cập nhật mới",
+  "updateAvailable": "NumberInbox có bản cập nhật mới",
   "updateNow": "Bắt đầu cập nhật dưới nền",
   "commandHint_hug": "Ôm một cái",
   "all": "Tất cả",
@@ -1267,7 +1267,7 @@
     "placeholders": {}
   },
   "newMessage": "Tin nhắn mới",
-  "enableNotificationsExplanation": "Bật thông báo để được nhắc về tin nhắn mới, ngay cả khi Twake đã đóng.",
+  "enableNotificationsExplanation": "Bật thông báo để được nhắc về tin nhắn mới, ngay cả khi NumberInbox đã đóng.",
   "openCamera": "Mở máy ảnh",
   "@openCamera": {
     "type": "text",
@@ -1764,7 +1764,7 @@
     "placeholders": {}
   },
   "allSpaces": "Tất cả khoảng trắng",
-  "explainStoragePermission": "Twake cần quyền truy cập vào bộ nhớ của bạn để xem trước tệp",
+  "explainStoragePermission": "NumberInbox cần quyền truy cập vào bộ nhớ của bạn để xem trước tệp",
   "soonThereHaveContacts": "Sẽ sớm có liên hệ",
   "userAndOthersAreTyping": "{username} và {count} người khác đang gõ",
   "@userAndOthersAreTyping": {
@@ -1774,7 +1774,7 @@
       "count": {}
     }
   },
-  "welcomeToTwake": "Chào mừng đến Twake, {user}",
+  "welcomeToTwake": "Chào mừng đến NumberInbox, {user}",
   "@welcomeToTwake": {
     "placeholders": {
       "user": {}
@@ -1788,7 +1788,7 @@
     }
   },
   "searchSuggestion": "Hiện tại, tìm kiếm bằng cách nhập tên của một người hoặc địa chỉ máy chủ công cộng",
-  "explainGoToStorageSetting": "Twake cần quyền truy cập vào bộ nhớ của bạn để xem trước tệp, hãy chuyển tới cài đặt để cấp quyền này",
+  "explainGoToStorageSetting": "NumberInbox cần quyền truy cập vào bộ nhớ của bạn để xem trước tệp, hãy chuyển tới cài đặt để cấp quyền này",
   "onlineMinAgo": "trực tuyến {min} phút trước",
   "@onlineMinAgo": {
     "placeholders": {
@@ -1959,7 +1959,7 @@
   "unverified": "Chưa được xác minh",
   "gallery": "Thư viện",
   "hideUnimportantStateEvents": "Ẩn các sự kiện trạng thái không quan trọng",
-  "twake": "Twake Chat",
+  "twake": "NumberInbox",
   "more": "Thêm",
   "whoWouldYouLikeToAdd": "Bạn muốn thêm ai?",
   "photoSelectedCounter": "{count, plural, =1{1 photo} other{{count} photos}} đã được chọn",
@@ -2177,7 +2177,7 @@
   "declineAndRemove": "Từ chối và xóa",
   "notNow": "Không phải bây giờ",
   "contactsCount": "Danh bạ ({count})",
-  "encryptionWarning": "Bạn có thể mất tin nhắn nếu truy cập ứng dụng Twake trên thiết bị khác.",
+  "encryptionWarning": "Bạn có thể mất tin nhắn nếu truy cập ứng dụng NumberInbox trên thiết bị khác.",
   "selectedUsers": "Những người dùng được chọn",
   "activeNow": "Kích hoạt ngay",
   "languageEnglish": "Tiếng Anh",
@@ -2228,7 +2228,7 @@
   "descriptionWelcomeTo": "Một ứng dụng nhắn tin mã nguồn mở dựa trên\ngiao thức ma trận, cho phép bạn\nmã hóa dữ liệu của bạn",
   "startMessaging": "Bắt đầu nhắn tin",
   "signIn": "Đăng nhập",
-  "createTwakeId": "Tạo Twake ID",
+  "createTwakeId": "Tạo NumberInbox ID",
   "useYourCompanyServer": "Sử dụng máy chủ công ty của bạn",
   "countFilesSendPerDialog": "Số tệp tối đa khi gửi là {count}.",
   "sendFiles": "Gửi {count}tệp",
@@ -2299,8 +2299,8 @@
   "youDontHaveAnyContactsYet": "Bạn chưa có bất kỳ liên hệ nào.",
   "errorDialogTitle": "Rất tiếc, đã xảy ra lỗi",
   "loadingStatus": "Đang tải ...",
-  "explainPermissionToAccessContacts": "Twake Chat không thu thập danh bạ của bạn. Twake Chat chỉ gửi các mã băm (hash) của danh bạ đến máy chủ của chúng tôi để xác định bạn bè của bạn đã sử dụng dịch vụ của chúng tôi. Danh bạ của bạn hoàn toàn không đồng bộ với máy chủ của chúng tôi.",
-  "explainPermissionToAccessPhotos": "Twake Chat không đồng bộ dữ liệu giữa thiết bị của bạn và máy chủ của chúng tôi. Chúng tôi chỉ lưu trữ các tệp phương tiện mà bạn đã gửi vào phòng chat. Tất cả các tệp phương tiện được gửi trong chat đều được mã hóa và lưu trữ an toàn. Vào Cài đặt > Quyền và kích hoạt quyền Lưu trữ: Ảnh. Bạn cũng có thể từ chối quyền truy cập vào thư viện phương tiện của mình bất cứ lúc nào.",
+  "explainPermissionToAccessContacts": "NumberInbox không thu thập danh bạ của bạn. NumberInbox chỉ gửi các mã băm (hash) của danh bạ đến máy chủ của chúng tôi để xác định bạn bè của bạn đã sử dụng dịch vụ của chúng tôi. Danh bạ của bạn hoàn toàn không đồng bộ với máy chủ của chúng tôi.",
+  "explainPermissionToAccessPhotos": "NumberInbox không đồng bộ dữ liệu giữa thiết bị của bạn và máy chủ của chúng tôi. Chúng tôi chỉ lưu trữ các tệp phương tiện mà bạn đã gửi vào phòng chat. Tất cả các tệp phương tiện được gửi trong chat đều được mã hóa và lưu trữ an toàn. Vào Cài đặt > Quyền và kích hoạt quyền Lưu trữ: Ảnh. Bạn cũng có thể từ chối quyền truy cập vào thư viện phương tiện của mình bất cứ lúc nào.",
   "shootingTips": "Nhấn để chụp ảnh.",
   "shootingOnlyRecordingTips": "Nhấn và giữ để ghi hình.",
   "shootingTapRecordingTips": "Nhấn và giữ để quay hình.",
@@ -2319,8 +2319,8 @@
   "video": "Băng hình",
   "sFlashModeLabel": "Chế độ đèn nháy: {mode}",
   "shootingWithRecordingTips": "Nhấn để chụp ảnh. Nhấn và giữ để quay hình.",
-  "explainPermissionToAccessMedias": "Twake Chat không đồng bộ dữ liệu giữa thiết bị của bạn và máy chủ của chúng tôi. Chúng tôi chỉ lưu trữ các tệp phương tiện mà bạn đã gửi vào phòng chat. Tất cả các tệp phương tiện được gửi trong chat đều được mã hóa và lưu trữ an toàn. Vào Cài đặt > Quyền và kích hoạt quyền Lưu trữ: Ảnh và Video. Bạn cũng có thể từ chối quyền truy cập vào thư viện phương tiện của mình bất cứ lúc nào.",
-  "explainPermissionToAccessVideos": "Twake Chat không đồng bộ dữ liệu giữa thiết bị của bạn và máy chủ của chúng tôi. Chúng tôi chỉ lưu trữ các tệp phương tiện mà bạn đã gửi vào phòng chat. Tất cả các tệp phương tiện được gửi trong chat đều được mã hóa và lưu trữ an toàn. Vào Cài đặt > Quyền và kích hoạt quyền Lưu trữ: Video. Bạn cũng có thể từ chối quyền truy cập vào thư viện phương tiện của mình bất cứ lúc nào.",
+  "explainPermissionToAccessMedias": "NumberInbox không đồng bộ dữ liệu giữa thiết bị của bạn và máy chủ của chúng tôi. Chúng tôi chỉ lưu trữ các tệp phương tiện mà bạn đã gửi vào phòng chat. Tất cả các tệp phương tiện được gửi trong chat đều được mã hóa và lưu trữ an toàn. Vào Cài đặt > Quyền và kích hoạt quyền Lưu trữ: Ảnh và Video. Bạn cũng có thể từ chối quyền truy cập vào thư viện phương tiện của mình bất cứ lúc nào.",
+  "explainPermissionToAccessVideos": "NumberInbox không đồng bộ dữ liệu giữa thiết bị của bạn và máy chủ của chúng tôi. Chúng tôi chỉ lưu trữ các tệp phương tiện mà bạn đã gửi vào phòng chat. Tất cả các tệp phương tiện được gửi trong chat đều được mã hóa và lưu trữ an toàn. Vào Cài đặt > Quyền và kích hoạt quyền Lưu trữ: Video. Bạn cũng có thể từ chối quyền truy cập vào thư viện phương tiện của mình bất cứ lúc nào.",
   "disable_notifications": "Tắt thông báo",
   "logoutDialogWarning": "Bạn sẽ không thể truy cập vào những tin nhắn mã hoá. Hãy bật sao lưu dữ liệu trước khi thực hiện đăng xuất",
   "message": "Tin nhắn",
@@ -2479,7 +2479,7 @@
   "copyrightInfringement": "Vi phạm bản quyền",
   "terrorism": "Khủng bố",
   "other": "Khác",
-  "explainPermissionToAccessMicrophone": "Để gửi tin nhắn thoại, hãy cho phép Twake Chat truy cập micrô.",
+  "explainPermissionToAccessMicrophone": "Để gửi tin nhắn thoại, hãy cho phép NumberInbox truy cập micrô.",
   "allowMicrophoneAccess": "Cho phép truy cập micrô",
   "later": "Sau",
   "couldNotPlayAudioFile": "Không thể phát tệp âm thanh",
@@ -2538,12 +2538,12 @@
   "failedToGetContactsVisibility": "Không thể lấy thông tin quyền hiển thị danh bạ",
   "unblockUserToSendMessages": "Bỏ chặn người dùng để gửi tin nhắn",
   "supportChat": "Trò chuyện hỗ trợ",
-  "supportChatDescription": "Tôi luôn sẵn sàng hỗ trợ! Gặp lỗi hoặc cần trợ giúp với Twake Workplace, hãy nhắn cho tôi nhé tôi sẽ phản hồi sớm.",
+  "supportChatDescription": "Tôi luôn sẵn sàng hỗ trợ! Gặp lỗi hoặc cần trợ giúp với NumberInbox, hãy nhắn cho tôi nhé tôi sẽ phản hồi sớm.",
   "inviteFriend": "Mời bạn bè",
   "linkCopiedToClipboard": "Liên kết đã được sao chép",
   "cannotCreateChatWithSelf": "Bạn không thể bắt đầu cuộc trò chuyện với chính mình",
   "yourPersonalQr": "Mã QR của bạn",
-  "personalQrDescription": "Bắt đầu trò chuyện với danh bạ của bạn. Gửi liên kết mời tham gia Twake",
+  "personalQrDescription": "Bắt đầu trò chuyện với danh bạ của bạn. Gửi liên kết mời tham gia NumberInbox",
   "shareQrCode": "Chia sẻ mã QR",
   "copyLink": "Sao chép liên kết",
   "downloadQrCode": "Tải xuống mã QR",
@@ -2576,7 +2576,7 @@
   "leaveChatTitle": "Bạn có chắc chắn muốn rời cuộc trò chuyện này không?",
   "dataAndStorage": "Dữ liệu và bộ nhớ",
   "phoneStorage": "Bộ nhớ điện thoại",
-  "phoneStorageDescription": "Twake Chat đang sử dụng {percent} bộ nhớ trên điện thoại của bạn",
+  "phoneStorageDescription": "NumberInbox đang sử dụng {percent} bộ nhớ trên điện thoại của bạn",
   "@phoneStorageDescription": {
     "placeholders": {
       "percent": {
@@ -2664,7 +2664,7 @@
   "notPossibleToVerifyDescription": "Không truy cập được thiết bị khác hoặc khóa khôi phục",
   "retryAutomatically": "Thử lại tự động",
   "checkYourOtherDevice": "Kiểm tra thiết bị khác của bạn",
-  "checkYourOtherDeviceDescription": "Mở Twake Chat trên một thiết bị đã đăng nhập khác và chấp nhận yêu cầu xác minh.",
+  "checkYourOtherDeviceDescription": "Mở NumberInbox trên một thiết bị đã đăng nhập khác và chấp nhận yêu cầu xác minh.",
   "verifyEmojiTitle": "Xác minh biểu tượng cảm xúc",
   "verifyEmojiDescription": "Nhấn Khớp trên thiết bị này, rồi xác nhận biểu tượng cảm xúc khớp trên thiết bị kia để hoàn tất kết nối bảo mật.",
   "dontMatch": "Không khớp",
@@ -3251,7 +3251,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "callFromUnsupportedApp": "Cuộc gọi từ ứng dụng mà Twake Chat không hỗ trợ",
+  "callFromUnsupportedApp": "Cuộc gọi từ ứng dụng mà NumberInbox không hỗ trợ",
   "@callFromUnsupportedApp": {
     "type": "text",
     "placeholders": {}
@@ -3487,22 +3487,22 @@
     "type": "text",
     "placeholders": {}
   },
-  "driveCouldNotOpen": "Không thể mở Twake Drive",
+  "driveCouldNotOpen": "Không thể mở NumberInbox Drive",
   "@driveCouldNotOpen": {
     "type": "text",
     "placeholders": {}
   },
-  "driveSignInFailed": "Không thể đăng nhập vào Twake Drive",
+  "driveSignInFailed": "Không thể đăng nhập vào NumberInbox Drive",
   "@driveSignInFailed": {
     "type": "text",
     "placeholders": {}
   },
-  "driveChatAppMissing": "Twake Chat chưa được cài đặt trên Twake Drive của bạn. Hãy nhờ quản trị viên cài đặt.",
+  "driveChatAppMissing": "NumberInbox chưa được cài đặt trên NumberInbox Drive của bạn. Hãy nhờ quản trị viên cài đặt.",
   "@driveChatAppMissing": {
     "type": "text",
     "placeholders": {}
   },
-  "driveDownloadFailed": "Không thể thêm một số tệp từ Twake Drive",
+  "driveDownloadFailed": "Không thể thêm một số tệp từ NumberInbox Drive",
   "@driveDownloadFailed": {
     "type": "text",
     "placeholders": {}
@@ -4227,7 +4227,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "callFullScreenBody": "Cho phép Twake Chat hiển thị cuộc gọi đến toàn màn hình, ngay cả khi điện thoại của bạn đang khóa.",
+  "callFullScreenBody": "Cho phép NumberInbox hiển thị cuộc gọi đến toàn màn hình, ngay cả khi điện thoại của bạn đang khóa.",
   "@callFullScreenBody": {
     "type": "text",
     "placeholders": {}
@@ -4509,7 +4509,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "analyticsBannerText": "Twake Chat đo lường cách ứng dụng được sử dụng, không bao gồm nội dung tin nhắn hay tên của bạn, để cải thiện ứng dụng. Sẽ không có gì được gửi đi trước khi bạn đồng ý. Bạn có thể thay đổi quyết định trong Cài đặt > Cá nhân hóa.",
+  "analyticsBannerText": "NumberInbox đo lường cách ứng dụng được sử dụng, không bao gồm nội dung tin nhắn hay tên của bạn, để cải thiện ứng dụng. Sẽ không có gì được gửi đi trước khi bạn đồng ý. Bạn có thể thay đổi quyết định trong Cài đặt > Cá nhân hóa.",
   "@analyticsBannerText": {
     "type": "text",
     "placeholders": {}
@@ -4716,7 +4716,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "forceUpdateMessage": "Đã có Twake Chat phiên bản {version}. Hãy cập nhật ứng dụng để tiếp tục sử dụng.",
+  "forceUpdateMessage": "Đã có NumberInbox phiên bản {version}. Hãy cập nhật ứng dụng để tiếp tục sử dụng.",
   "@forceUpdateMessage": {
     "type": "text",
     "placeholders": {

@@ -458,7 +458,7 @@ void main() {
 
       expect(sent, isEmpty);
       expect(linksSent, 0);
-      expect(find.text("Couldn't open Twake Drive"), findsNothing);
+      expect(find.text("Couldn't open NumberInbox Drive"), findsNothing);
       expect(pickerState(tester), isA<DrivePickerIdle>());
     });
 
@@ -494,7 +494,7 @@ void main() {
 
       expect(failures, ['pick']);
       expect(sent, isEmpty);
-      expect(find.text("Couldn't open Twake Drive"), findsOneWidget);
+      expect(find.text("Couldn't open NumberInbox Drive"), findsOneWidget);
       await tester.tap(find.byKey(const Key('open')));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('drive-view')), findsOneWidget);
@@ -510,7 +510,7 @@ void main() {
 
       expect(sent, isEmpty);
       expect(linksSent, 0);
-      expect(find.text("Couldn't open Twake Drive"), findsOneWidget);
+      expect(find.text("Couldn't open NumberInbox Drive"), findsOneWidget);
     });
 
     testWidgets(
@@ -562,7 +562,7 @@ void main() {
         await tester.tap(find.byKey(const Key('open')));
         await tester.pumpAndSettle();
 
-        expect(find.text("Couldn't open Twake Drive"), findsOneWidget);
+        expect(find.text("Couldn't open NumberInbox Drive"), findsOneWidget);
         expect(failures, ['prepare']);
         expect(signingInShown, isFalse);
         expect(pickerState(tester), isA<DrivePickerIdle>());
@@ -579,7 +579,7 @@ void main() {
         await tester.tap(find.byKey(const Key('open')));
         await tester.pumpAndSettle();
 
-        expect(find.text("Couldn't sign in to Twake Drive"), findsOneWidget);
+        expect(find.text("Couldn't sign in to NumberInbox Drive"), findsOneWidget);
         expect(find.byKey(const Key('drive-view')), findsNothing);
         expect(pickerState(tester), isA<DrivePickerIdle>());
       },
@@ -592,7 +592,7 @@ void main() {
       await tester.tap(find.byKey(const Key('open')));
       await tester.pumpAndSettle();
 
-      expect(find.text("Couldn't open Twake Drive"), findsOneWidget);
+      expect(find.text("Couldn't open NumberInbox Drive"), findsOneWidget);
     });
 
     testWidgets('a Drive without the Chat app says who can fix it', (
@@ -606,7 +606,7 @@ void main() {
 
       expect(
         find.text(
-          "Twake Chat isn't installed on your Twake Drive yet. Ask your "
+          "NumberInbox isn't installed on your NumberInbox Drive yet. Ask your "
           'administrator to install it.',
         ),
         findsOneWidget,
@@ -659,7 +659,7 @@ void main() {
       await tester.tap(find.byKey(const Key('pick')));
       await tester.pumpAndSettle();
 
-      expect(find.text("Couldn't open Twake Drive"), findsOneWidget);
+      expect(find.text("Couldn't open NumberInbox Drive"), findsOneWidget);
       expect(linksSent, 0);
       expect(failures, ['sendLinks']);
     });
@@ -820,7 +820,7 @@ void main() {
         expect(downloads.askedMax, isNull);
         expect(failures, ['sendFiles']);
         expect(
-          find.text("Some files couldn't be added from Twake Drive"),
+          find.text("Some files couldn't be added from NumberInbox Drive"),
           findsOneWidget,
         );
         expect(pickerState(tester), isA<DrivePickerIdle>());
@@ -844,7 +844,7 @@ void main() {
 
         expect(await outcomesOf(filesSent.single), ['a.pdf', 'failed']);
         expect(
-          find.text("Some files couldn't be added from Twake Drive"),
+          find.text("Some files couldn't be added from NumberInbox Drive"),
           findsOneWidget,
         );
       });

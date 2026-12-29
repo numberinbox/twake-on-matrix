@@ -48,6 +48,9 @@ Future<void> answerWithHostPass(UiaRequest<dynamic> uia, String userId) async {
 /// The iOS keychain group of the host app, which the host is entitled to use.
 String? hostKeychainGroup;
 
+/// Told when an iPhone notification opens chat, so the host can show it.
+void Function()? hostChatOpened;
+
 /// Lets a host app sign the chat in and out, with no login screen.
 ///
 /// The chat app has to be in the tree: its `MatrixState` hosts the sessions.

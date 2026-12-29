@@ -49,7 +49,7 @@ class Settings extends ConsumerStatefulWidget {
 
 class SettingsController extends ConsumerState<Settings> with ConnectPageMixin {
   static String generateEmailSubject(String? matrixId) =>
-      'Request for Deletion of Twake Chat Account${matrixId != null ? ' - $matrixId' : ''}';
+      'Request for Deletion of ${AppConfig.applicationName} Account${matrixId != null ? ' - $matrixId' : ''}';
 
   /// One per account seen while the screen is mounted: an upload that ends
   /// after a switch still reaches the account it belongs to.

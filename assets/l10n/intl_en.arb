@@ -1,7 +1,7 @@
 {
   "@@locale": "en",
   "@@last_modified": "2021-08-14 12:38:37.885451",
-  "enableNotificationsExplanation": "Get notified about new messages even when Twake Chat is closed.",
+  "enableNotificationsExplanation": "Get notified about new messages even when NumberInbox is closed.",
   "webPushOnThisBrowser": "Notifications on this browser",
   "webPushPermissionDeniedHint": "Allow notifications for this site in your browser settings, then turn them on here.",
   "deviceIdentityRenewTitle": "Please sign in again",
@@ -12,7 +12,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "updateAvailable": "Twake Chat update available",
+  "updateAvailable": "NumberInbox update available",
   "updateNow": "Start update in background",
   "accept": "Accept",
   "@accept": {
@@ -2176,7 +2176,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "welcomeToTwake": "Welcome to Twake, {user}",
+  "welcomeToTwake": "Welcome to NumberInbox, {user}",
   "@welcomeToTwake": {
     "placeholders": {
       "user": {}
@@ -2231,10 +2231,10 @@
   },
   "tapToAllowAccessToYourGallery": "Tap to allow gallery access",
   "tapToAllowAccessToYourCamera": "You can enable camera access in the Settings app to make video calls in",
-  "twake": "Twake Chat",
+  "twake": "NumberInbox",
   "allow": "Allow",
-  "explainStoragePermission": "Allow Twake Chat to access your files to preview this file.",
-  "explainGoToStorageSetting": "To preview this file, allow Twake Chat to access your files in Settings.",
+  "explainStoragePermission": "Allow NumberInbox to access your files to preview this file.",
+  "explainGoToStorageSetting": "To preview this file, allow NumberInbox to access your files in Settings.",
   "gallery": "Gallery",
   "documents": "Documents",
   "location": "Location",
@@ -2316,7 +2316,7 @@
   "copyImageFailed": "Copy image failed",
   "fileFormatNotSupported": "File format not supported",
   "encryptionMessage": "Messages will be encrypted, and their copies won’t be stored on our servers. Once enabled, this feature can’t be turned off.",
-  "encryptionWarning": "You may lose messages if you open Twake Chat on another device.",
+  "encryptionWarning": "You may lose messages if you open NumberInbox on another device.",
   "selectedUsers": "Selected users",
   "clearAllSelected": "Clear all selected",
   "newDirectMessage": "New direct message",
@@ -2386,7 +2386,7 @@
   "descriptionWelcomeTo": "a secure open-source messenger powered by Matrix.",
   "startMessaging": "Start messaging",
   "signIn": "Sign in",
-  "createTwakeId": "Create Twake ID",
+  "createTwakeId": "Create NumberInbox ID",
   "useYourCompanyServer": "Use your company server",
   "descriptionTwakeId": "A secure open-source messenger powered by Matrix.",
   "countFilesSendPerDialog": "You can send up to {count} files at a time.",
@@ -2435,10 +2435,10 @@
       }
     }
   },
-  "explainPermissionToAccessContacts": "To find people you know on Twake Chat, we compare protected versions of their phone numbers. Your contact list stays on your device.",
-  "explainPermissionToAccessMedias": "Twake Chat does not sync your media library with our servers. We only store media you share in chats. To share photos and videos, go to Settings > Permissions and enable access to your media library. You can revoke this permission at any time.",
-  "explainPermissionToAccessPhotos": "To share photos, go to Settings > Permissions and enable access to your photo library. You can revoke this permission at any time. Twake Chat only stores media you share in chats. Your photo library stays on your device.",
-  "explainPermissionToAccessVideos": "To share videos, go to Settings > Permissions and enable access to your video library. You can revoke this permission at any time. Twake Chat only stores media you share in chats. Your video library stays on your device.",
+  "explainPermissionToAccessContacts": "To find people you know on NumberInbox, we compare protected versions of their phone numbers. Your contact list stays on your device.",
+  "explainPermissionToAccessMedias": "NumberInbox does not sync your media library with our servers. We only store media you share in chats. To share photos and videos, go to Settings > Permissions and enable access to your media library. You can revoke this permission at any time.",
+  "explainPermissionToAccessPhotos": "To share photos, go to Settings > Permissions and enable access to your photo library. You can revoke this permission at any time. NumberInbox only stores media you share in chats. Your photo library stays on your device.",
+  "explainPermissionToAccessVideos": "To share videos, go to Settings > Permissions and enable access to your video library. You can revoke this permission at any time. NumberInbox only stores media you share in chats. Your video library stays on your device.",
   "downloading": "Downloading",
   "settingUpYourTwake": "Setting up NumberInbox Chat…\nThis may take a moment",
   "backingUpYourMessage": "Setting up message backup…",
@@ -2716,7 +2716,7 @@
   "failedToGetContactsVisibility": "Failed to get contacts visibility",
   "unblockUserToSendMessages": "Unblock user to send messages",
   "supportChat": "Support Chat",
-  "supportChatDescription": "Need help with Twake Workplace or found a bug? Send me a message.",
+  "supportChatDescription": "Need help with NumberInbox or found a bug? Send me a message.",
   "inviteFriend": "Invite a friend",
   "linkCopiedToClipboard": "Link copied to clipboard",
   "cannotCreateChatWithSelf": "You cannot start a conversation with yourself",
@@ -2743,7 +2743,7 @@
   "leaveChatTitle": "Leave this chat?",
   "dataAndStorage": "Data and storage",
   "phoneStorage": "Phone Storage",
-  "phoneStorageDescription": "Twake Chat is using {percent} of storage on your phone",
+  "phoneStorageDescription": "NumberInbox is using {percent} of storage on your phone",
   "@phoneStorageDescription": {
     "placeholders": {
       "percent": {
@@ -2826,7 +2826,7 @@
   "notPossibleToVerifyDescription": "Can't access other devices or recovery key",
   "retryAutomatically": "Retry automatically",
   "checkYourOtherDevice": "Check your other device",
-  "checkYourOtherDeviceDescription": "Open Twake Chat on one of your other signed-in devices and accept the verification request.",
+  "checkYourOtherDeviceDescription": "Open NumberInbox on one of your other signed-in devices and accept the verification request.",
   "verifyEmojiTitle": "Verify emoji",
   "verifyEmojiDescription": "Select Match here, then confirm that the same emojis are displayed on your other device.",
   "dontMatch": "Don't match",
@@ -3306,7 +3306,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "callFromUnsupportedApp": "Call from an app Twake Chat does not support",
+  "callFromUnsupportedApp": "Call from an app NumberInbox does not support",
   "@callFromUnsupportedApp": {
     "type": "text",
     "placeholders": {}
@@ -3559,22 +3559,22 @@
     "type": "text",
     "placeholders": {}
   },
-  "driveCouldNotOpen": "Couldn't open Twake Drive",
+  "driveCouldNotOpen": "Couldn't open NumberInbox Drive",
   "@driveCouldNotOpen": {
     "type": "text",
     "placeholders": {}
   },
-  "driveSignInFailed": "Couldn't sign in to Twake Drive",
+  "driveSignInFailed": "Couldn't sign in to NumberInbox Drive",
   "@driveSignInFailed": {
     "type": "text",
     "placeholders": {}
   },
-  "driveChatAppMissing": "Twake Chat isn't installed on your Twake Drive yet. Ask your administrator to install it.",
+  "driveChatAppMissing": "NumberInbox isn't installed on your NumberInbox Drive yet. Ask your administrator to install it.",
   "@driveChatAppMissing": {
     "type": "text",
     "placeholders": {}
   },
-  "driveDownloadFailed": "Some files couldn't be added from Twake Drive",
+  "driveDownloadFailed": "Some files couldn't be added from NumberInbox Drive",
   "@driveDownloadFailed": {
     "type": "text",
     "placeholders": {}
@@ -4323,7 +4323,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "callFullScreenBody": "Allow Twake Chat to show incoming calls in full screen, even when your phone is locked.",
+  "callFullScreenBody": "Allow NumberInbox to show incoming calls in full screen, even when your phone is locked.",
   "@callFullScreenBody": {
     "type": "text",
     "placeholders": {}
@@ -4605,7 +4605,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "analyticsBannerText": "Twake Chat measures how it is used, without the content of your messages nor your name, to improve it. Nothing is sent before you say yes. You can change your mind in Settings > Personalization.",
+  "analyticsBannerText": "NumberInbox measures how it is used, without the content of your messages nor your name, to improve it. Nothing is sent before you say yes. You can change your mind in Settings > Personalization.",
   "@analyticsBannerText": {
     "type": "text",
     "placeholders": {}
@@ -4834,7 +4834,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "forceUpdateMessage": "Version {version} of Twake Chat is available. Update the app to keep using it.",
+  "forceUpdateMessage": "Version {version} of NumberInbox is available. Update the app to keep using it.",
   "@forceUpdateMessage": {
     "type": "text",
     "placeholders": {
