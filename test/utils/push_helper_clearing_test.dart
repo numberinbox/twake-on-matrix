@@ -48,4 +48,38 @@ void main() {
 
     expect(cancelled, [1, 2]);
   });
+
+  group('on iPhone', () {
+    const apn = MethodChannel('twake_apn');
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+
+    setUp(() {
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      FlutterLocalNotificationsPlugin();
+      FlutterLocalNotificationsPlatform.instance =
+          IOSFlutterLocalNotificationsPlugin();
+    });
+    tearDown(() => messenger.setMockMethodCallHandler(apn, null));
+
+    test('only what is shown goes, not what is waiting', () async {
+      messenger.setMockMethodCallHandler(apn, (call) async {
+        cancelled.add(call.method);
+        return null;
+      });
+
+      await cancelChatNotifications(FlutterLocalNotificationsPlugin());
+
+      expect(cancelled, ['removeDelivered']);
+    });
+
+    test('an app that cannot do that clears everything', () async {
+      // As the chat app on its own answers.
+      messenger.setMockMethodCallHandler(apn, null);
+
+      await cancelChatNotifications(FlutterLocalNotificationsPlugin());
+
+      expect(cancelled, ['all']);
+    });
+  });
 }

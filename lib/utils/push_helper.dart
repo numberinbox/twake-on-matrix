@@ -19,7 +19,8 @@ import 'package:twake_chat/utils/matrix_sdk_extensions/room_text_content_extensi
 import 'package:twake_chat/utils/platform_infos.dart';
 import 'package:twake_chat/utils/push_decrypt_retry.dart';
 import 'package:flutter/foundation.dart' show visibleForTesting;
-import 'package:flutter/services.dart' show PlatformException;
+import 'package:flutter/services.dart'
+    show MethodChannel, MissingPluginException, PlatformException;
 import 'package:flutter/widgets.dart' show WidgetsBinding;
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:twake_chat/generated/l10n/app_localizations.dart';
@@ -76,6 +77,18 @@ Future<void> _showUnlessRefused(Future<void> shown) async {
   }
 }
 
+/// Removes the notifications iOS is showing. A host app may have others still
+/// waiting to be shown, which `cancelAll` would drop.
+Future<void> clearShownNotifications(
+  FlutterLocalNotificationsPlugin plugin,
+) async {
+  try {
+    await const MethodChannel('twake_apn').invokeMethod<void>('removeDelivered');
+  } on MissingPluginException {
+    await plugin.cancelAll();
+  }
+}
+
 /// Cancels the notifications of chat. A host app has its own, which stay.
 @visibleForTesting
 Future<void> cancelChatNotifications(
@@ -85,7 +98,7 @@ Future<void> cancelChatNotifications(
       .resolvePlatformSpecificImplementation<
         AndroidFlutterLocalNotificationsPlugin
       >();
-  if (android == null) return plugin.cancelAll();
+  if (android == null) return clearShownNotifications(plugin);
   for (final notification in await android.getActiveNotifications()) {
     final id = notification.id;
     if (id != null &&

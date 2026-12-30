@@ -5,6 +5,7 @@ import 'package:matrix/matrix.dart';
 
 import 'package:twake_chat/presentation/extensions/client_extension.dart';
 import 'package:twake_chat/utils/platform_infos.dart';
+import 'package:twake_chat/utils/push_helper.dart';
 
 extension IosBadgeClientExtension on Client {
   void updateIosBadge() {
@@ -14,7 +15,7 @@ extension IosBadgeClientExtension on Client {
         (r) => r.membership == Membership.invite || !r.hasNoPendingNotification,
       )) {
         // ignore: unawaited_futures
-        FlutterLocalNotificationsPlugin().cancelAll();
+        clearShownNotifications(FlutterLocalNotificationsPlugin());
         FlutterAppBadger.removeBadge();
       }
     }
