@@ -86,6 +86,39 @@ void _modeTests(String name, Brightness brightness, TwakeUiColors tokens) {
 }
 
 void _modeColourTests(Brightness brightness, TwakeUiColors tokens) {
+  testWidgets('uses the Chat accent for focused fields and text selection', (
+    tester,
+  ) async {
+    final theme = await _build(tester, brightness);
+    final (accent, selection) = brightness == Brightness.light
+        ? (const Color(0xFF932878), const Color(0xFFFCE5F5))
+        : (const Color(0xFFFF9FDA), const Color(0xFF522240));
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: theme,
+        home: const Scaffold(body: TextField(decoration: InputDecoration())),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(TextField));
+    await tester.pump();
+
+    final editable = tester.widget<EditableText>(find.byType(EditableText));
+    final decorator = tester.widget<InputDecorator>(
+      find.byType(InputDecorator),
+    );
+    final decoration = decorator.decoration;
+    expect(decorator.isFocused, isTrue);
+    expect(decoration.focusedBorder?.borderSide.color, accent);
+    expect(decoration.focusedBorder!.borderSide.width, greaterThan(0));
+    expect(decoration.enabledBorder?.borderSide, BorderSide.none);
+    expect(editable.cursorColor, accent);
+    expect(editable.selectionColor, selection);
+    expect(theme.textSelectionTheme.selectionHandleColor, accent);
+    expect(_contrast(theme.colorScheme.onSurface, selection), greaterThan(4.5));
+  });
+
   testWidgets('paints the scaffold with background.paper', (tester) async {
     final theme = await _build(tester, brightness);
 

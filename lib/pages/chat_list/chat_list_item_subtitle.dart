@@ -2,6 +2,7 @@ import 'package:twake_chat/utils/thread_unread/thread_unread_store.dart';
 import 'dart:async';
 
 import 'package:twake_chat/config/app_config.dart';
+import 'package:twake_chat/config/numberinbox_chat_brand.dart';
 import 'package:twake_chat/config/themes.dart';
 import 'package:twake_chat/data/assistant_consent/models/room_assistant_consent_reader.provider.dart';
 import 'package:twake_chat/domain/model/room/room_preview_result.dart';
@@ -196,7 +197,7 @@ class ChatListItemSubtitle extends ConsumerWidget with ChatListItemMixin {
     }
     return mention
         ? (background: colorScheme.error, foreground: colorScheme.onError)
-        : (background: colorScheme.primary, foreground: colorScheme.onPrimary);
+        : NumberInboxChatBrand.unreadBadge(colorScheme.brightness);
   }
 
   Widget _buildMainSubtitleContent(

@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import 'package:linagora_design_flutter/linagora_design_flutter.dart';
 
 import 'app_config.dart';
+import 'numberinbox_chat_brand.dart';
 
 abstract class TwakeThemes {
   static const double columnWidth = 360.0;
@@ -134,6 +135,7 @@ abstract class TwakeThemes {
     final paper = tw.background.paper;
     final textTheme = LinagoraTextTheme.material();
     final labelStyle = textTheme.labelSmall?.copyWith(fontSize: 11);
+    final (accent, accentTint) = NumberInboxChatBrand.accentColors(brightness);
     final dialogShape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(AppConfig.borderRadius / 2),
     );
@@ -182,7 +184,7 @@ abstract class TwakeThemes {
           borderRadius: BorderRadius.circular(AppConfig.borderRadius / 2),
         ),
         focusedBorder: UnderlineInputBorder(
-          borderSide: BorderSide.none,
+          borderSide: BorderSide(color: accent),
           borderRadius: BorderRadius.circular(AppConfig.borderRadius / 2),
         ),
         errorBorder: UnderlineInputBorder(
@@ -239,8 +241,9 @@ abstract class TwakeThemes {
         ),
       ),
       textSelectionTheme: TextSelectionThemeData(
-        cursorColor: scheme.primary,
-        selectionColor: scheme.primary.withValues(alpha: 0.3),
+        cursorColor: accent,
+        selectionColor: accentTint,
+        selectionHandleColor: accent,
       ),
       iconButtonTheme: IconButtonThemeData(
         style: ButtonStyle(

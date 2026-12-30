@@ -672,7 +672,7 @@ void main() {
         expect(_paintedStyleOf(tester, '@')?.color, scheme.onError);
       });
 
-      testWidgets('build_whenPlainUnreadCount_paintsTheCounterPrimary_$mode', (
+      testWidgets('build_whenPlainUnreadCount_paintsTheCounterMagenta_$mode', (
         tester,
       ) async {
         final room = unreadRoomWithMention();
@@ -690,9 +690,19 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        final scheme = Theme.of(tester.element(find.text('3'))).colorScheme;
-        expect(badgeColor(tester, find.text('3')), scheme.primary);
-        expect(_paintedStyleOf(tester, '3')?.color, scheme.onPrimary);
+        final (background, foreground) = brightness == Brightness.light
+            ? (const Color(0xFF932878), Colors.white)
+            : (const Color(0xFFFF9FDA), const Color(0xFF522240));
+        expect(badgeColor(tester, find.text('3')), background);
+        expect(_paintedStyleOf(tester, '3')?.color, foreground);
+        final luminances = [
+          background.computeLuminance(),
+          foreground.computeLuminance(),
+        ]..sort();
+        expect(
+          (luminances.last + 0.05) / (luminances.first + 0.05),
+          greaterThanOrEqualTo(4.5),
+        );
       });
     }
 
