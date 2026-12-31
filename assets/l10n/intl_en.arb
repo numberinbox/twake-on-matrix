@@ -2260,6 +2260,7 @@
   "yesterday": "Yesterday",
   "select": "Select",
   "copyMessageText": "Copy",
+  "makeTask": "Make a task",
   "pinThisChat": "Pin this chat",
   "unpinThisChat": "Unpin this chat",
   "add": "Add",

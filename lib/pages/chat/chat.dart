@@ -1,5 +1,6 @@
 import 'package:permission_handler/permission_handler.dart';
 import 'package:record/record.dart' show AudioRecorder;
+import 'package:twake_chat/embedding/host_tasks.dart';
 import 'package:twake_chat/providers/archived_rooms_keeper_provider.dart';
 import 'package:twake_chat/domain/assistant/entities/bot_command.dart';
 import 'package:twake_chat/domain/assistant/policy/bot_command_policy.dart';
@@ -2761,6 +2762,7 @@ class ChatController extends ConsumerState<Chat>
       [
         ChatContextMenuActions.forward,
         if (event.isCopyable) ChatContextMenuActions.copyMessage,
+        if (canMakeTask(event)) ChatContextMenuActions.makeTask,
         if (event.showsCopyLink(isMobile: PlatformInfos.isMobile))
           ChatContextMenuActions.copyLink,
         if (event.canEditEvents(matrix)) ChatContextMenuActions.edit,
@@ -2831,6 +2833,9 @@ class ChatController extends ConsumerState<Chat>
         editAction(editEvent: event);
         break;
       case ChatContextMenuActions.jumpToMessage:
+        break;
+      case ChatContextMenuActions.makeTask:
+        makeTaskFrom(event, timeline!);
         break;
     }
   }
@@ -3574,6 +3579,7 @@ class ChatController extends ConsumerState<Chat>
       if (event.status.isAvailable) ChatContextMenuActions.forward,
       if (event.canEditEvents(matrix)) ChatContextMenuActions.edit,
       if (event.isCopyable) ChatContextMenuActions.copyMessage,
+      if (canMakeTask(event)) ChatContextMenuActions.makeTask,
       if (event.showsCopyLink(isMobile: PlatformInfos.isMobile))
         ChatContextMenuActions.copyLink,
       if (event.room.canReportContent) ChatContextMenuActions.report,

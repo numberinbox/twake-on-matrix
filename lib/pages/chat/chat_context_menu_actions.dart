@@ -15,7 +15,8 @@ enum ChatContextMenuActions {
   reply,
   downloadFile,
   delete,
-  jumpToMessage;
+  jumpToMessage,
+  makeTask;
 
   String getTitle(
     BuildContext context, {
@@ -47,6 +48,8 @@ enum ChatContextMenuActions {
         return L10n.of(context)!.edit;
       case ChatContextMenuActions.delete:
         return L10n.of(context)!.delete;
+      case ChatContextMenuActions.makeTask:
+        return L10n.of(context)!.makeTask;
     }
   }
 
@@ -70,6 +73,8 @@ enum ChatContextMenuActions {
         return Icons.edit_outlined;
       case ChatContextMenuActions.delete:
         return Icons.delete_outlined;
+      case ChatContextMenuActions.makeTask:
+        return Icons.add_task;
       default:
         return null;
     }
