@@ -11,6 +11,7 @@ enum MessageContextMenuAction {
   moveToThread,
   forward,
   copy,
+  makeTask,
   copyLink,
   translate,
   report,
@@ -68,6 +69,7 @@ enum MessageContextMenuAction {
     MessageContextMenuAction.startThread ||
     MessageContextMenuAction.forward ||
     MessageContextMenuAction.copy ||
+    MessageContextMenuAction.makeTask ||
     MessageContextMenuAction.translate ||
     MessageContextMenuAction.edit ||
     MessageContextMenuAction.trySendAgain ||
@@ -93,6 +95,9 @@ enum MessageContextMenuAction {
         break;
       case MessageContextMenuAction.copy:
         Navigator.of(context).pop('copy');
+        break;
+      case MessageContextMenuAction.makeTask:
+        Navigator.of(context).pop('makeTask');
         break;
       case MessageContextMenuAction.copyLink:
         Navigator.of(context).pop('copyLink');
@@ -157,6 +162,8 @@ enum MessageContextMenuAction {
         return L10n.of(context)!.forward;
       case MessageContextMenuAction.copy:
         return L10n.of(context)!.copy;
+      case MessageContextMenuAction.makeTask:
+        return L10n.of(context)!.makeTask;
       case MessageContextMenuAction.copyLink:
         return L10n.of(context)!.copyLink;
       case MessageContextMenuAction.translate:
@@ -213,6 +220,8 @@ enum MessageContextMenuAction {
         return Icons.shortcut;
       case MessageContextMenuAction.copy:
         return Icons.content_copy;
+      case MessageContextMenuAction.makeTask:
+        return Icons.add_task;
       case MessageContextMenuAction.copyLink:
         return Icons.link;
       case MessageContextMenuAction.translate:
@@ -262,6 +271,7 @@ enum MessageContextMenuAction {
       case MessageContextMenuAction.editHistory:
       case MessageContextMenuAction.seenBy:
       case MessageContextMenuAction.copy:
+      case MessageContextMenuAction.makeTask:
       case MessageContextMenuAction.copyLink:
       case MessageContextMenuAction.translate:
       case MessageContextMenuAction.report:

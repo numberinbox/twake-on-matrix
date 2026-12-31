@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:twake_chat/embedding/host_tasks.dart';
 import 'package:twake_chat/utils/matrix_sdk_extensions/thread/thread_rules.dart';
 import 'package:twake_chat/data/saved_messages/repositories/saved_messages_repository.provider.dart';
 import 'package:twake_chat/utils/matrix_sdk_extensions/thread/thread_relation_extension.dart';
@@ -263,6 +264,7 @@ class MessageContentWithTimestampBuilder extends ConsumerStatefulWidget {
     if (canMoveToThread) MessageContextMenuAction.moveToThread,
     MessageContextMenuAction.forward,
     MessageContextMenuAction.copy,
+    if (canMakeTask(event)) MessageContextMenuAction.makeTask,
     if (event.showsCopyLink(isMobile: PlatformInfos.isMobile))
       MessageContextMenuAction.copyLink,
     if (canTranslate) MessageContextMenuAction.translate,
@@ -777,6 +779,9 @@ class _MessageContentWithTimestampBuilderState
         case 'copy':
           widget.onCopy?.call(event);
           break;
+        case 'makeTask':
+          makeTaskFrom(event, widget.timeline);
+          break;
         case 'copyLink':
           widget.onCopyLink?.call(event);
           break;
@@ -900,7 +905,8 @@ class _MessageContentWithTimestampBuilderState
         widget.onStartThread?.call(targets.single);
       case MessageContextMenuAction.seenBy:
         unawaited(_showSeenBy(context, targets.single));
-      case MessageContextMenuAction.copyLink ||
+      case MessageContextMenuAction.makeTask ||
+          MessageContextMenuAction.copyLink ||
           MessageContextMenuAction.moveToThread ||
           MessageContextMenuAction.editHistory ||
           MessageContextMenuAction.save ||
