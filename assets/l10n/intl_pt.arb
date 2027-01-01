@@ -1066,7 +1066,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "noGoogleServicesWarning": "Parece que não tens nenhuns serviços da Google no teu telemóvel. É uma boa decisão para a tua privacidade! Para receber notificações instantâneas no FluffyChat, recomendamos que uses https://microg.org/ ou https://unifiedpush.org/.",
+  "noGoogleServicesWarning": "Parece que não tens nenhuns serviços da Google no teu telemóvel. É uma boa decisão para a tua privacidade! Para receber notificações instantâneas no NumberInbox Chat, recomendamos que uses https://microg.org/ ou https://unifiedpush.org/.",
   "@noGoogleServicesWarning": {
     "type": "text",
     "placeholders": {}
@@ -1443,7 +1443,7 @@
   },
   "confirmEventUnpin": "Tem certeza que quer desafixar o evento permanentemente?",
   "indexedDbErrorTitle": "Problemas no modo privado",
-  "indexedDbErrorLong": "Infelizmente, o armazenamento de mensagens não é ativado por padrão no modo privado.\nPor favor, visite\n- about:config\n- atribua \"true\" a \"dom.indexedDB.privateBrowsing.enabled\"\nDe outro modo, não será possível executar o FluffyChat.",
+  "indexedDbErrorLong": "Infelizmente, o armazenamento de mensagens não é ativado por padrão no modo privado.\nPor favor, visite\n- about:config\n- atribua \"true\" a \"dom.indexedDB.privateBrowsing.enabled\"\nDe outro modo, não será possível executar o NumberInbox Chat.",
   "editWidgets": "Editar ferramentas",
   "widgetEtherpad": "Anotação",
   "widgetName": "Nome",
@@ -1492,8 +1492,8 @@
   "custom": "Personalizado",
   "foregroundServiceRunning": "Esta notificação aparece quando um serviço está a funcionar.",
   "screenSharingTitle": "Partilhar ecrã",
-  "screenSharingDetail": "Está a partilhar o seu ecrã no FluffyChat",
-  "appearOnTopDetails": "Permitir que o app apareça no topo (desnecessário caso FluffyChat já esteja configurado como conta para chamadas)",
+  "screenSharingDetail": "Está a partilhar o seu ecrã no NumberInbox Chat",
+  "appearOnTopDetails": "Permitir que o app apareça no topo (desnecessário caso NumberInbox Chat já esteja configurado como conta para chamadas)",
   "whyIsThisMessageEncrypted": "Por que esta mensagem está ilegível?",
   "noKeyForThisMessage": "Isto pode ocorrer caso a mensagem tenha sido enviada antes da entrada na sua conta com este dispositivo.\n\nTambém é possível que o remetente tenha bloqueado o seu dispositivo ou ocorreu algum problema com a conexão.\n\nConsegue ler as mensagens em outra sessão? Então, pode transferir as mensagens de lá! Vá em Configurações > Dispositivos e confira se os dispositivos verificaram um ao outro. Quando abrir a conversa da próxima vez e ambas as sessões estiverem abertas, as chaves serão transmitidas automaticamente.\n\nNão gostaria de perder as suas chaves quando sair ou trocar de dispositivos? Certifique-se que o backup de conversas esteja ativado nas configurações.",
   "newSpace": "Novo espaço",

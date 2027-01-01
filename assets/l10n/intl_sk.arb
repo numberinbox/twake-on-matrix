@@ -405,7 +405,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "fluffychat": "FluffyChat",
+  "fluffychat": "NumberInbox Chat",
   "@fluffychat": {
     "type": "text",
     "placeholders": {}
@@ -625,7 +625,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "noGoogleServicesWarning": "Zdá sa, že nemáte žiadne služby Googlu v telefóne. To je dobré rozhodnutie pre vaše súkromie! Ak chcete dostávať push notifikácie vo FluffyChat, odporúčame používať microG: https://microg.org/.",
+  "noGoogleServicesWarning": "Zdá sa, že nemáte žiadne služby Googlu v telefóne. To je dobré rozhodnutie pre vaše súkromie! Ak chcete dostávať push notifikácie vo NumberInbox Chat, odporúčame používať microG: https://microg.org/.",
   "@noGoogleServicesWarning": {
     "type": "text",
     "placeholders": {}
@@ -928,7 +928,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "title": "FluffyChat",
+  "title": "NumberInbox Chat",
   "@title": {
     "description": "Title for the application",
     "type": "text",
@@ -1237,6 +1237,6 @@
   "@sendAsText": {
     "type": "text"
   },
-  "updateAvailable": "dostupná aktualizácia FluffyChat",
+  "updateAvailable": "dostupná aktualizácia NumberInbox Chat",
   "updateNow": "Začať aktualizáciu na pozadí"
 }

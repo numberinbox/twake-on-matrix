@@ -6,7 +6,11 @@ import 'package:twake_chat/config/app_config.dart';
 
 /// The host app is NumberInbox: nothing a user reads may name Twake.
 void main() {
-  test('no translated text names Twake', () {
+  test('translated text uses NumberInbox branding', () {
+    final upstreamName = RegExp(
+      r'twake|fluffy[ -]?chat|فلافي-شات|فلافی‌چت|linagora',
+      caseSensitive: false,
+    );
     final files = Directory(
       'assets/l10n',
     ).listSync().whereType<File>().where((file) => file.path.endsWith('.arb'));
@@ -16,7 +20,7 @@ void main() {
       texts.forEach((key, value) {
         if (!key.startsWith('@') &&
             value is String &&
-            value.toLowerCase().contains('twake')) {
+            upstreamName.hasMatch(value)) {
           named.add('${file.uri.pathSegments.last}: $key');
         }
       });
@@ -34,6 +38,27 @@ void main() {
       AppConfig.qrCodeDownloadUrl,
     ]) {
       expect(Uri.parse(link).host, 'numberinbox.com', reason: link);
+    }
+  });
+
+  test('launcher labels and app title use the Chat product name', () {
+    for (final (path, label) in [
+      (
+        'android/app/src/main/AndroidManifest.xml',
+        'android:label="NumberInbox Chat"',
+      ),
+      (
+        'ios/Runner/Info.plist',
+        '<key>CFBundleDisplayName</key>\n\t<string>NumberInbox Chat</string>',
+      ),
+      (
+        'macos/Runner/Info.plist',
+        '<key>CFBundleDisplayName</key>\n\t<string>NumberInbox Chat</string>',
+      ),
+      ('windows/runner/main.cpp', 'CreateAndShow(L"NumberInbox Chat"'),
+      ('lib/widgets/twake_app.dart', 'title: NumberInboxChatBrand.displayName'),
+    ]) {
+      expect(File(path).readAsStringSync(), contains(label), reason: path);
     }
   });
 

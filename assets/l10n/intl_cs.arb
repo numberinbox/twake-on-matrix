@@ -677,7 +677,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "fluffychat": "FluffyChat",
+  "fluffychat": "NumberInbox Chat",
   "@fluffychat": {
     "type": "text",
     "placeholders": {}
@@ -989,7 +989,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "noGoogleServicesWarning": "Zdá se, že v telefonu nemáte žádné služby Google. To je dobré rozhodnutí pro vaše soukromí! Chcete-li dostávat push oznámení ve FluffyChat, doporučujeme použít: https://microg.org/ nebo https://unifiedpush.org/.",
+  "noGoogleServicesWarning": "Zdá se, že v telefonu nemáte žádné služby Google. To je dobré rozhodnutí pro vaše soukromí! Chcete-li dostávat push oznámení ve NumberInbox Chat, doporučujeme použít: https://microg.org/ nebo https://unifiedpush.org/.",
   "@noGoogleServicesWarning": {
     "type": "text",
     "placeholders": {}
@@ -1490,7 +1490,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "title": "FluffyChat",
+  "title": "NumberInbox Chat",
   "@title": {
     "description": "Title for the application",
     "type": "text",
@@ -1877,7 +1877,7 @@
   "widgetNameError": "Zadejte jméno pro zobrazení.",
   "errorAddingWidget": "Chyba při přidávání widgetu.",
   "noEmailWarning": "Prosím zadejte platnou emailovou adresu. V opačném případě nebudete moci obnovit heslo. Pokud nechcete, pokračujte dalším klepnutím na tlačítko.",
-  "updateAvailable": "K dispozici aktualizace FluffyChat",
+  "updateAvailable": "K dispozici aktualizace NumberInbox Chat",
   "updateNow": "Spustit aktualizaci na pozadí",
   "disableEncryptionWarning": "Z bezpečnostních důvodů nemůžete vypnout šifrování v chatu, kde již bylo dříve zapnuto.",
   "commandHint_googly": "Poslat kroutící se očička",

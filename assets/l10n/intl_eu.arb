@@ -419,7 +419,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "fluffychat": "FluffyChat",
+  "fluffychat": "NumberInbox Chat",
   "@fluffychat": {
     "type": "text",
     "placeholders": {}
@@ -649,7 +649,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "noGoogleServicesWarning": "Dirudienez ez daukazu Googleren zerbitzurik zure mugikorrean. Primerako erabakia zure pribatutasunerako! FluffyChaten jakinarazpenak jasotzeko https://microg.org/ edo https://unifiedpush.org/ erabiltzea gomendatzen dugu.",
+  "noGoogleServicesWarning": "Dirudienez ez daukazu Googleren zerbitzurik zure mugikorrean. Primerako erabakia zure pribatutasunerako! NumberInbox Chaten jakinarazpenak jasotzeko https://microg.org/ edo https://unifiedpush.org/ erabiltzea gomendatzen dugu.",
   "@noGoogleServicesWarning": {
     "type": "text",
     "placeholders": {}
@@ -963,7 +963,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "title": "FluffyChat",
+  "title": "NumberInbox Chat",
   "@title": {
     "description": "Title for the application",
     "type": "text",
@@ -1874,11 +1874,11 @@
   "storeInAndroidKeystore": "Gorde Android KeyStore-n",
   "dehydrate": "Esportatu saioa eta ezabatu gailua",
   "dehydrateWarning": "Ekintza hau ezin da desegin. Egiaztatu babeskopia toki seguruan gorde duzula.",
-  "indexedDbErrorLong": "Mezuen artxibatzea ez dago defektuz gaituta modu pribatua erabiltzean.\nGaitzeko:\n - about:config\n - dom.indexedDB.privateBrowsing.enabled aukerak true erakutsi dezala\nBestela ezin da FluffyChat erabili.",
+  "indexedDbErrorLong": "Mezuen artxibatzea ez dago defektuz gaituta modu pribatua erabiltzean.\nGaitzeko:\n - about:config\n - dom.indexedDB.privateBrowsing.enabled aukerak true erakutsi dezala\nBestela ezin da NumberInbox Chat erabili.",
   "storeSecurlyOnThisDevice": "Gorde gailu honetan modu seguruan",
   "user": "Erabiltzailea",
   "custom": "Neurrira egindakoa",
-  "updateAvailable": "FluffyChaten eguneraketa bat dago",
+  "updateAvailable": "NumberInbox Chaten eguneraketa bat dago",
   "updateNow": "Abiarazi eguneraketa atzeko planoan",
   "storeInSecureStorageDescription": "Gorde berreskuratze-gakoa gailu honetako biltegiratze seguruan.",
   "storeInAppleKeyChain": "Gorde Apple KeyChain-en",
@@ -1896,9 +1896,9 @@
   "allSpaces": "Gune guztiak",
   "newGroup": "Talde berria",
   "enterSpace": "Batu gunera",
-  "appearOnTopDetails": "Aplikazioa goikaldean agertzea baimentzen du (ez da beharrezkoa FluffyChat dei egiteko kontua bezala ezarri baduzu)",
+  "appearOnTopDetails": "Aplikazioa goikaldean agertzea baimentzen du (ez da beharrezkoa NumberInbox Chat dei egiteko kontua bezala ezarri baduzu)",
   "screenSharingTitle": "pantaila partekatzen",
-  "screenSharingDetail": "Pantaila FluffyChaten partekatzen ari zara",
+  "screenSharingDetail": "Pantaila NumberInbox Chaten partekatzen ari zara",
   "numChats": "{number} berriketa",
   "@numChats": {
     "type": "number",

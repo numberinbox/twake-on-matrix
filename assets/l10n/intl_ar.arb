@@ -424,7 +424,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "fluffychat": "فلافي-شات",
+  "fluffychat": "NumberInbox Chat",
   "@fluffychat": {
     "type": "text",
     "placeholders": {}
@@ -659,7 +659,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "noGoogleServicesWarning": "يبدو أنك لا تستخدم خدمات غوغل على هاتفك. هذا قرار جيد للحفاظ على خصوصيتك! من أجل استلام الإشعارات في FluffyChat نقترح استخدام https://microg.org أو https://unifiedpush.org.",
+  "noGoogleServicesWarning": "يبدو أنك لا تستخدم خدمات غوغل على هاتفك. هذا قرار جيد للحفاظ على خصوصيتك! من أجل استلام الإشعارات في NumberInbox Chat نقترح استخدام https://microg.org أو https://unifiedpush.org.",
   "@noGoogleServicesWarning": {
     "type": "text",
     "placeholders": {}
@@ -991,7 +991,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "title": "فلافي-شات",
+  "title": "NumberInbox Chat",
   "@title": {
     "description": "Title for the application",
     "type": "text",

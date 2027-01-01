@@ -3,7 +3,6 @@ import 'package:twake_chat/generated/assets.gen.dart';
 import 'package:twake_chat/utils/responsive/responsive_utils.dart';
 import 'package:twake_chat/utils/url_launcher.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:pretty_qr_code/pretty_qr_code.dart';
 import 'package:twake_chat/generated/l10n/app_localizations.dart';
 
@@ -52,29 +51,12 @@ class _ChatQrCodeState extends State<ChatQrCode> {
         children: [
           Padding(
             padding: const EdgeInsets.only(bottom: 36),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                InkWell(
-                  onTap: () {
-                    UrlLauncher(
-                      context,
-                      url: AppConfig.twakeChatGooglePlay,
-                    ).launchUrl();
-                  },
-                  child: SvgPicture.asset(Assets.images.googlePlay.path),
-                ),
-                const SizedBox(width: 24),
-                InkWell(
-                  onTap: () {
-                    UrlLauncher(
-                      context,
-                      url: AppConfig.twakeChatAppleStore,
-                    ).launchUrl();
-                  },
-                  child: SvgPicture.asset(Assets.images.appStore.path),
-                ),
-              ],
+            child: TextButton(
+              onPressed: () => UrlLauncher(
+                context,
+                url: AppConfig.qrCodeDownloadUrl,
+              ).launchUrl(),
+              child: Text(L10n.of(context)!.download),
             ),
           ),
           SizedBox(

@@ -679,7 +679,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "fluffychat": "FluffyChat",
+  "fluffychat": "NumberInbox Chat",
   "@fluffychat": {
     "type": "text",
     "placeholders": {}
@@ -991,7 +991,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "noGoogleServicesWarning": "Görünüşe göre telefonunuzda Google hizmetleri yok. Bu, gizliliğiniz için iyi bir karar! FluffyChat'te anlık bildirimler almak için https://microg.org/ veya https://unifiedpush.org/ kullanmanızı tavsiye ediyoruz.",
+  "noGoogleServicesWarning": "Görünüşe göre telefonunuzda Google hizmetleri yok. Bu, gizliliğiniz için iyi bir karar! NumberInbox Chat'te anlık bildirimler almak için https://microg.org/ veya https://unifiedpush.org/ kullanmanızı tavsiye ediyoruz.",
   "@noGoogleServicesWarning": {
     "type": "text",
     "placeholders": {}
@@ -1492,7 +1492,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "title": "FluffyChat",
+  "title": "NumberInbox Chat",
   "@title": {
     "description": "Title for the application",
     "type": "text",
@@ -1892,10 +1892,10 @@
   "indexedDbErrorTitle": "Gizli mod sorunları",
   "dehydrateWarning": "Bu eylem geri alınamaz. Yedekleme dosyasını güvenli bir şekilde sakladığınızdan emin olun.",
   "hydrateTorLong": "TOR'da en son oturumunuzu dışa aktardınız mı? Hızlıca içe aktarın ve sohbete devam edin.",
-  "indexedDbErrorLong": "Mesaj saklama özelliği ne yazık ki öntanımlı olarak gizli modda etkin değildir.\nLütfen\n - about:config sayfasına gidin ve\n - dom.indexedDB.privateBrowsing.enabled seçeneğini true olarak ayarlayın\nAksi takdirde FluffyChat çalıştırılamaz.",
+  "indexedDbErrorLong": "Mesaj saklama özelliği ne yazık ki öntanımlı olarak gizli modda etkin değildir.\nLütfen\n - about:config sayfasına gidin ve\n - dom.indexedDB.privateBrowsing.enabled seçeneğini true olarak ayarlayın\nAksi takdirde NumberInbox Chat çalıştırılamaz.",
   "user": "Kullanıcı",
   "custom": "Özel",
-  "updateAvailable": "FluffyChat güncellemesi var",
+  "updateAvailable": "NumberInbox Chat güncellemesi var",
   "updateNow": "Güncellemeyi arka planda başlat",
   "commandHint_markasgroup": "Grup olarak işaretle",
   "commandHint_markasdm": "Doğrudan mesaj odası olarak işaretle",
@@ -1906,7 +1906,7 @@
   "enterRoom": "Odaya gir",
   "allSpaces": "Tüm alanlar",
   "foregroundServiceRunning": "Bu bildirim, ön plan hizmeti çalışırken görünür.",
-  "appearOnTopDetails": "Uygulamanın üstte görünmesine izin verir (Fluffychat'ı zaten bir arama hesabı olarak ayarladıysanız gerekli değildir)",
+  "appearOnTopDetails": "Uygulamanın üstte görünmesine izin verir (NumberInbox Chat'ı zaten bir arama hesabı olarak ayarladıysanız gerekli değildir)",
   "newGroup": "Yeni grup",
   "newSpace": "Yeni alan",
   "screenSharingDetail": "Ekranınızı FuffyChat'te paylaşıyorsunuz",

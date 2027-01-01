@@ -98,7 +98,7 @@ abstract class AppConfig {
 
   static String get webBaseUrl => _webBaseUrl;
   static const String sourceCodeUrl =
-      'https://github.com/linagora/twake-on-matrix';
+      'https://github.com/numberinbox/twake-on-matrix';
   static String supportUrl = 'https://numberinbox.com/privacy';
   static String cozyExternalBridgeVersion = '0.16.1';
   static bool renderHtml = true;

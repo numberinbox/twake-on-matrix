@@ -533,7 +533,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "fluffychat": "FluffyChat",
+  "fluffychat": "NumberInbox Chat",
   "@fluffychat": {
     "type": "text",
     "placeholders": {}
@@ -823,7 +823,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "noGoogleServicesWarning": "De ser ut som att du inte har google-tjänster på din telefon. Det är ett bra beslut för din integritet! För att få push notifikationer i FluffyChat rekommenderar vi att använda https://microg.org/ eller https://unifiedpush.org/ .",
+  "noGoogleServicesWarning": "De ser ut som att du inte har google-tjänster på din telefon. Det är ett bra beslut för din integritet! För att få push notifikationer i NumberInbox Chat rekommenderar vi att använda https://microg.org/ eller https://unifiedpush.org/ .",
   "@noGoogleServicesWarning": {
     "type": "text",
     "placeholders": {}
@@ -1262,7 +1262,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "title": "FluffyChat",
+  "title": "NumberInbox Chat",
   "@title": {
     "description": "Title for the application",
     "type": "text",
@@ -1880,12 +1880,12 @@
   "endToEndEncryption": "Totalsträckskryptering",
   "disableEncryptionWarning": "Av säkerhetsskäl kan du inte stänga av kryptering i en chatt där det tidigare aktiverats.",
   "sorryThatsNotPossible": "Det där är inte möjligt",
-  "updateAvailable": "FluffyChat-uppdatering tillgänglig",
+  "updateAvailable": "NumberInbox Chat-uppdatering tillgänglig",
   "updateNow": "Påbörja uppdatering i bakgrunden",
   "commandHint_markasdm": "Märk som rum för direktmeddelanden",
   "noEmailWarning": "Utan en giltig e-postadress kommer du inte kunna återställa ditt lösenord. Om du inte vill ange en e-postadress, tryck på knappen igen för att fortsätta.",
   "user": "Användare",
-  "indexedDbErrorLong": "Meddelandelagring är tyvärr inte aktiverat i privat läge som standard.\nGå till\n - about:config\n - sätt dom.indexedDB.privateBrowsing.enabled till true\nAnnars går det inte att använda FluffyChat.",
+  "indexedDbErrorLong": "Meddelandelagring är tyvärr inte aktiverat i privat läge som standard.\nGå till\n - about:config\n - sätt dom.indexedDB.privateBrowsing.enabled till true\nAnnars går det inte att använda NumberInbox Chat.",
   "storeInSecureStorageDescription": "Lagra återställningsnyckeln på säker plats på denna enhet.",
   "storeInAppleKeyChain": "Lagra i Apples nyckelkedja (KeyChain)",
   "foregroundServiceRunning": "Denna notifikation visas när förgrundstjänsten körs.",
@@ -1906,7 +1906,7 @@
       "senderName": {}
     }
   },
-  "screenSharingDetail": "Du delar din skärm i FluffyChat",
+  "screenSharingDetail": "Du delar din skärm i NumberInbox Chat",
   "youRejectedTheInvitation": "Du avvisade inbjudan",
   "youBannedUser": "Du förbjöd {user}",
   "@youBannedUser": {
@@ -1935,7 +1935,7 @@
   "stories": "Berättelser",
   "saveKeyManuallyDescription": "Spara nyckeln manuellt genom att aktivera dela-funktionen eller urklippshanteraren på enheten.",
   "storeInAndroidKeystore": "Lagra i Androids nyckellagring (KeyStore)",
-  "appearOnTopDetails": "Tillåt att appen visas ovanpå (behövs inte om du redan har FluffyChat konfigurerat som ett samtalskonto)",
+  "appearOnTopDetails": "Tillåt att appen visas ovanpå (behövs inte om du redan har NumberInbox Chat konfigurerat som ett samtalskonto)",
   "whyIsThisMessageEncrypted": "Varför kan inte detta meddelande läsas?",
   "newGroup": "Ny grupp",
   "enterRoom": "Gå till rummet",

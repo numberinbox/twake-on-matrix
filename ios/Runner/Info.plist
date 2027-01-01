@@ -15,7 +15,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Twake Chat</string>
+	<string>NumberInbox Chat</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -23,7 +23,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>Twake Chat</string>
+	<string>NumberInbox Chat</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -65,23 +65,23 @@
 	<key>NSBluetoothPeripheralUsageDescription</key>
 	<string>Play audio and voice messages on bluetooth devices</string>
 	<key>NSCameraUsageDescription</key>
-	<string>Take pictures to share with your contacts, and show yourself in calls on Twake Chat.</string>
+	<string>Take pictures to share with your contacts, and show yourself in calls on NumberInbox Chat.</string>
 	<key>NSCarrierUsageDescription</key>
-	<string>Used by Twake Chat to determine the default country code for phone number normalization.</string>
+	<string>Used by NumberInbox Chat to determine the default country code for phone number normalization.</string>
 	<key>NSContactsUsageDescription</key>
-	<string>Twake Chat checks which of your contacts already use it, so you can start a chat with them.</string>
+	<string>NumberInbox Chat checks which of your contacts already use it, so you can start a chat with them.</string>
 	<key>NSFaceIDUsageDescription</key>
-	<string>Twake Chat uses an app lock for an additional security level</string>
+	<string>NumberInbox Chat uses an app lock for an additional security level</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Twake Chat does not access your location. This entry is required by the photo and video picker library bundled with the app.</string>
+	<string>NumberInbox Chat does not access your location. This entry is required by the photo and video picker library bundled with the app.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>Save photos/videos to device on Twake Chat.</string>
+	<string>Save photos/videos to device on NumberInbox Chat.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Open photos from your gallery and share them with your contacts on Twake Chat.</string>
+	<string>Open photos from your gallery and share them with your contacts on NumberInbox Chat.</string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>NSMicrophoneUsageDescription</key>
-    <string>Record voice messages, and talk in calls on Twake Chat.</string>
+    <string>Record voice messages, and talk in calls on NumberInbox Chat.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

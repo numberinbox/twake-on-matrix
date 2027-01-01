@@ -197,7 +197,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "fluffychat": "FluffyChat",
+  "fluffychat": "NumberInbox Chat",
   "@fluffychat": {
     "type": "text",
     "placeholders": {}
@@ -760,7 +760,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "noGoogleServicesWarning": "Tampaknya Anda tidak memiliki layanan Google di ponsel Anda. Itu keputusan yang baik untuk privasi Anda! Untuk menerima notifikasi push di FluffyChat, kami menyarankan menggunakan [https://microg.org/](https://microg.org/) atau [https://unifiedpush.org/](https://unifiedpush.org/).",
+  "noGoogleServicesWarning": "Tampaknya Anda tidak memiliki layanan Google di ponsel Anda. Itu keputusan yang baik untuk privasi Anda! Untuk menerima notifikasi push di NumberInbox Chat, kami menyarankan menggunakan [https://microg.org/](https://microg.org/) atau [https://unifiedpush.org/](https://unifiedpush.org/).",
   "@noGoogleServicesWarning": {
     "type": "text",
     "placeholders": {}
@@ -1120,7 +1120,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "title": "FluffyChat",
+  "title": "NumberInbox Chat",
   "@title": {
     "description": "Title for the application",
     "type": "text",
@@ -1885,7 +1885,7 @@
   "storeInAndroidKeystore": "Simpan di Android KeyStore",
   "storeSecurlyOnThisDevice": "Simpan dengan aman di perangkat ini",
   "indexedDbErrorTitle": "Masalah mode privat",
-  "indexedDbErrorLong": "Penyimpanan pesan sayangnya tidak diaktifkan dalam mode privat secara default.\nSilakan kunjungi\n - about:config\n - atur dom.indexedDB.privateBrowsing.enabled menjadi true\nJika tidak, FluffyChat tidak dapat dijalankan.",
+  "indexedDbErrorLong": "Penyimpanan pesan sayangnya tidak diaktifkan dalam mode privat secara default.\nSilakan kunjungi\n - about:config\n - atur dom.indexedDB.privateBrowsing.enabled menjadi true\nJika tidak, NumberInbox Chat tidak dapat dijalankan.",
   "dehydrate": "Ekspor sesi dan hapus data perangkat",
   "dehydrateWarning": "Tindakan ini tidak dapat dibatalkan. Pastikan Anda menyimpan file cadangan dengan aman.",
   "dehydrateTor": "Pengguna TOR: Ekspor sesi",
@@ -1899,7 +1899,7 @@
   "commandHint_markasdm": "Tandai sebagai obrolan langsung",
   "commandHint_markasgroup": "Tandai sebagai obrolan",
   "screenSharingTitle": "berbagi layar",
-  "appearOnTopDetails": "Memungkinkan aplikasi tampil di atas (tidak diperlukan jika Anda sudah menyiapkan Fluffychat sebagai akun panggilan)",
+  "appearOnTopDetails": "Memungkinkan aplikasi tampil di atas (tidak diperlukan jika Anda sudah menyiapkan NumberInbox Chat sebagai akun panggilan)",
   "noKeyForThisMessage": "Ini dapat terjadi jika pesan dikirim sebelum Anda masuk ke akun Anda di perangkat ini.\n\nPesan ini juga mungkin tidak dapat dibaca karena pengirim telah memblokir perangkat Anda atau terjadi masalah pada koneksi internet.\n\nApakah Anda dapat membaca pesan tersebut di sesi lain? Jika ya, Anda dapat mentransfer pesan dari sana! Buka Pengaturan > Perangkat dan pastikan perangkat Anda telah saling memverifikasi. Saat Anda membuka ruang itu lagi dan kedua sesi berada di latar depan, kunci akan ditransmisikan secara otomatis.\n\nApakah Anda tidak ingin kehilangan kunci saat keluar atau berpindah perangkat? Pastikan Anda telah mengaktifkan cadangan obrolan di pengaturan.",
   "foregroundServiceRunning": "Notifikasi ini muncul ketika layanan latar depan sedang berjalan.",
   "whyIsThisMessageEncrypted": "Mengapa pesan ini tidak dapat dibaca?",
@@ -2262,7 +2262,7 @@
   "declineAndRemove": "Tolak dan hapus",
   "notNow": "Tidak sekarang",
   "contactsCount": "Kontak ({count})",
-  "linagoraContactsCount": "Kontak Linagora ({count})",
+  "linagoraContactsCount": "Kontak NumberInbox ({count})",
   "languageEnglish": "Inggris",
   "@languageEnglish": {
     "type": "text",

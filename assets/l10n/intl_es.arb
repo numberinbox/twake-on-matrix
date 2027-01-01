@@ -493,7 +493,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "fluffychat": "FluffyChat",
+  "fluffychat": "NumberInbox Chat",
   "@fluffychat": {
     "type": "text",
     "placeholders": {}
@@ -748,7 +748,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "noGoogleServicesWarning": "Parece que no tiene servicios de Google en su teléfono. ¡Esa es una buena decisión para su privacidad! Para recibir notificaciones instantáneas en FluffyChat, recomendamos usar https://microg.org/ o https://unifiedpush.org/.",
+  "noGoogleServicesWarning": "Parece que no tiene servicios de Google en su teléfono. ¡Esa es una buena decisión para su privacidad! Para recibir notificaciones instantáneas en NumberInbox Chat, recomendamos usar https://microg.org/ o https://unifiedpush.org/.",
   "@noGoogleServicesWarning": {
     "type": "text",
     "placeholders": {}
@@ -1105,7 +1105,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "title": "FluffyChat",
+  "title": "NumberInbox Chat",
   "@title": {
     "description": "Title for the application",
     "type": "text",
@@ -1974,7 +1974,7 @@
   "addAnotherAccount": "Añadir otra cuenta",
   "deleteLater": "Eliminar después",
   "contacts": "Contactos",
-  "linagoraContactsCount": "Contactos de Linagora ({count})",
+  "linagoraContactsCount": "Contactos de NumberInbox ({count})",
   "contact": "Contacto",
   "chatFolders": "Carpetas de conversaciones",
   "photo": "Foto",

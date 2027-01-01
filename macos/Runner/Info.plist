@@ -9,7 +9,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>$(PRODUCT_NAME)</string>
+	<string>NumberInbox Chat</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIconFile</key>
@@ -19,7 +19,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>$(PRODUCT_NAME)</string>
+	<string>NumberInbox Chat</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -33,13 +33,13 @@
 	<key>NSMainNibFile</key>
 	<string>MainMenu</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Twake Chat needs the microphone for calls and voice messages.</string>
+	<string>NumberInbox Chat needs the microphone for calls and voice messages.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>Twake Chat needs the camera for video calls and photos.</string>
+	<string>NumberInbox Chat needs the camera for video calls and photos.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Open photos from your gallery and share them with your contacts on Twake Chat.</string>
+	<string>Open photos from your gallery and share them with your contacts on NumberInbox Chat.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>Save photos/videos to device on Twake Chat.</string>
+	<string>Save photos/videos to device on NumberInbox Chat.</string>
 	<key>NSAppleMusicUsageDescription</key>
 	<string>Play audio and voice messages in the app.</string>
 	<key>NSPrincipalClass</key>

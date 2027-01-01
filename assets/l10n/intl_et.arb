@@ -677,7 +677,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "fluffychat": "FluffyChat",
+  "fluffychat": "NumberInbox Chat",
   "@fluffychat": {
     "type": "text",
     "placeholders": {}
@@ -989,7 +989,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "noGoogleServicesWarning": "Tundub, et sinu nutiseadmes pole Google teenuseid. Sinu privaatsuse mõttes on see kindlasti hea otsus! Kui sa soovid FluffyChat'is näha tõuketeavitusi, siis soovitame, et selle jaoks kasutad https://microg.org või https://unifiedpush.org liidestust.",
+  "noGoogleServicesWarning": "Tundub, et sinu nutiseadmes pole Google teenuseid. Sinu privaatsuse mõttes on see kindlasti hea otsus! Kui sa soovid NumberInbox Chat'is näha tõuketeavitusi, siis soovitame, et selle jaoks kasutad https://microg.org või https://unifiedpush.org liidestust.",
   "@noGoogleServicesWarning": {
     "type": "text",
     "placeholders": {}
@@ -1490,7 +1490,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "title": "FluffyChat",
+  "title": "NumberInbox Chat",
   "@title": {
     "description": "Title for the application",
     "type": "text",
@@ -1892,11 +1892,11 @@
   "indexedDbErrorTitle": "Brauseri privaatse akna kasutamisega seotud asjaolud",
   "dehydrateWarning": "Seda tegevust ei saa tagasi pöörata. Palun kontrolli, et sa oled varukoopia turvaliselt salvestanud.",
   "dehydrateTorLong": "Kui oled TOR'i võrgu kasutaja, siis enne akna sulgemist palun ekspordi viimase sessiooni andmed.",
-  "indexedDbErrorLong": "Privaatse akna puhul andmete salvestamine vaikimisi pole kasutusel.\nPalun toimi alljärgnevalt:\n- ava about:config\n- määra dom.indexedDB.privateBrowsing.enabled väärtuseks true\nVastasel juhul sa ei saa FluffyChat'i kasutada.",
+  "indexedDbErrorLong": "Privaatse akna puhul andmete salvestamine vaikimisi pole kasutusel.\nPalun toimi alljärgnevalt:\n- ava about:config\n- määra dom.indexedDB.privateBrowsing.enabled väärtuseks true\nVastasel juhul sa ei saa NumberInbox Chat'i kasutada.",
   "user": "Kasutaja",
   "custom": "Kohandatud",
   "updateNow": "Alusta uuendamist taustal",
-  "updateAvailable": "On olemas FluffyChat'i uuendus",
+  "updateAvailable": "On olemas NumberInbox Chat'i uuendus",
   "commandHint_markasgroup": "Märgi vestlusrühmaks",
   "commandHint_markasdm": "Märgi otsevestusluseks",
   "whyIsThisMessageEncrypted": "Miks see sõnum pole loetav?",
@@ -1905,7 +1905,7 @@
   "newSpace": "Uus kogukond",
   "enterSpace": "Sisene kogukonda",
   "enterRoom": "Ava jututuba",
-  "appearOnTopDetails": "Sellega lubad rakendust avada kõige pealmisena (pole vajalik, kui Fluffychat on juba seadistatud toimima helistamiskontoga)",
+  "appearOnTopDetails": "Sellega lubad rakendust avada kõige pealmisena (pole vajalik, kui NumberInbox Chat on juba seadistatud toimima helistamiskontoga)",
   "screenSharingTitle": "ekraani jagamine",
   "foregroundServiceRunning": "See teavitus toimib siis, kui esiplaaniteenus töötab.",
   "allSpaces": "Kõik kogukonnad",

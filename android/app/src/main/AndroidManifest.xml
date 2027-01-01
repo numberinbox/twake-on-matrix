@@ -34,7 +34,7 @@
     <uses-sdk
             tools:overrideLibrary="com.it_nomads.fluttersecurestorage, com.pichillilorenzo.flutter_inappwebview, com.example.video_compress, com.otaliastudios.transcoder, com.otaliastudios.opengl, com.kineapps.flutter_file_dialog, com.llfbandit.record"/>
     <application
-        android:label="Twake Chat"
+        android:label="NumberInbox Chat"
         android:icon="@mipmap/ic_launcher"
         android:requestLegacyExternalStorage="true"
         android:allowBackup="false"

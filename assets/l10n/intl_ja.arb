@@ -573,7 +573,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "fluffychat": "FluffyChat",
+  "fluffychat": "NumberInbox Chat",
   "@fluffychat": {
     "type": "text",
     "placeholders": {}
@@ -1327,7 +1327,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "title": "FluffyChat",
+  "title": "NumberInbox Chat",
   "@title": {
     "description": "Title for the application",
     "type": "text",
@@ -1614,7 +1614,7 @@
     "type": "text"
   },
   "updateNow": "バックグラウンドでアップデートを開始",
-  "updateAvailable": "FluffyChatのアップデートが利用可能",
+  "updateAvailable": "NumberInbox Chatのアップデートが利用可能",
   "commandHint_create": "空のグループチャットを作成\n暗号化を無効にするには、--no-encryption を使用",
   "@commandHint_create": {
     "type": "text",
@@ -1786,7 +1786,7 @@
   "custom": "カスタム",
   "storeSecurlyOnThisDevice": "このデバイスに安全に保管する",
   "whyIsThisMessageEncrypted": "このメッセージが読めない理由",
-  "appearOnTopDetails": "アプリをトップに表示できるようにする（すでに通話アカウントとしてFluffychatを設定している場合は必要ありません）",
+  "appearOnTopDetails": "アプリをトップに表示できるようにする（すでに通話アカウントとしてNumberInbox Chatを設定している場合は必要ありません）",
   "loginWithOneClick": "ワンクリックでサインイン",
   "dehydrateTorLong": "TOR ユーザーの場合、ウィンドウを閉じる前にセッションをエクスポートすることをお勧めします。",
   "hydrateTorLong": "前回、TOR でセッションをエクスポートしましたか？すぐにインポートしてチャットを続けましょう。",

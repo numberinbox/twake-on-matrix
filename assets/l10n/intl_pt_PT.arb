@@ -639,7 +639,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "fluffychat": "FluffyChat",
+  "fluffychat": "NumberInbox Chat",
   "@fluffychat": {
     "type": "text",
     "placeholders": {}
@@ -935,7 +935,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "noGoogleServicesWarning": "Parece que não tens nenhuns serviços da Google no seu telemóvel. É uma boa decisão para a sua privacidade! Para receber notificações instantâneas no FluffyChat, recomendamos que uses https://microg.org/ ou https://unifiedpush.org/.",
+  "noGoogleServicesWarning": "Parece que não tens nenhuns serviços da Google no seu telemóvel. É uma boa decisão para a sua privacidade! Para receber notificações instantâneas no NumberInbox Chat, recomendamos que uses https://microg.org/ ou https://unifiedpush.org/.",
   "@noGoogleServicesWarning": {
     "type": "text",
     "placeholders": {}
@@ -1365,7 +1365,7 @@
       "username": {}
     }
   },
-  "updateAvailable": "Atualização do FluffyChat disponível",
+  "updateAvailable": "Atualização do NumberInbox Chat disponível",
   "updateNow": "Iniciar atualização me segundo plano",
   "commandHint_clearcache": "Limpar cache",
   "@commandHint_clearcache": {
@@ -1435,7 +1435,7 @@
   },
   "messageType": "Tipo da mensagem",
   "noEmailWarning": "Por favor, insira um e-mail válido. De outro modo, não conseguirá recuperar a sua palavra-passe. Caso prefira assim, toque novamente no botão para continuar.",
-  "indexedDbErrorLong": "Infelizmente, o armazenamento de mensagens não é ativado por padrão no modo privado.\nPor favor, visite\n- about:config\n- atribua \"true\" a \"dom.indexedDB.privateBrowsing.enabled\"\nDe outro modo, não será possível executar o FluffyChat.",
+  "indexedDbErrorLong": "Infelizmente, o armazenamento de mensagens não é ativado por padrão no modo privado.\nPor favor, visite\n- about:config\n- atribua \"true\" a \"dom.indexedDB.privateBrowsing.enabled\"\nDe outro modo, não será possível executar o NumberInbox Chat.",
   "verifySuccess": "Verificação efetivada!",
   "@verifySuccess": {
     "type": "text",
@@ -1676,7 +1676,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "appearOnTopDetails": "Permitir que o app apareça no topo (desnecessário caso FluffyChat já esteja configurado como conta para chamadas)",
+  "appearOnTopDetails": "Permitir que o app apareça no topo (desnecessário caso NumberInbox Chat já esteja configurado como conta para chamadas)",
   "enterRoom": "Entrar na conversa",
   "download": "Descarregar",
   "@download": {
@@ -1950,7 +1950,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "screenSharingDetail": "Está a partilhar o seu ecrã no FluffyChat",
+  "screenSharingDetail": "Está a partilhar o seu ecrã no NumberInbox Chat",
   "profile": "Perfil",
   "@profile": {
     "type": "text",

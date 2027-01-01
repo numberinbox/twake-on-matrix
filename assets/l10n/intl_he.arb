@@ -524,7 +524,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "fluffychat": "FluffyChat",
+  "fluffychat": "NumberInbox Chat",
   "@fluffychat": {
     "type": "text",
     "placeholders": {}
@@ -1069,7 +1069,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "noGoogleServicesWarning": "נראה שאין לך שירותי גוגל בטלפון שלך. זו החלטה טובה לפרטיות שלך! כדי לקבל התרעות ב- FluffyChat אנו ממליצים להשתמש https://microg.org/ או https://unifiedpush.org/.",
+  "noGoogleServicesWarning": "נראה שאין לך שירותי גוגל בטלפון שלך. זו החלטה טובה לפרטיות שלך! כדי לקבל התרעות ב- NumberInbox Chat אנו ממליצים להשתמש https://microg.org/ או https://unifiedpush.org/.",
   "@noGoogleServicesWarning": {
     "type": "text",
     "placeholders": {}
@@ -1152,7 +1152,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "updateAvailable": "עדכון FluffyChat זמין",
+  "updateAvailable": "עדכון NumberInbox Chat זמין",
   "updateNow": "התחל עדכון ברקע",
   "bubbleSize": "גודל בועות",
   "@bubbleSize": {

@@ -1,4 +1,4 @@
-import 'package:twake_chat/config/app_config.dart';
+import 'package:twake_chat/config/numberinbox_chat_brand.dart';
 import 'package:twake_chat/config/go_routes/app_routes.dart';
 import 'package:twake_chat/config/go_routes/router_navigation_notification.dart';
 import 'package:twake_chat/config/localizations/localization_service.dart';
@@ -98,7 +98,7 @@ class TwakeAppState extends State<TwakeApp> {
           final themes = TwakeThemes.buildThemes(context);
           return MaterialApp.router(
             restorationScopeId: 'Twake',
-            title: AppConfig.applicationName,
+            title: NumberInboxChatBrand.displayName,
             debugShowCheckedModeBanner: false,
             themeMode: themeMode,
             theme: themes.light,

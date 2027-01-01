@@ -754,7 +754,7 @@
   "@commandInvalid": {
     "type": "text"
   },
-  "updateAvailable": "Un actualisament de FluffyChat es disponibil",
+  "updateAvailable": "Un actualisament de NumberInbox Chat es disponibil",
   "editWidgets": "Modificar li widgets",
   "widgetEtherpad": "Textual nota",
   "banFromChat": "Bannir del conversation",
@@ -893,7 +893,7 @@
     "placeholders": {}
   },
   "homeserver": "Hem-servitor",
-  "fluffychat": "FluffyChat",
+  "fluffychat": "NumberInbox Chat",
   "@fluffychat": {
     "type": "text",
     "placeholders": {}
@@ -935,7 +935,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "title": "FluffyChat",
+  "title": "NumberInbox Chat",
   "@title": {
     "description": "Title for the application",
     "type": "text",

@@ -1,4 +1,4 @@
-display_name: Twake
+display_name: NumberInbox Chat
 
 icon: assets/logo.png
 
@@ -8,7 +8,7 @@ keywords:
   - Network
   - Social
 
-generic_name: Twake
+generic_name: Chat
 
 categories:
   - Network

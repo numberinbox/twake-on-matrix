@@ -676,7 +676,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "fluffychat": "FluffyChat",
+  "fluffychat": "NumberInbox Chat",
   "@fluffychat": {
     "type": "text",
     "placeholders": {}
@@ -988,7 +988,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "noGoogleServicesWarning": "Aparentemente você não tem serviços Google no seu celular. Boa decisão para a sua privacidade! Para receber notificações no FluffyChat, recomendamos usar https://microg.org/ ou https://unifiedpush.org.",
+  "noGoogleServicesWarning": "Aparentemente você não tem serviços Google no seu celular. Boa decisão para a sua privacidade! Para receber notificações no NumberInbox Chat, recomendamos usar https://microg.org/ ou https://unifiedpush.org.",
   "@noGoogleServicesWarning": {
     "type": "text",
     "placeholders": {}
@@ -1489,7 +1489,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "title": "FluffyChat",
+  "title": "NumberInbox Chat",
   "@title": {
     "description": "Title for the application",
     "type": "text",
@@ -1882,7 +1882,7 @@
       "senderName": {}
     }
   },
-  "indexedDbErrorLong": "Infelizmente, o armazenamento de mensagens não é habilitado por padrão no modo privado.\nPor favor, visite\n- about:config\n- atribua \"true\" a \"dom.indexedDB.privateBrowsing.enabled\"\nDe outro modo, não será possível executar o FluffyChat.",
+  "indexedDbErrorLong": "Infelizmente, o armazenamento de mensagens não é habilitado por padrão no modo privado.\nPor favor, visite\n- about:config\n- atribua \"true\" a \"dom.indexedDB.privateBrowsing.enabled\"\nDe outro modo, não será possível executar o NumberInbox Chat.",
   "users": "Usuários",
   "stories": "Stories",
   "dehydrateTor": "Usuários TOR: Exportar sessão",
@@ -1917,7 +1917,7 @@
   "user": "Usuário",
   "custom": "Personalizado",
   "foregroundServiceRunning": "Esta notificação aparece quando um serviço está executando.",
-  "appearOnTopDetails": "Permitir que o app apareça no topo (desnecessário caso FluffyChat já esteja configurado como conta para chamadas)",
+  "appearOnTopDetails": "Permitir que o app apareça no topo (desnecessário caso NumberInbox Chat já esteja configurado como conta para chamadas)",
   "newGroup": "Novo grupo",
   "newSpace": "Novo espaço",
   "enterSpace": "Entrar no espaço",
@@ -1925,14 +1925,14 @@
   "allSpaces": "Todos espaços",
   "hideUnimportantStateEvents": "Ocultar eventos desimportantes",
   "doNotShowAgain": "Não mostrar novamente",
-  "updateAvailable": "Atualização do FluffyChat disponível",
+  "updateAvailable": "Atualização do NumberInbox Chat disponível",
   "updateNow": "Iniciar atualização nos bastidores",
   "dehydrate": "Exportar sessão e limpar dispositivo",
   "dehydrateWarning": "Esta ação não pode ser desfeita. Certifique-se de que o arquivo backup está guardado e seguro.",
   "dehydrateTorLong": "Para usuários TOR, é recomendado exportar a sessão antes de fechar a janela.",
   "whyIsThisMessageEncrypted": "Por que esta mensagem está ilegível?",
   "screenSharingTitle": "Compartilhar tela",
-  "screenSharingDetail": "Você está compartilhando sua tela no FluffyChat",
+  "screenSharingDetail": "Você está compartilhando sua tela no NumberInbox Chat",
   "numChats": "{number} conversas",
   "@numChats": {
     "type": "number",

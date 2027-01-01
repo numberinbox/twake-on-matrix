@@ -677,7 +677,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "fluffychat": "FluffyChat",
+  "fluffychat": "NumberInbox Chat",
   "@fluffychat": {
     "type": "text",
     "placeholders": {}
@@ -989,7 +989,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "noGoogleServicesWarning": "Semella que non tes os servizos de google no teu dispositivo. Ben feito! a túa privacidade agradécecho! Para recibir notificacións push en FluffyChat recomendamos usar https://microg.org/ ou https://unifiedpush.org/.",
+  "noGoogleServicesWarning": "Semella que non tes os servizos de google no teu dispositivo. Ben feito! a túa privacidade agradécecho! Para recibir notificacións push en NumberInbox Chat recomendamos usar https://microg.org/ ou https://unifiedpush.org/.",
   "@noGoogleServicesWarning": {
     "type": "text",
     "placeholders": {}
@@ -1490,7 +1490,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "title": "FluffyChat",
+  "title": "NumberInbox Chat",
   "@title": {
     "description": "Title for the application",
     "type": "text",
@@ -1892,10 +1892,10 @@
   "dehydrate": "Exportar sesión e eliminar dispositivo",
   "dehydrateTor": "Usuarias TOR: Exportar sesión",
   "indexedDbErrorTitle": "Problemas no modo privado",
-  "indexedDbErrorLong": "A almacenaxe de mensaxes non está activada por defecto no modo privado.\nMira en\n- about:config\n- establece dom.indexedDB.privateBrowsing.enabled como true\nSe non, non é posible executar FluffyChat.",
+  "indexedDbErrorLong": "A almacenaxe de mensaxes non está activada por defecto no modo privado.\nMira en\n- about:config\n- establece dom.indexedDB.privateBrowsing.enabled como true\nSe non, non é posible executar NumberInbox Chat.",
   "user": "Usuaria",
   "custom": "Personal",
-  "updateAvailable": "Actualización dispoñible para FluffyChat",
+  "updateAvailable": "Actualización dispoñible para NumberInbox Chat",
   "updateNow": "Iniciar actualización en segundo plano",
   "commandHint_markasdm": "Marcar como sala de mensaxe directa",
   "commandHint_markasgroup": "Marcar como grupo",
@@ -1905,11 +1905,11 @@
   "newSpace": "Novo espazo",
   "foregroundServiceRunning": "Esta notificación aparece cando se está a executar o servizo en segundo plano.",
   "screenSharingTitle": "compartición da pantalla",
-  "appearOnTopDetails": "Permítelle á app aparecer por enrriba (non é preciso se xa configuraches FluffyChat como unha conta para chamadas)",
+  "appearOnTopDetails": "Permítelle á app aparecer por enrriba (non é preciso se xa configuraches NumberInbox Chat como unha conta para chamadas)",
   "enterSpace": "Entrar no espazo",
   "enterRoom": "Entrar na sala",
   "allSpaces": "Tódolos espazos",
-  "screenSharingDetail": "Estás compartindo a túa pantalla en FluffyChat",
+  "screenSharingDetail": "Estás compartindo a túa pantalla en NumberInbox Chat",
   "numChats": "{number} chats",
   "@numChats": {
     "type": "number",

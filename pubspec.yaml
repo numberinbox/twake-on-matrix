@@ -265,7 +265,7 @@ flutter_gen:
     lottie: true
 
 msix_config:
-  display_name: Twake Chat
+  display_name: NumberInbox Chat
   publisher_display_name: Twake Chat
   publisher: CN=Twake, O=Linagora, C=FR
   identity_name: app.twake.windows.chat

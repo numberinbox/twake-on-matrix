@@ -667,7 +667,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "fluffychat": "FluffyChat",
+  "fluffychat": "NumberInbox Chat",
   "@fluffychat": {
     "type": "text",
     "placeholders": {}
@@ -979,7 +979,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "noGoogleServicesWarning": "Čini se da na mobitelu nemaš google usluge. To je dobra odluka za tvoju privatnost! Za automatsko primanje obavijesti u FluffyChatu preporučujemo koristiti https://microg.org/ or https://unifiedpush.org/.",
+  "noGoogleServicesWarning": "Čini se da na mobitelu nemaš google usluge. To je dobra odluka za tvoju privatnost! Za automatsko primanje obavijesti u NumberInbox Chatu preporučujemo koristiti https://microg.org/ or https://unifiedpush.org/.",
   "@noGoogleServicesWarning": {
     "type": "text",
     "placeholders": {}
@@ -1467,7 +1467,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "title": "FluffyChat",
+  "title": "NumberInbox Chat",
   "@title": {
     "description": "Title for the application",
     "type": "text",
@@ -1818,7 +1818,7 @@
   "hydrateTor": "Korisnici TOR-a: Uzvezite izvoz sesije",
   "dehydrateTor": "Korisnici TOR-a: izvezite sesiju",
   "emojis": "Emojiji",
-  "indexedDbErrorLong": "Spremište poruka nažalost nije standarno uključena u privatnom modusu.\nOtvori stranicu\n - about:config\n - postavi dom.indexedDB.privateBrowsing.enabled na true\nFluffyChat se inače neće moći pokrenuti.",
+  "indexedDbErrorLong": "Spremište poruka nažalost nije standarno uključena u privatnom modusu.\nOtvori stranicu\n - about:config\n - postavi dom.indexedDB.privateBrowsing.enabled na true\nNumberInbox Chat se inače neće moći pokrenuti.",
   "storeSecurlyOnThisDevice": "Spremi sigurno na ovom uređaju",
   "showDirectChatsInSpaces": "Pokaži povezane izravne chatove u prostorima",
   "@showDirectChatsInSpaces": {
@@ -1895,6 +1895,6 @@
   "storeInAppleKeyChain": "Spremi u Apple KeyChain",
   "user": "Korisnik",
   "custom": "Prilagođeno",
-  "updateAvailable": "Dostupna je nova FluffyChat verzija",
+  "updateAvailable": "Dostupna je nova NumberInbox Chat verzija",
   "updateNow": "Pokreni ažuriranje u pozadini"
 }

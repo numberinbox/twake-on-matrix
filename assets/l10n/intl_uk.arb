@@ -419,7 +419,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "fluffychat": "FluffyChat'",
+  "fluffychat": "NumberInbox Chat",
   "@fluffychat": {
     "type": "text",
     "placeholders": {}
@@ -639,7 +639,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "noGoogleServicesWarning": "Схоже, на вашому телефоні немає служб Google. Це гарне рішення для вашої приватності! Щоб отримувати push-сповіщення у FluffyChat, ми радимо використовувати https://microg.org/ або https://unifiedpush.org/.",
+  "noGoogleServicesWarning": "Схоже, на вашому телефоні немає служб Google. Це гарне рішення для вашої приватності! Щоб отримувати push-сповіщення у NumberInbox Chat, ми радимо використовувати https://microg.org/ або https://unifiedpush.org/.",
   "@noGoogleServicesWarning": {
     "type": "text",
     "placeholders": {}
@@ -934,7 +934,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "title": "FluffyChat'",
+  "title": "NumberInbox Chat",
   "@title": {
     "description": "Title for the application",
     "type": "text",
@@ -1887,7 +1887,7 @@
   "storeInSecureStorageDescription": "Збережіть ключ відновлення в безпечному сховищі цього пристрою.",
   "hydrateTorLong": "Минулого разу ви експортували свій сеанс із TOR? Швидко імпортуйте його та продовжуйте спілкування.",
   "indexedDbErrorTitle": "Проблеми приватного режиму",
-  "indexedDbErrorLong": "На жаль, сховище повідомлень не ввімкнуто у приватному режимі типово.\nВідкрийте\n - about:config\n - установіть для dom.indexedDB.privateBrowsing.enabled значення true\nІнакше запустити FluffyChat буде неможливо.",
+  "indexedDbErrorLong": "На жаль, сховище повідомлень не ввімкнуто у приватному режимі типово.\nВідкрийте\n - about:config\n - установіть для dom.indexedDB.privateBrowsing.enabled значення true\nІнакше запустити NumberInbox Chat буде неможливо.",
   "dehydrate": "Експортувати сеанс та очистити пристрій",
   "dehydrateWarning": "Цю дію не можна скасувати. Переконайтеся, що ви безпечно зберігаєте файл резервної копії.",
   "dehydrateTor": "Користувачі TOR: експорт сеансу",
@@ -1903,7 +1903,7 @@
   "noKeyForThisMessage": "Це може статися, якщо повідомлення було надіслано до того, як ви ввійшли у свій обліковий запис на цьому пристрої.\n\nТакож можливо, що відправник заблокував ваш пристрій або щось пішло не так з під'єднанням до інтернету.\n\nЧи можете ви прочитати повідомлення на іншому сеансі? Тоді ви зможете перенести повідомлення з нього! Перейдіть до Налаштування > Пристрої та переконайтеся, що ваші пристрої перевірили один одного. Коли ви відкриєте кімнату наступного разу й обидва сеанси будуть на активні, ключі будуть передані автоматично.\n\nВи ж не хочете втрачати ключі після виходу або зміни пристроїв? Переконайтеся, що ви ввімкнули резервне копіювання бесід у налаштуваннях.",
   "foregroundServiceRunning": "Це сповіщення з'являється під час роботи основної служби.",
   "screenSharingTitle": "спільний доступ до екрана",
-  "appearOnTopDetails": "Дозволяє застосунку показуватися зверху (не потрібно, якщо Fluffychat вже налаштований обліковим записом для викликів)",
+  "appearOnTopDetails": "Дозволяє застосунку показуватися зверху (не потрібно, якщо NumberInbox Chat вже налаштований обліковим записом для викликів)",
   "newGroup": "Нова група",
   "newSpace": "Новий простір",
   "enterSpace": "Увійти в простір",
@@ -2183,7 +2183,7 @@
   "declineAndRemove": "Відхилити та вилучити",
   "notNow": "Не зараз",
   "contactsCount": "Контакти ({count})",
-  "linagoraContactsCount": "Контакти Linagora ({count})",
+  "linagoraContactsCount": "Контакти NumberInbox ({count})",
   "languageEnglish": "Англійська",
   "@languageEnglish": {
     "type": "text",

@@ -54,7 +54,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "title": "FluffyChat",
+  "title": "NumberInbox Chat",
   "@title": {
     "description": "Title for the application",
     "type": "text",
@@ -325,7 +325,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "fluffychat": "FluffyChat",
+  "fluffychat": "NumberInbox Chat",
   "@fluffychat": {
     "type": "text",
     "placeholders": {}
@@ -1113,7 +1113,7 @@
       "server2": {}
     }
   },
-  "noGoogleServicesWarning": "Dealraíonn sé nach bhfuil aon seirbhísí google agat ar do ghuthán. Sin cinneadh maith le do phríobháideacht! Chun fógraí brú a fháil i FluffyChat molaimid https://microg.org/ nó https://unifiedpush.org/ a úsáid.",
+  "noGoogleServicesWarning": "Dealraíonn sé nach bhfuil aon seirbhísí google agat ar do ghuthán. Sin cinneadh maith le do phríobháideacht! Chun fógraí brú a fháil i NumberInbox Chat molaimid https://microg.org/ nó https://unifiedpush.org/ a úsáid.",
   "@noGoogleServicesWarning": {
     "type": "text",
     "placeholders": {}
@@ -1805,7 +1805,7 @@
   "searchContacts": "Cuardaigh teagmhálacha",
   "byContinuingYourAgreeingToOur": "Trí leanúint ar aghaidh, tá tú ag aontú lenár",
   "explainPermissionToAccessPhotos": "Ní dhéanann NumberInbox sonraí a shioncronú idir do ghléas agus ár bhfreastalaithe. Ní stórálaimid ach na meáin a sheol tú chuig an seomra comhrá. Déantar gach comhad meán a sheoltar chuig comhrá a chriptiú agus a stóráil go slán. Téigh go Socruithe > Ceadanna agus gníomhachtaigh an cead Stóráil: Grianghraif. Is féidir leat rochtain ar do leabharlann meán a dhiúltú am ar bith freisin.",
-  "appearOnTopDetails": "Ceadaíonn sé don aip a bheith ar bharr (ní gá má tá socrú Fluffychat agat cheana féin mar chuntas glao)",
+  "appearOnTopDetails": "Ceadaíonn sé don aip a bheith ar bharr (ní gá má tá socrú NumberInbox Chat agat cheana féin mar chuntas glao)",
   "configureDataEncryption": "Cumraigh criptiú sonraí",
   "updateNow": "Tosaigh nuashonrú sa chúlra",
   "sendMessage": "Seol teachtaireacht",
@@ -2024,7 +2024,7 @@
   "openChat": "Oscail Comhrá",
   "dismiss": "Ruaig",
   "emojis": "Emojis",
-  "indexedDbErrorLong": "Ar an drochuair, níl stóráil na dteachtaireachtaí cumasaithe i mód príobháideach de réir réamhshocraithe.\nTabhair cuairt, le do thoil,\n - faoi:config\n - socraigh dom.indexedDB.privateBrowsing.enabled go fíor\nSeachas sin, ní féidir FluffyChat a reáchtáil.",
+  "indexedDbErrorLong": "Ar an drochuair, níl stóráil na dteachtaireachtaí cumasaithe i mód príobháideach de réir réamhshocraithe.\nTabhair cuairt, le do thoil,\n - faoi:config\n - socraigh dom.indexedDB.privateBrowsing.enabled go fíor\nSeachas sin, ní féidir NumberInbox Chat a reáchtáil.",
   "widgetNameError": "Tabhair ainm taispeána, le do thoil.",
   "errorAddingWidget": "Earráid agus an ghiuirléid á cur leis.",
   "enterSpace": "Iontráil spás",
@@ -2240,7 +2240,7 @@
   "done": "Déanta",
   "doYouReallyWantToDeclineThisInvitation": "An bhfuil tú cinnte gur mian leat an cuireadh seo a dhiúltú agus an comhrá a bhaint? Ní bheidh tú in ann an gníomh seo a chealú.",
   "groupNameCannotBeEmpty": "Ní féidir ainm an ghrúpa a bheith folamh",
-  "linagoraContactsCount": "Teagmhálacha Linagora ({count})",
+  "linagoraContactsCount": "Teagmhálacha NumberInbox ({count})",
   "noDescription": "Gan tuairisc",
   "description": "Cur síos",
   "descriptionWelcomeTo": "teachtaire foinse oscailte bunaithe ar\nprótacal maitríse, a ligeann duit\ncriptigh do shonraí",

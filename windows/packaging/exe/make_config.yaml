@@ -2,8 +2,8 @@
 # Do not use the same AppId value in installers for other applications.
 app_id: 9A8EB9D7-8230-4DB5-B149-18ADD8304B73
 publisher_name: Linagora
-publisher_url: https://github.com/linagora/twake-on-matrix
-display_name: Twake
+publisher_url: https://github.com/numberinbox/twake-on-matrix
+display_name: NumberInbox Chat
 create_desktop_icon: true
 install_dir_name: "{autopf}/Twake"
 script_template: inno_setup.iss

@@ -706,7 +706,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "noGoogleServicesWarning": "Có vẻ như điện thoại của bạn không có dịch vụ Google. Đó là một quyết định tốt cho sự riêng tư của bạn! Để nhận thông báo đẩy trong FluffyChat, chúng tôi khuyên bạn nên sử dụng https://microg.org/ hoặc https://unifiedpush.org/.",
+  "noGoogleServicesWarning": "Có vẻ như điện thoại của bạn không có dịch vụ Google. Đó là một quyết định tốt cho sự riêng tư của bạn! Để nhận thông báo đẩy trong NumberInbox Chat, chúng tôi khuyên bạn nên sử dụng https://microg.org/ hoặc https://unifiedpush.org/.",
   "@noGoogleServicesWarning": {
     "type": "text",
     "placeholders": {}
@@ -763,7 +763,7 @@
   "openChat": "Mở cuộc trò chuyện",
   "markAsRead": "Đánh dấu là đã đọc",
   "indexedDbErrorTitle": "Vấn đề về chế độ riêng tư",
-  "indexedDbErrorLong": "Rất tiếc, tính năng lưu trữ tin nhắn không được bật ở chế độ riêng tư theo mặc định.\nVui lòng truy cập\n  - về: cấu hình\n  - đặt dom.indexedDB.privateBrowsing.enabled thành true\nNếu không, bạn không thể chạy FluffyChat.",
+  "indexedDbErrorLong": "Rất tiếc, tính năng lưu trữ tin nhắn không được bật ở chế độ riêng tư theo mặc định.\nVui lòng truy cập\n  - về: cấu hình\n  - đặt dom.indexedDB.privateBrowsing.enabled thành true\nNếu không, bạn không thể chạy NumberInbox Chat.",
   "widgetName": "Tên",
   "widgetUrlError": "Đây không phải URL hợp lệ.",
   "widgetNameError": "Vui lòng cung cấp tên hiển thị.",
@@ -799,7 +799,7 @@
   "storeInSecureStorageDescription": "Lưu trữ khóa khôi phục trong bộ lưu trữ an toàn của thiết bị này.",
   "saveKeyManuallyDescription": "Lưu khóa này thủ công bằng cách kích hoạt hộp thoại chia sẻ hệ thống hoặc bảng nhớ tạm.",
   "foregroundServiceRunning": "Thông báo này xuất hiện khi dịch vụ nền trước đang chạy.",
-  "appearOnTopDetails": "Cho phép ứng dụng xuất hiện trên cùng (không cần thiết nếu bạn đã thiết lập Fluffychat làm tài khoản gọi điện)",
+  "appearOnTopDetails": "Cho phép ứng dụng xuất hiện trên cùng (không cần thiết nếu bạn đã thiết lập NumberInbox Chat làm tài khoản gọi điện)",
   "pleaseClickOnLink": "Vui lòng nhấp vào liên kết trong email và tiếp tục.",
   "@pleaseClickOnLink": {
     "type": "text",
@@ -931,7 +931,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "fluffychat": "FluffyChat",
+  "fluffychat": "NumberInbox Chat",
   "@fluffychat": {
     "type": "text",
     "placeholders": {}
@@ -1733,7 +1733,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "title": "FluffyChat",
+  "title": "NumberInbox Chat",
   "@title": {
     "description": "Title for the application",
     "type": "text",
@@ -2159,7 +2159,7 @@
       "count": {}
     }
   },
-  "linagoraContactsCount": "Danh bạ Linagora ({count})",
+  "linagoraContactsCount": "Danh bạ NumberInbox ({count})",
   "hasInvitedYouToAChat": "đã mời bạn trò chuyện. Chấp nhận hay từ chối và xóa cuộc trò chuyện?",
   "declineTheInvitation": "Từ chối lời mời?",
   "doYouReallyWantToDeclineThisInvitation": "Bạn có thực sự muốn từ chối lời mời này và xóa cuộc trò chuyện không? Bạn sẽ không thể hoàn tác hành động này.",

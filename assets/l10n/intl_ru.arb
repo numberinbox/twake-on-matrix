@@ -684,7 +684,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "fluffychat": "FluffyChat",
+  "fluffychat": "NumberInbox Chat",
   "@fluffychat": {
     "type": "text",
     "placeholders": {}
@@ -986,7 +986,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "noGoogleServicesWarning": "Похоже, у вас нет служб Google на вашем телефоне. Это хорошее решение для вашей конфиденциальности! Для получения push-уведомлений во FluffyChat мы рекомендуем использовать https://microg.org/ или https://unifiedpush.org/.",
+  "noGoogleServicesWarning": "Похоже, у вас нет служб Google на вашем телефоне. Это хорошее решение для вашей конфиденциальности! Для получения push-уведомлений во NumberInbox Chat мы рекомендуем использовать https://microg.org/ или https://unifiedpush.org/.",
   "@noGoogleServicesWarning": {
     "type": "text",
     "placeholders": {}
@@ -1474,7 +1474,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "title": "FluffyChat",
+  "title": "NumberInbox Chat",
   "@title": {
     "description": "Title for the application",
     "type": "text",
@@ -1861,7 +1861,7 @@
   "storeInAppleKeyChain": "Сохранить в Apple KeyChain",
   "user": "Пользователь",
   "dehydrateTor": "Пользователи TOR: Экспорт сеанса",
-  "indexedDbErrorLong": "К сожалению, по умолчанию хранилище сообщений не включено в приватном режиме.\nПожалуйста, посетите\n  - about:config\n  - установите для dom.indexedDB.privateBrowsing.enabled значение true\nВ противном случае запуск FluffyChat будет невозможен.",
+  "indexedDbErrorLong": "К сожалению, по умолчанию хранилище сообщений не включено в приватном режиме.\nПожалуйста, посетите\n  - about:config\n  - установите для dom.indexedDB.privateBrowsing.enabled значение true\nВ противном случае запуск NumberInbox Chat будет невозможен.",
   "custom": "Пользовательское",
   "updateAvailable": "Доступно обновление для NumberInbox",
   "updateNow": "Обновить в фоновом режиме",
@@ -1875,7 +1875,7 @@
   "screenSharingDetail": "Вы делитесь своим экраном в FuffyChat",
   "newSpace": "Новое пространство",
   "commandHint_markasdm": "Пометить как личный чат",
-  "appearOnTopDetails": "Позволяет приложению отображаться сверху (не требуется, если у вас уже настроен Fluffychat как аккаунт для звонков)",
+  "appearOnTopDetails": "Позволяет приложению отображаться сверху (не требуется, если у вас уже настроен NumberInbox Chat как аккаунт для звонков)",
   "foregroundServiceRunning": "Это уведомление появляется, когда запущена основная служба.",
   "newGroup": "Новый чат",
   "enterRoom": "Войти в комнату",
@@ -2116,7 +2116,7 @@
     }
   },
   "declineAndRemove": "Отклонить и удалить",
-  "linagoraContactsCount": "Контакты Linagora ({count})",
+  "linagoraContactsCount": "Контакты NumberInbox ({count})",
   "contactsCount": "Контакты ({count})",
   "countPinnedMessage": "{count, plural, =0{Закреплённое сообщение} other{Закреплённое сообщение №{count}}}",
   "@countPinnedMessage": {

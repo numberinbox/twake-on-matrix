@@ -889,7 +889,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "fluffychat": "FluffyChat",
+  "fluffychat": "NumberInbox Chat",
   "@fluffychat": {
     "type": "text",
     "placeholders": {}
@@ -1208,7 +1208,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "noGoogleServicesWarning": "It seems that you have no google services on your phone. That's a good decision for your privacy! To receive push notifications in FluffyChat we recommend using https://microg.org/ or https://unifiedpush.org/.",
+  "noGoogleServicesWarning": "It seems that you have no google services on your phone. That's a good decision for your privacy! To receive push notifications in NumberInbox Chat we recommend using https://microg.org/ or https://unifiedpush.org/.",
   "@noGoogleServicesWarning": {
     "type": "text",
     "placeholders": {}
@@ -1794,7 +1794,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "title": "FluffyChat",
+  "title": "NumberInbox Chat",
   "@title": {
     "description": "Title for the application",
     "type": "text",
@@ -2061,7 +2061,7 @@
   "confirmEventUnpin": "Are you sure to permanently unpin the message?",
   "emojis": "Emojis",
   "indexedDbErrorTitle": "Private mode issues",
-  "indexedDbErrorLong": "The message storage is unfortunately not enabled in private mode by default.\nPlease visit\n - about:config\n - set dom.indexedDB.privateBrowsing.enabled to true\nOtherwise, it is not possible to run FluffyChat.",
+  "indexedDbErrorLong": "The message storage is unfortunately not enabled in private mode by default.\nPlease visit\n - about:config\n - set dom.indexedDB.privateBrowsing.enabled to true\nOtherwise, it is not possible to run NumberInbox Chat.",
   "editWidgets": "Edit widgets",
   "addWidget": "Add widget",
   "widgetVideo": "Video",
@@ -2343,7 +2343,7 @@
   "declineAndRemove": "Decline and remove",
   "notNow": "Not now",
   "contactsCount": "Contacts ({count})",
-  "linagoraContactsCount": "Linagora contacts ({count})",
+  "linagoraContactsCount": "NumberInbox contacts ({count})",
   "languageEnglish": "English",
   "@languageEnglish": {
     "type": "text",

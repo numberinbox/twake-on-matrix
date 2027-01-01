@@ -678,7 +678,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "fluffychat": "FluffyChat",
+  "fluffychat": "NumberInbox Chat",
   "@fluffychat": {
     "type": "text",
     "placeholders": {}
@@ -990,7 +990,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "noGoogleServicesWarning": "Het lijkt erop dat je geen Google-services op je telefoon hebt. Dat is een goede beslissing voor je privacy! Om pushmeldingen in FluffyChat te ontvangen raden we je https://microg.org/ of https://unifiedpush.org aan.",
+  "noGoogleServicesWarning": "Het lijkt erop dat je geen Google-services op je telefoon hebt. Dat is een goede beslissing voor je privacy! Om pushmeldingen in NumberInbox Chat te ontvangen raden we je https://microg.org/ of https://unifiedpush.org aan.",
   "@noGoogleServicesWarning": {
     "type": "text",
     "placeholders": {}
@@ -1491,7 +1491,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "title": "FluffyChat",
+  "title": "NumberInbox Chat",
   "@title": {
     "description": "Title for the application",
     "type": "text",
@@ -1891,10 +1891,10 @@
   "hydrateTor": "TOR-sessie: Importeren sessie export",
   "hydrateTorLong": "Heb je de vorige keer jouw sessie geëxporteerd met TOR? Importeer het dan snel en ga verder met chatten.",
   "indexedDbErrorTitle": "Problemen met privémodus",
-  "indexedDbErrorLong": "Het opslaan van berichten is helaas niet standaard ingeschakeld in de privémodus.\nBezoek alsjeblieft\n - about:config\n - stel dom.indexedDB.privateBrowsing.enabled in op true\nAnders is het niet mogelijk om FluffyChat op te starten.",
+  "indexedDbErrorLong": "Het opslaan van berichten is helaas niet standaard ingeschakeld in de privémodus.\nBezoek alsjeblieft\n - about:config\n - stel dom.indexedDB.privateBrowsing.enabled in op true\nAnders is het niet mogelijk om NumberInbox Chat op te starten.",
   "user": "Persoon",
   "custom": "Aangepast",
-  "updateAvailable": "FluffyChat-update beschikbaar",
+  "updateAvailable": "NumberInbox Chat-update beschikbaar",
   "updateNow": "Update op de achtergrond starten",
   "commandHint_markasdm": "Markeer als privéberichtenkamer",
   "commandHint_markasgroup": "Markeer als groep",
@@ -1905,7 +1905,7 @@
   "foregroundServiceRunning": "Deze melding verschijnt wanneer de voorgronddienst draait.",
   "screenSharingTitle": "scherm delen",
   "screenSharingDetail": "Je deelt je scherm in FuffyChat",
-  "appearOnTopDetails": "Laat de app bovenaan verschijnen (niet nodig als je FluffyChat al hebt ingesteld als een belaccount)",
+  "appearOnTopDetails": "Laat de app bovenaan verschijnen (niet nodig als je NumberInbox Chat al hebt ingesteld als een belaccount)",
   "newGroup": "Nieuwe groep",
   "newSpace": "Nieuwe space",
   "enterRoom": "Kamer betreden",

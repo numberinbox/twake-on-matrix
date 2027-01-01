@@ -691,7 +691,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "fluffychat": "FluffyChat",
+  "fluffychat": "NumberInbox Chat",
   "@fluffychat": {
     "type": "text",
     "placeholders": {}
@@ -998,7 +998,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "noGoogleServicesWarning": "Il semble que vous n'ayez aucun service Google sur votre téléphone. C'est une bonne décision pour votre vie privée ! Pour recevoir des notifications dans FluffyChat, nous vous recommandons d'utiliser https://microg.org/ ou https://unifiedpush.org/.",
+  "noGoogleServicesWarning": "Il semble que vous n'ayez aucun service Google sur votre téléphone. C'est une bonne décision pour votre vie privée ! Pour recevoir des notifications dans NumberInbox Chat, nous vous recommandons d'utiliser https://microg.org/ ou https://unifiedpush.org/.",
   "@noGoogleServicesWarning": {
     "type": "text",
     "placeholders": {}
@@ -1487,7 +1487,7 @@
     "type": "text",
     "placeholders": {}
   },
-  "title": "FluffyChat",
+  "title": "NumberInbox Chat",
   "@title": {
     "description": "Title for the application",
     "type": "text",
@@ -1870,7 +1870,7 @@
   "dehydrateWarning": "Cette action ne peut pas être annulée. Vérifiez que vous avez bien enregistrer le fichier de sauvegarde.",
   "dehydrateTorLong": "Si vous utilisez Tor, exportez votre session avant de fermer cette fenêtre.",
   "recoveryKey": "Clé de récupération",
-  "indexedDbErrorLong": "Le stockage des messages n'est malheureusement pas activé par défaut en mode privé, ce qui empêche FluffyChat de fonctionner.\nPour activer le stockage local et pouvoir utiliser FluffyChat, veuillez :\n - sous Firefox : ouvrir l'adresse \"about:config\" (vous devrez accepter le message d'alerte), puis rechercher la clef \"dom.indexedDB.privateBrowsing.enabled\", et la définir à \"true\".",
+  "indexedDbErrorLong": "Le stockage des messages n'est malheureusement pas activé par défaut en mode privé, ce qui empêche NumberInbox Chat de fonctionner.\nPour activer le stockage local et pouvoir utiliser NumberInbox Chat, veuillez :\n - sous Firefox : ouvrir l'adresse \"about:config\" (vous devrez accepter le message d'alerte), puis rechercher la clef \"dom.indexedDB.privateBrowsing.enabled\", et la définir à \"true\".",
   "saveKeyManuallyDescription": "Copiez votre clé de récupération ou utilisez Partager pour l'enregistrer en lieu sûr.",
   "storeInSecureStorageDescription": "Stocker la clé de récupération dans un espace sécurisé de cet appareil.",
   "indexedDbErrorTitle": "Problèmes relatifs au mode privé",
@@ -1892,7 +1892,7 @@
   "foregroundServiceRunning": "Cette notification s’affiche lorsque le service au premier plan est en cours d’exécution.",
   "screenSharingTitle": "Partage d'écran",
   "screenSharingDetail": "Vous partagez votre écran dans FuffyChat",
-  "appearOnTopDetails": "Permet à l'application d'apparaître en haut de l'écran (non nécessaire si vous avez déjà configuré Fluffychat comme compte d'appel)",
+  "appearOnTopDetails": "Permet à l'application d'apparaître en haut de l'écran (non nécessaire si vous avez déjà configuré NumberInbox Chat comme compte d'appel)",
   "newGroup": "Nouveau groupe",
   "newSpace": "Nouvel espace",
   "enterSpace": "Entrer dans l’espace",
@@ -2205,7 +2205,7 @@
   "notNow": "Pas maintenant",
   "contactsCount": "Contacts ({count})",
   "doYouReallyWantToDeclineThisInvitation": "Refuser cette invitation et supprimer la discussion ? Cette action est irréversible.",
-  "linagoraContactsCount": "Contacts Linagora ({count})",
+  "linagoraContactsCount": "Contacts NumberInbox ({count})",
   "youNeedToAcceptTheInvitation": "Vous devez accepter l'invitation avant de commencer à échanger",
   "hasInvitedYouToAChat": "vous a invité dans une discussion",
   "declineTheInvitation": "Refuser l'invitation ?",
