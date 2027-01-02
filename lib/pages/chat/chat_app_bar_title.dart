@@ -1,3 +1,4 @@
+import 'package:twake_chat/embedding/person_name.dart';
 import 'package:collection/collection.dart';
 import 'package:twake_chat/domain/contact/entities/unified_contact.dart';
 import 'package:twake_chat/pages/contacts_tab/contacts_controller.dart';
@@ -371,5 +372,8 @@ String resolveChatAppBarTitle({
   final availableContact = contacts.firstWhereOrNull(
     (contact) => contact.matrixId == directChatMatrixId,
   );
-  return availableContact?.resolvedDisplayName ?? localizedRoomName ?? '';
+  return contactNameOf(directChatMatrixId) ??
+      availableContact?.resolvedDisplayName ??
+      localizedRoomName ??
+      '';
 }

@@ -10,6 +10,7 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 // ignore: depend_on_referenced_packages
 import 'package:vodozemac/vodozemac.dart' as vod;
 import 'package:twake_chat/domain/matrix_events/call_event_types.dart';
+import 'package:twake_chat/embedding/person_name.dart';
 import 'package:twake_chat/generated/l10n/app_localizations.dart';
 import 'package:twake_chat/utils/matrix_sdk_extensions/matrix_locals.dart';
 import 'package:twake_chat/utils/push_helper.dart';
@@ -70,12 +71,13 @@ void main() {
     Map<String, Object?> content, {
     String? eventId,
     String room = roomId,
+    String sender = '@alice:example.com',
   }) => pushHelper(
     PushNotification.fromJson({
       'devices': [],
       'event_id': eventId ?? '\$push${type.hashCode}',
       'room_id': room,
-      'sender': '@alice:example.com',
+      'sender': sender,
       'type': type,
       'content': content,
       'counts': {'unread': 1},
@@ -115,6 +117,19 @@ void main() {
   test('a legacy call invite shows no notification', () async {
     await push(EventTypes.CallInvite, {'call_id': 'c', 'version': '1'});
     expect(shown, isEmpty);
+  });
+
+  test('a caller with a number is named after the contact', () async {
+    const dana = '@+12125550134:example.com';
+    hostPersonName = (number) => number == '+12125550134' ? 'Dana' : null;
+    addTearDown(() => hostPersonName = null);
+
+    await push(RtcNotificationContent.eventType, {
+      'notification_type': 'notification',
+      'm.mentions': {'room': true},
+    }, sender: dana);
+
+    expect(shown.single.toString(), contains('Dana'));
   });
 
   group('a call started without ringing', () {

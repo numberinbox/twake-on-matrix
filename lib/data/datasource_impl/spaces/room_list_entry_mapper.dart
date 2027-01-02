@@ -1,3 +1,4 @@
+import 'package:twake_chat/embedding/person_name.dart';
 import 'package:collection/collection.dart';
 import 'package:matrix/matrix.dart';
 import 'package:twake_chat/config/feed_config.dart';
@@ -137,6 +138,9 @@ String? _directIdOf(Room room, Map<String, String> directByRoom) =>
 /// mark of a partner who left ([RoomListEntry.isPeerGone]): it asks the SDK
 /// three times who the partner is, each time rebuilding `directChats`.
 String _nameOf(Room room, String? directId) {
+  if (directId != null && !_hasOwnName(room)) {
+    if (contactNameOf(directId) case final name?) return name;
+  }
   final isUnnamedDm = directId != null && _isJoined(room) && !_hasOwnName(room);
   return isUnnamedDm
       ? _nameOfUnnamedDm(room, directId)

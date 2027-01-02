@@ -1,3 +1,4 @@
+import 'package:twake_chat/embedding/person_name.dart';
 import 'package:flutter/material.dart';
 import 'package:numberinbox_phone/numberinbox_phone.dart';
 import 'package:twake_chat/embedding/phone_identity.dart';
@@ -67,7 +68,9 @@ class LocalNumberContactsSliver extends StatelessWidget {
       name: contact.name,
       errorText: L10n.of(context)!.invalidPhoneNumber,
     );
-    if (e164 == null || !context.mounted) return;
+    if (e164 == null) return;
+    hostCountryChosen?.call(contact.number, e164);
+    if (!context.mounted) return;
     onTap(
       context,
       PresentationContact(

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:twake_chat/embedding/person_name.dart';
 import 'package:flutter/foundation.dart';
 import 'package:matrix/matrix.dart';
 import 'package:twake_chat/domain/matrix_events/call_event_types.dart';
@@ -85,7 +86,7 @@ class CallPeople {
 
   static CallPerson _personOf(User user) => CallPerson(
     userId: user.id,
-    displayName: user.calcDisplayname(),
+    displayName: user.personDisplayname(),
     avatarUrl: user.avatarUrl,
   );
 }

@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:numberinbox_phone/numberinbox_phone.dart';
 import 'package:twake_chat/data/contact/datasources/matrix_profile_datasource.dart';
 import 'package:twake_chat/embedding/local_number_contacts.dart';
+import 'package:twake_chat/embedding/person_name.dart';
 import 'package:twake_chat/embedding/phone_number_resolver.dart';
 import 'package:twake_chat/generated/l10n/app_localizations.dart';
 import 'package:twake_chat/pages/contacts_tab/providers/matrix_profile_providers.dart';
@@ -85,6 +86,20 @@ void main() {
     await choose(tester, 'TH', 'Thailand');
     expect(opened.single.matrixId, '@+66812345678:numberinbox.test');
     expect(opened.single.displayName, 'Sara');
+  });
+
+  testWidgets('a chosen country is told to the app around Chat', (
+    tester,
+  ) async {
+    final chosen = <(String, String)>[];
+    hostCountryChosen = (saved, number) => chosen.add((saved, number));
+    addTearDown(() => hostCountryChosen = null);
+    await pump(tester);
+    await tester.tap(find.text('Sara'));
+    await tester.pumpAndSettle();
+    await choose(tester, 'TH', 'Thailand');
+
+    expect(chosen, [('081 234 5678', '+66812345678')]);
   });
 
   testWidgets('a wrong country shows an error and opens nothing', (

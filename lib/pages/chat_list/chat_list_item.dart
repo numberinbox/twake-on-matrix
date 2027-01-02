@@ -1,3 +1,4 @@
+import 'package:twake_chat/embedding/person_name.dart';
 import 'package:collection/collection.dart';
 import 'package:twake_chat/domain/model/room/room_extension.dart';
 import 'package:twake_chat/domain/model/room/room_preview_result.dart';
@@ -112,7 +113,7 @@ class ChatListItem extends ConsumerWidget with ChatListItemMixin {
           builder: (context) {
             final displayName = isSavedMessages
                 ? L10n.of(context)!.savedMessagesRoom
-                : room.getLocalizedDisplayname(MatrixLocals(L10n.of(context)!));
+                : room.personRoomName(MatrixLocals(L10n.of(context)!));
             final rowMinHeight = space != null && (isChild || compact)
                 ? null
                 : compact

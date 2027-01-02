@@ -1,3 +1,4 @@
+import 'package:twake_chat/embedding/person_name.dart';
 import 'package:twake_chat/domain/model/thread/thread_ref.dart';
 import 'dart:async';
 import 'dart:convert';
@@ -143,7 +144,7 @@ Future<void> _showFallbackNotification(
   await _showUnlessRefused(
     flutterLocalNotificationsPlugin.show(
       hasRoom ? await mapRoomIdToInt(roomId) : 0,
-      room?.getLocalizedDisplayname(MatrixLocals(l10n)) ?? l10n.newMessage,
+      room?.personRoomName(MatrixLocals(l10n)) ?? l10n.newMessage,
       l10n.openAppToReadMessages,
       NotificationDetails(
         iOS: const DarwinNotificationDetails(),
@@ -477,14 +478,11 @@ const _roomKeySyncTimeout = Duration(seconds: 2);
 
 /// « Alice started a call », or « Alice started a call in General » in a group.
 String _callStartedText(Event event, L10n l10n) {
-  final sender = event.senderFromMemoryOrFallback.calcDisplayname();
+  final sender = event.senderFromMemoryOrFallback.personDisplayname();
   final room = event.room;
   return room.isDirectChat
       ? l10n.startedACall(sender)
-      : l10n.startedACallIn(
-          sender,
-          room.getLocalizedDisplayname(MatrixLocals(l10n)),
-        );
+      : l10n.startedACallIn(sender, room.personRoomName(MatrixLocals(l10n)));
 }
 
 /// Chains the shows: each one reads the active messaging style and writes it
@@ -566,7 +564,7 @@ Future<void> _showNotificationNow(
     body,
     event.originServerTs,
     Person(
-      name: event.senderFromMemoryOrFallback.calcDisplayname(),
+      name: event.senderFromMemoryOrFallback.personDisplayname(),
       icon: avatarFile == null
           ? null
           : BitmapFilePathAndroidIcon(avatarFile.path),
@@ -604,9 +602,7 @@ Future<void> _showNotificationNow(
         messagingStyleInformation ??
         MessagingStyleInformation(
           Person(name: event.room.client.userID),
-          conversationTitle: event.room.getLocalizedDisplayname(
-            MatrixLocals(l10n),
-          ),
+          conversationTitle: event.room.personRoomName(MatrixLocals(l10n)),
           groupConversation: !event.room.isDirectChat,
           messages: [newMessage],
         ),
@@ -629,7 +625,7 @@ Future<void> _showNotificationNow(
   await _showUnlessRefused(
     flutterLocalNotificationsPlugin.show(
       id,
-      event.room.getLocalizedDisplayname(MatrixLocals(l10n)),
+      event.room.personRoomName(MatrixLocals(l10n)),
       body,
       platformChannelSpecifics,
       payload: jsonEncode({

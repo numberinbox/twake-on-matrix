@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:twake_chat/embedding/person_name.dart';
 import 'package:twake_chat/domain/matrix_events/event_type_rules.dart';
 import 'package:twake_chat/generated/l10n/app_localizations.dart';
 import 'package:twake_chat/utils/matrix_sdk_extensions/filtered_timeline_extension.dart';
@@ -27,16 +28,16 @@ extension RoomStatusExtension on Room {
     } else if (typingUsers.length == 1) {
       typingText = l10n.isTyping;
       if (typingUsers.first.id != directChatMatrixID) {
-        typingText = l10n.userIsTyping(typingUsers.first.calcDisplayname());
+        typingText = l10n.userIsTyping(typingUsers.first.personDisplayname());
       }
     } else if (typingUsers.length == 2) {
       typingText = l10n.userAndUserAreTyping(
-        typingUsers.first.calcDisplayname(),
-        typingUsers[1].calcDisplayname(),
+        typingUsers.first.personDisplayname(),
+        typingUsers[1].personDisplayname(),
       );
     } else if (typingUsers.length > 2) {
       typingText = l10n.userAndOthersAreTyping(
-        typingUsers.first.calcDisplayname(),
+        typingUsers.first.personDisplayname(),
         (typingUsers.length - 1).toString(),
       );
     }

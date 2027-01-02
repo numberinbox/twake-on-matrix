@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:matrix/matrix.dart';
 // ignore: implementation_imports, the SDK does not export the type of its streams.
 import 'package:matrix/src/utils/cached_stream_controller.dart';
+import 'package:twake_chat/embedding/person_name.dart';
 import 'package:twake_chat/data/datasource_impl/call/call_ring_tracker.dart';
 import 'package:twake_chat/data/datasource_impl/call/matrix_rtc_datasource_impl.dart';
 import 'package:twake_chat/domain/model/call/call_models.dart';
@@ -840,6 +841,19 @@ void main() {
         expect(ring.roomName, 'General');
         expect(ring.isDirect, isFalse);
         expect(ring.avatarUrl, Uri.parse('mxc://hs.test/alice'));
+      });
+    });
+
+    test('a caller with a number is named after the contact', () {
+      hostPersonName = (number) => number == '+12125550134' ? 'Dana' : null;
+      addTearDown(() => hostPersonName = null);
+      fakeAsync((async) {
+        listen(async);
+
+        client.ring(_Ring()..sender = '@+12125550134:hs.test');
+        async.flushMicrotasks();
+
+        expect(lists.last.single.callerName, 'Dana');
       });
     });
 

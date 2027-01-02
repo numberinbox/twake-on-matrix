@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:matrix/matrix.dart';
 import 'package:twake_chat/domain/contact/entities/unified_contact.dart';
+import 'package:twake_chat/embedding/person_name.dart';
 import 'package:twake_chat/generated/l10n/app_localizations.dart';
 import 'package:twake_chat/pages/chat/chat_app_bar_title.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -54,6 +55,20 @@ Future<void> _pumpHeaderAvatar(WidgetTester tester, Room room) async {
 }
 
 void main() {
+  test('a direct chat is titled with the contact name the app gives', () {
+    hostPersonName = (_) => 'Alex';
+    addTearDown(() => hostPersonName = null);
+    expect(
+      resolveChatAppBarTitle(
+        directChatMatrixId: '@+12125550134:numberinbox.test',
+        fallbackRoomName: null,
+        localizedRoomName: '+12125550134',
+        contacts: const [],
+      ),
+      'Alex',
+    );
+  });
+
   group('ChatAppBarAvatar', () {
     setUpAll(() {
       if (!GetIt.instance.isRegistered<ResponsiveUtils>()) {

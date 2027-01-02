@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:twake_chat/embedding/person_name.dart';
 import 'package:matrix/matrix.dart';
 import 'package:twake_chat/domain/matrix_events/call_event_types.dart';
 import 'package:twake_chat/domain/model/call/call_models.dart';
@@ -195,8 +196,8 @@ class CallRingTracker {
       senderId: event.senderId,
       isVideo: event.content['m.call.intent'] == 'video',
       expiresAt: event.originServerTs.add(_lifetimeOf(event)),
-      callerName: caller.calcDisplayname(),
-      roomName: room.getLocalizedDisplayname(),
+      callerName: caller.personDisplayname(),
+      roomName: room.personRoomName(),
       // A direct chat shows the other person, a group shows who calls.
       avatarUrl: room.isDirectChat ? room.avatar : caller.avatarUrl,
       isDirect: room.isDirectChat,

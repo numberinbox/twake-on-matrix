@@ -1,3 +1,4 @@
+import 'package:twake_chat/embedding/person_name.dart';
 import 'package:twake_chat/config/app_config.dart';
 import 'package:twake_chat/pages/chat/events/reply_content_style.dart';
 import 'package:twake_chat/utils/matrix_sdk_extensions/markdown_fix.dart';
@@ -130,7 +131,7 @@ class ReplyContent extends StatelessWidget {
                 children: <Widget>[
                   if (user != null)
                     Text(
-                      user.calcDisplayname(),
+                      user.personDisplayname(),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: ReplyContentStyle.displayNameTextStyle(context),
@@ -140,7 +141,7 @@ class ReplyContent extends StatelessWidget {
                       future: displayEvent.fetchSenderUser(),
                       builder: (context, snapshot) {
                         return Text(
-                          '${snapshot.data?.calcDisplayname() ?? displayEvent.senderFromMemoryOrFallback.calcDisplayname()}:',
+                          '${snapshot.data?.personDisplayname() ?? displayEvent.senderFromMemoryOrFallback.personDisplayname()}:',
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: ReplyContentStyle.displayNameTextStyle(
@@ -187,7 +188,7 @@ class ReplyContent extends StatelessWidget {
               final style = ReplyContentStyle.quoteCaptionTextStyle(context);
               final name =
                   (user ?? snapshot.data ?? event.senderFromMemoryOrFallback)
-                      .calcDisplayname();
+                      .personDisplayname();
               return Text.rich(
                 TextSpan(
                   children: [

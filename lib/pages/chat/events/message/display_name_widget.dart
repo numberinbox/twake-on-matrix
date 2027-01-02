@@ -1,3 +1,4 @@
+import 'package:twake_chat/embedding/person_name.dart';
 import 'package:twake_chat/pages/chat/events/message/message_style.dart';
 import 'package:twake_chat/utils/string_extension.dart';
 import 'package:flutter/material.dart';
@@ -16,8 +17,8 @@ class DisplayNameWidget extends StatelessWidget {
       future: event.fetchSenderUser(),
       builder: (context, snapshot) {
         final displayName =
-            snapshot.data?.calcDisplayname() ??
-            event.senderFromMemoryOrFallback.calcDisplayname();
+            snapshot.data?.personDisplayname() ??
+            event.senderFromMemoryOrFallback.personDisplayname();
         return Padding(
           padding: MessageStyle.paddingDisplayName(event),
           child: Text(
