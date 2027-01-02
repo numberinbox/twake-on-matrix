@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 /// Branding for Chat's identity, actions, and component accents.
 abstract final class NumberInboxChatBrand {
   static const displayName = 'NumberInbox Chat';
   static const markAsset = 'assets/images/numberinbox_chat_mark.svg';
   static const sendGlyphAsset = 'assets/images/numberinbox_chat_send.svg';
+  static const composeGlyphAsset = 'assets/images/numberinbox_chat_compose.svg';
 
   static const _lightAccent = Color(0xFF932878);
   static const _lightTint = Color(0xFFFCE5F5);
@@ -32,4 +34,20 @@ abstract final class NumberInboxChatBrand {
   ) => brightness == Brightness.dark
       ? (background: _darkAccent, foreground: _darkTint)
       : (background: _lightAccent, foreground: Colors.white);
+}
+
+/// Mail's pencil, in the size and colour an [Icon] would take here.
+class NumberInboxComposeIcon extends StatelessWidget {
+  const NumberInboxComposeIcon({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final icon = IconTheme.of(context);
+    return SvgPicture.asset(
+      NumberInboxChatBrand.composeGlyphAsset,
+      width: icon.size,
+      height: icon.size,
+      colorFilter: ColorFilter.mode(icon.color!, BlendMode.srcIn),
+    );
+  }
 }

@@ -33,7 +33,7 @@ class ChatListNewChatButton extends StatelessWidget {
         key: const Key('new_chat_pen'),
         tooltip: l10n.newChat,
         iconSize: ChatListViewStyle.editIconSize,
-        icon: const Icon(Icons.mode_edit_outline_outlined),
+        icon: const NumberInboxComposeIcon(),
         color: NumberInboxChatBrand.actionForeground,
         onPressed: onPressed,
       ),
@@ -47,7 +47,7 @@ class ChatListNewChatButton extends StatelessWidget {
       child: isSingleColumn
           ? TwakeAppBarAction(
               key: const Key('new_chat_pen'),
-              icon: Icons.mode_edit_outline_outlined,
+              image: const NumberInboxComposeIcon(),
               tooltip: l10n.newChat,
               onPressed: controller.goToNewPrivateChat,
               backgroundGradient: NumberInboxChatBrand.actionGradient,

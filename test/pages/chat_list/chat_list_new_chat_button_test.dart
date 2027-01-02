@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:visibility_detector/visibility_detector.dart';
 import 'package:twake_chat/generated/l10n/app_localizations.dart';
@@ -35,6 +36,17 @@ class _FakeController extends Fake implements ChatListController {
 }
 
 const _pen = Key('new_chat_pen');
+
+/// Mail's pencil, drawn where the pen is.
+final _pencil = find.descendant(
+  of: find.byKey(_pen),
+  matching: find.byWidgetPredicate((widget) {
+    if (widget is! SvgPicture) return false;
+    final loader = widget.bytesLoader;
+    return loader is SvgAssetLoader &&
+        loader.assetName == 'assets/images/numberinbox_chat_compose.svg';
+  }),
+);
 
 void main() {
   setUp(() {
@@ -80,10 +92,15 @@ void main() {
         tester,
       ) async {
         await pumpPen(tester, width: width);
-        final icon = tester.widget<IconButton>(
-          find.widgetWithIcon(IconButton, Icons.mode_edit_outline_outlined),
+        final icon = tester.widget<SvgPicture>(_pencil);
+        expect(
+          icon.colorFilter,
+          const ColorFilter.mode(Colors.white, BlendMode.srcIn),
         );
-        expect(icon.color, Colors.white);
+        // The icon is really there to load.
+        await tester.runAsync(
+          () => icon.bytesLoader.loadBytes(tester.element(_pencil)),
+        );
         final ink = find.byWidgetPredicate((widget) {
           if (widget is! Ink) return false;
           final decoration = widget.decoration;
@@ -109,13 +126,7 @@ void main() {
     ) async {
       await pumpPen(tester, width: 400);
 
-      expect(
-        find.descendant(
-          of: find.byKey(_pen),
-          matching: find.byIcon(Icons.mode_edit_outline_outlined),
-        ),
-        findsOneWidget,
-      );
+      expect(_pencil, findsOneWidget);
       expect(
         find.descendant(
           of: find.byKey(_pen),
@@ -128,13 +139,7 @@ void main() {
     testWidgets('on a wide layout is a bare pen icon', (tester) async {
       await pumpPen(tester, width: 1300);
 
-      expect(
-        find.descendant(
-          of: find.byKey(_pen),
-          matching: find.byIcon(Icons.mode_edit_outline_outlined),
-        ),
-        findsOneWidget,
-      );
+      expect(_pencil, findsOneWidget);
       expect(find.byType(FloatingCapsule), findsNothing);
       expect(find.byType(FloatingActionButton), findsNothing);
     });

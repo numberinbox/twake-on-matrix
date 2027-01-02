@@ -8,14 +8,18 @@ import 'package:twake_chat/widgets/twake_components/floating_capsule.dart';
 class TwakeAppBarAction extends StatelessWidget {
   const TwakeAppBarAction({
     super.key,
-    required this.icon,
+    this.icon,
+    this.image,
     required this.tooltip,
     required this.onPressed,
     this.backgroundGradient,
     this.foregroundColor,
-  });
+  }) : assert(icon != null || image != null);
 
-  final IconData icon;
+  final IconData? icon;
+
+  /// Drawn instead of [icon].
+  final Widget? image;
   final String tooltip;
   final Gradient? backgroundGradient;
   final Color? foregroundColor;
@@ -37,7 +41,7 @@ class TwakeAppBarAction extends StatelessWidget {
           disabledColor: onSurface.withValues(
             alpha: LinagoraStateLayer.disabledContentOpacity,
           ),
-          icon: Icon(icon),
+          icon: image ?? Icon(icon),
           onPressed: onPressed,
         ),
       ),
